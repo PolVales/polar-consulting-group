@@ -8,9 +8,6 @@
   const hero = document.querySelector('.hero');
   const scene = document.querySelector('.sculpture');
   const canvas = document.querySelector('#polar-sculpture');
-  const controls = document.querySelector('.scene-controls');
-  const turnButton = document.querySelector('.scene-switch');
-  const pauseButton = document.querySelector('.motion-toggle');
   let scrollAmount = 0;
   function closeMenu() {
     menu.classList.remove('open'); menuButton.classList.remove('open');
@@ -46,185 +43,223 @@
     progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
     if (!reduced.matches) {
       scene.style.setProperty('--scene-shift', `${scrollAmount * 100}px`);
-      scene.style.setProperty('--scene-turn', `${scrollAmount * -16}deg`);
+      scene.style.setProperty('--scene-turn', `${scrollAmount * -4}deg`);
     }
   }
   addEventListener('scroll', () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll); }, {passive:true});
   updateScroll();
 
-  let gl;
-  try { gl = canvas.getContext('webgl', {alpha:true, antialias:true, powerPreference:'low-power', premultipliedAlpha:false}); } catch(error) { return; }
-  if (!gl) return;
+  // POLAR NETWORK — a living neural globe. Square nodes (the logo's dot) are wired
+  // into a mesh; yellow data packets hop from node to node, hubs labelled with our
+  // services light up as data arrives, a scan line sweeps the sphere and two
+  // satellites orbit it. Polaris, the north node, pulses in Polar yellow.
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const INK = '23,32,30', YEL = '245,207,0';
+  const MONO = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+  const small = innerWidth < 820;
+  const N = small ? 140 : 240, SURFACE = Math.round(N * .74);
+  let seedValue = 11; const random = () => (seedValue = (seedValue * 16807) % 2147483647) / 2147483647;
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  const nodes = [];
+  for (let i = 0; i < N; i++) {
+    let x, y, z;
+    if (i < SURFACE) {
+      y = 1 - 2 * (i + .5) / SURFACE; const r = Math.sqrt(1 - y*y), th = golden * i;
+      const j = .97 + random() * .06; x = Math.cos(th) * r * j; z = Math.sin(th) * r * j; y *= j;
+    } else {
+      const u = random() * 2 - 1, th = random() * Math.PI * 2, rr = Math.cbrt(random()) * .72, s = Math.sqrt(1 - u*u);
+      x = s * Math.cos(th) * rr; y = u * rr; z = s * Math.sin(th) * rr;
+    }
+    nodes.push({x, y, z, flash: 0, delay: random(), px: 0, py: 0, pz: 0, k: 0});
+  }
+  nodes[0].x = 0; nodes[0].y = 1.04; nodes[0].z = 0;
+  const edges = [], adj = nodes.map(() => []), seen = new Set();
+  nodes.forEach((a, i) => {
+    nodes.map((b, j) => [j, (a.x-b.x)**2 + (a.y-b.y)**2 + (a.z-b.z)**2]).filter(e => e[0] !== i)
+      .sort((p, q) => p[1] - q[1]).slice(0, 3).forEach(([j]) => {
+        const key = i < j ? i + '-' + j : j + '-' + i; if (seen.has(key)) return;
+        seen.add(key); edges.push([i, j]); adj[i].push(j); adj[j].push(i);
+      });
+  });
+  const HUBS = ['AI', 'WEB', 'CRM', 'DATA', 'ADS', 'LEADS'];
+  const hubs = HUBS.map((label, i) => ({label, index: Math.floor(SURFACE * (.16 + i * .135))}));
+  const hubOf = new Map(hubs.map(h => [h.index, h]));
+  const packets = [];
+  function launch(from) {
+    const options = adj[from]; if (!options.length) return;
+    packets.push({from, to: options[Math.floor(random() * options.length)], t: random() * .3, speed: .9 + random() * 1.1});
+  }
+  for (let i = 0; i < (small ? 14 : 26); i++) launch(Math.floor(random() * N));
 
-  // A closed trefoil tube morphs into a circular tube. Both share the same topology.
-  // Geometry and studio reflections are procedural; no models, textures or dependencies.
-  const vertexSource = `
-    precision highp float;
-    attribute vec3 aPosition;
-    attribute vec3 aNormal;
-    attribute vec3 aRing;
-    attribute vec3 aRingNormal;
-    uniform mat4 uProjection;
-    uniform vec3 uRotation;
-    uniform float uMorph;
-    uniform float uTime;
-    varying vec3 vNormal;
-    varying vec3 vPosition;
-    mat3 rotation(vec3 a) {
-      float cx=cos(a.x),sx=sin(a.x),cy=cos(a.y),sy=sin(a.y),cz=cos(a.z),sz=sin(a.z);
-      return mat3(cz,-sz,0.,sz,cz,0.,0.,0.,1.) * mat3(cy,0.,sy,0.,1.,0.,-sy,0.,cy) * mat3(1.,0.,0.,0.,cx,-sx,0.,sx,cx);
-    }
-    void main() {
-      vec3 p=mix(aPosition,aRing,uMorph);
-      vec3 n=normalize(mix(aNormal,aRingNormal,uMorph));
-      p+=n * .018*sin(p.y*5.+uTime)*sin(p.x*4.-uTime*.7);
-      mat3 rot=rotation(uRotation);
-      vNormal=rot*n;
-      vPosition=rot*p;
-      gl_Position=uProjection*vec4(vPosition+vec3(0.,0.,-3.7),1.);
-    }
-  `;
-  const fragmentSource = `
-    precision mediump float;
-    varying vec3 vNormal;
-    varying vec3 vPosition;
-    vec3 studio(vec3 r) {
-      float horizon=smoothstep(-.3,.4,r.y);
-      vec3 c=mix(vec3(.035,.045,.039),vec3(.63,.69,.66),horizon);
-      float key=pow(max(0.,dot(r,normalize(vec3(-.8,1.,1.)))),14.);
-      float strip=pow(max(0.,dot(r,normalize(vec3(1.,.2,.6)))),32.);
-      float top=pow(max(0.,dot(r,normalize(vec3(.1,1.,-.5)))),10.);
-      float slit=smoothstep(.015,.045,abs(r.x+.22))* (1.-smoothstep(.13,.19,abs(r.x+.22)));
-      c+=vec3(1.2,1.17,1.08)*key + vec3(1.8)*strip + vec3(.75)*top;
-      c*=1.-slit*.78;
-      float yellow=(1.-smoothstep(.08,.4,abs(r.y+.30)))*smoothstep(-.8,.7,r.x);
-      c=mix(c,vec3(.96,.77,.015)*(.3+.7*horizon),yellow*.92);
-      return c;
-    }
-    void main() {
-      vec3 n=normalize(vNormal);
-      if (!gl_FrontFacing) n=-n;
-      vec3 v=normalize(vec3(0.,0.,3.7)-vPosition);
-      vec3 r=reflect(-v,n);
-      float fresnel=pow(1.-max(dot(n,v),0.),4.);
-      vec3 c=studio(r);
-      float diffuse=max(0.,dot(n,normalize(vec3(-.5,.8,1.))));
-      c=c*(.76+.24*fresnel)+vec3(.085,.09,.078)*diffuse;
-      c=c/(c+.62);
-      gl_FragColor=vec4(pow(c,vec3(.4545)),1.);
-    }
-  `;
-
-  let program, buffers = [], uniforms, indicesCount = 0;
-  let visible = false, lost = false, paused = false, alternate = false, destroyed = false;
-  let raf = 0, last = 0, elapsed = 0, morph = 0, tiltX = 0, tiltY = 0, pointerX = 0, pointerY = 0;
-  let width = 1, height = 1;
-  const normalize = v => { const d = Math.hypot(...v) || 1; return v.map(x => x/d); };
-  const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
-  function center(t, ring) {
-    if (ring) return [.83*Math.cos(t),.83*Math.sin(t),0];
-    const r = .67 + .25 * Math.cos(3*t);
-    return [r*Math.cos(2*t),r*Math.sin(2*t),.31*Math.sin(3*t)];
-  }
-  function surface(t, v, ring) {
-    const c=center(t,ring), next=center(t+.0001,ring), prev=center(t-.0001,ring);
-    const tangent=normalize(next.map((x,i)=>x-prev[i]));
-    const normal=normalize(cross(tangent,[0,0,1])), binormal=cross(tangent,normal);
-    const n=normal.map((x,i)=>x*Math.cos(v)+binormal[i]*Math.sin(v));
-    return [...c.map((x,i)=>x+n[i]*(ring?.245:.235)),...n];
-  }
-  function compile(type, source) {
-    const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);return shader;
-  }
-  function init() {
-    const vertex=compile(gl.VERTEX_SHADER,vertexSource), fragment=compile(gl.FRAGMENT_SHADER,fragmentSource);
-    program=gl.createProgram();gl.attachShader(program,vertex);gl.attachShader(program,fragment);
-    gl.bindAttribLocation(program,0,'aPosition');gl.linkProgram(program);
-    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) {
-      console.warn('Polar sculpture:',gl.getShaderInfoLog(vertex),gl.getShaderInfoLog(fragment));
-      gl.deleteShader(vertex);gl.deleteShader(fragment);gl.deleteProgram(program);throw new Error('WebGL unavailable');
-    }
-    gl.deleteShader(vertex);gl.deleteShader(fragment);gl.useProgram(program);
-    const positions=[], normals=[], rings=[], ringNormals=[], indices=[];
-    const segments=192, sides=36;
-    for(let i=0;i<=segments;i++)for(let j=0;j<=sides;j++){
-      const t=i/segments*Math.PI*2, v=j/sides*Math.PI*2;
-      const p=surface(t,v,false),r=surface(t,v,true);
-      positions.push(...p.slice(0,3));normals.push(...p.slice(3));rings.push(...r.slice(0,3));ringNormals.push(...r.slice(3));
-      if(i<segments&&j<sides){const a=i*(sides+1)+j,b=a+sides+1;indices.push(a,b,a+1,b,b+1,a+1);}
-    }
-    buffers=[];
-    [['aPosition',positions],['aNormal',normals],['aRing',rings],['aRingNormal',ringNormals]].forEach(([name,data])=>{
-      const buffer=gl.createBuffer();buffers.push(buffer);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
-      const location=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(location);gl.vertexAttribPointer(location,3,gl.FLOAT,false,0,0);
-    });
-    const indexBuffer=gl.createBuffer();buffers.push(indexBuffer);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);indicesCount=indices.length;
-    uniforms={};['uProjection','uRotation','uMorph','uTime'].forEach(name=>uniforms[name]=gl.getUniformLocation(program,name));
-    gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
-    controls.hidden=false;lost=false;resize();
-  }
+  let visible = false, destroyed = false, raf = 0, last = 0, elapsed = 0, intro = reduced.matches ? 1 : 0;
+  let width = 1, height = 1, dpr = 1, tiltX = 0, tiltY = 0, pointerX = 0, pointerY = 0, mouseX = -1e4, mouseY = -1e4;
   function resize() {
-    if(lost||destroyed)return;
-    const r=scene.getBoundingClientRect();width=r.width;height=r.height;
-    const dpr=Math.min(devicePixelRatio||1,innerWidth<820?1.3:1.6,1600/Math.max(width,height));
-    canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));
-    gl.viewport(0,0,canvas.width,canvas.height);
-    const aspect=width/height, f=2.7*Math.min(1,aspect), near=.1, far=100;
-    gl.uniformMatrix4fv(uniforms.uProjection,false,new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0]));
-    draw();start();
+    if (destroyed) return;
+    const r = scene.getBoundingClientRect(); width = r.width; height = r.height;
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(width * dpr)); canvas.height = Math.max(1, Math.round(height * dpr));
+    draw(); start();
+  }
+  const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  function project(x, y, z, cy, sy, cx, sx, rad, ox, oy) {
+    const x1 = x*cy + z*sy, z1 = -x*sy + z*cy;
+    const y2 = y*cx - z1*sx, z2 = y*sx + z1*cx;
+    const p = 3.4 / (3.4 - z2);
+    return [ox + x1*rad*p, oy - y2*rad*p, z2];
   }
   function draw() {
-    if(lost||destroyed)return;
-    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    gl.uniform3f(uniforms.uRotation,.28+Math.sin(elapsed*.31)*.20+tiltY,-.20+elapsed*.19+tiltX+(reduced.matches?0:scrollAmount*1.7),-.5+Math.sin(elapsed*.24)*.15);
-    gl.uniform1f(uniforms.uMorph,morph);gl.uniform1f(uniforms.uTime,elapsed);
-    gl.drawElements(gl.TRIANGLES,indicesCount,gl.UNSIGNED_SHORT,0);
+    if (destroyed) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    const t = elapsed, scroll = reduced.matches ? 0 : scrollAmount;
+    const ry = t * .11 + tiltX + scroll * 1.4, rx = -.34 + tiltY + scroll * .2;
+    const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+    const rad = Math.min(width, height) * .37 * (1 + scroll * .18) * (1 + .012 * Math.sin(t * .9));
+    const ox = width * .55, oy = height * .5;
+
+    // orbits + satellites
+    [[.42, 1.34, .16], [-.62, 1.5, -.11]].forEach(([tilt, r, speed], o) => {
+      const ct = Math.cos(tilt), st = Math.sin(tilt);
+      ctx.beginPath();
+      for (let a = 0; a <= 64; a++) {
+        const ang = a / 64 * Math.PI * 2, x = Math.cos(ang) * r, z0 = Math.sin(ang) * r;
+        const p = project(x, -z0 * st, z0 * ct, cy, sy, cx, sx, rad * ease(intro), ox, oy);
+        a ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]);
+      }
+      ctx.setLineDash([2, 5]); ctx.strokeStyle = `rgba(${INK},${.22 * intro})`; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+      const ang = t * speed * 2 + o * 2.4, x = Math.cos(ang) * r, z0 = Math.sin(ang) * r;
+      const p = project(x, -z0 * st, z0 * ct, cy, sy, cx, sx, rad * ease(intro), ox, oy), s = 3 + (p[2] + 1.5);
+      ctx.fillStyle = `rgba(${YEL},${(.55 + .45 * (p[2] > 0)) * intro})`; ctx.fillRect(p[0] - s/2, p[1] - s/2, s, s);
+    });
+
+    // project nodes
+    for (const n of nodes) {
+      n.k = ease((intro - n.delay * .45) / .55);
+      const p = project(n.x * n.k, n.y * n.k, n.z * n.k, cy, sy, cx, sx, rad, ox, oy);
+      n.px = p[0]; n.py = p[1]; n.pz = p[2];
+    }
+
+    // edges, batched by depth
+    const buckets = [[], [], [], []];
+    for (const e of edges) {
+      const a = nodes[e[0]], b = nodes[e[1]], d = (a.pz + b.pz) / 2;
+      buckets[Math.min(3, Math.max(0, Math.floor((d + 1) * 2)))].push(e);
+    }
+    buckets.forEach((list, i) => {
+      ctx.beginPath();
+      for (const [ai, bi] of list) { const a = nodes[ai], b = nodes[bi]; ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py); }
+      ctx.strokeStyle = `rgba(${INK},${[.05, .1, .17, .27][i] * intro})`; ctx.lineWidth = i > 1 ? 1 : .7; ctx.stroke();
+    });
+    for (const [ai, bi] of edges) {
+      const a = nodes[ai], b = nodes[bi], f = Math.max(a.flash, b.flash);
+      if (f < .4) continue;
+      ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py);
+      ctx.strokeStyle = `rgba(${YEL},${(f - .4) * 1.4})`; ctx.lineWidth = 1.4; ctx.stroke();
+    }
+
+    // scan line: a latitude ring sweeping the globe (front half only)
+    if (intro > .9) {
+      const lat = Math.sin(t * .55) * .92, rr = Math.sqrt(1 - lat*lat);
+      ctx.beginPath(); let pen = false;
+      for (let a = 0; a <= 72; a++) {
+        const ang = a / 72 * Math.PI * 2, p = project(Math.cos(ang)*rr, lat, Math.sin(ang)*rr, cy, sy, cx, sx, rad, ox, oy);
+        if (p[2] > -.05) { pen ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); pen = true; } else pen = false;
+      }
+      ctx.strokeStyle = `rgba(${YEL},.55)`; ctx.lineWidth = 1.2; ctx.stroke();
+      for (const n of nodes) if (Math.abs(n.y - lat) < .035 && n.pz > 0) n.flash = Math.max(n.flash, .32);
+    }
+
+    // packets
+    if (intro > .85) for (const pk of packets) {
+      const a = nodes[pk.from], b = nodes[pk.to], t0 = Math.max(0, pk.t - .35);
+      const hx = a.px + (b.px - a.px) * pk.t, hy = a.py + (b.py - a.py) * pk.t;
+      ctx.beginPath(); ctx.moveTo(a.px + (b.px - a.px) * t0, a.py + (b.py - a.py) * t0); ctx.lineTo(hx, hy);
+      const depth = (a.pz + b.pz) / 2, alpha = .45 + .55 * Math.max(0, Math.min(1, (depth + 1) / 1.6));
+      ctx.strokeStyle = `rgba(${YEL},${alpha})`; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.fillStyle = `rgba(${YEL},${alpha})`; ctx.fillRect(hx - 2, hy - 2, 4, 4);
+    }
+
+    // nodes (back to front)
+    const order = nodes.map((n, i) => i).sort((p, q) => nodes[p].pz - nodes[q].pz);
+    for (const i of order) {
+      const n = nodes[i], dz = (n.pz + 1.1) / 2.2, hub = hubOf.has(i);
+      let s = (1.4 + 2.4 * dz) * (hub ? 1.7 : 1) + n.flash * 3;
+      const near = Math.hypot(n.px - mouseX, n.py - mouseY) < 26;
+      if (near) { n.flash = Math.max(n.flash, .9); }
+      if (i === 0) continue;
+      const ink = `rgba(${INK},${(.22 + .7 * dz) * n.k})`;
+      ctx.fillStyle = n.flash > .2 ? `rgba(${YEL},${Math.max(.35, n.flash) * n.k})` : ink;
+      ctx.fillRect(n.px - s/2, n.py - s/2, s, s);
+      if (n.flash > .3) { ctx.strokeStyle = `rgba(${YEL},${n.flash * .6})`; ctx.lineWidth = 1; s += 6 + (1 - n.flash) * 10; ctx.strokeRect(n.px - s/2, n.py - s/2, s, s); }
+    }
+
+    // hub labels (front-facing only)
+    ctx.font = `600 ${small ? 9 : 10}px ${MONO}`; ctx.textBaseline = 'middle';
+    for (const h of hubs) {
+      const n = nodes[h.index]; if (n.pz < .05 || intro < .95) continue;
+      const a = Math.min(1, (n.pz - .05) * 3), text = h.label, w = ctx.measureText(text).width + 12;
+      const lx = n.px + 14, ly = n.py - 14;
+      ctx.strokeStyle = `rgba(${INK},${.5 * a})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(n.px + 3, n.py - 3); ctx.lineTo(lx, ly); ctx.stroke();
+      ctx.fillStyle = n.flash > .25 ? `rgba(${YEL},${a})` : `rgba(244,243,237,${.85 * a})`; ctx.fillRect(lx, ly - 9, w, 18);
+      ctx.strokeStyle = `rgba(${INK},${.7 * a})`; ctx.strokeRect(lx + .5, ly - 8.5, w - 1, 17);
+      ctx.fillStyle = `rgba(${INK},${a})`; ctx.fillText(text, lx + 6, ly + .5);
+    }
+
+    // Polaris: the north node
+    const pol = nodes[0], pulse = (t * .45) % 1;
+    if (pol.k > .01) {
+      ctx.fillStyle = `rgba(${YEL},${pol.k})`; ctx.fillRect(pol.px - 5, pol.py - 5, 10, 10);
+      const ps = 10 + pulse * 34; ctx.strokeStyle = `rgba(${YEL},${(1 - pulse) * .9 * pol.k})`; ctx.lineWidth = 1.5; ctx.strokeRect(pol.px - ps/2, pol.py - ps/2, ps, ps);
+      ctx.font = `600 9px ${MONO}`; ctx.fillStyle = `rgba(${INK},${.75 * pol.k})`; ctx.fillText('N 90°', pol.px + 12, pol.py - 12);
+    }
     scene.classList.add('is-live');
   }
-  function stop(){cancelAnimationFrame(raf);raf=0;last=0;}
-  function tick(now) {
-    raf=0;if(!visible||document.hidden||paused||reduced.matches||lost||destroyed){last=0;return;}
-    if(!last)last=now-33;
-    const dt=now-last;
-    if(dt>=30){
-      const seconds=Math.min(dt/1000,.05);elapsed+=seconds;last=now;
-      const ease=1-Math.exp(-seconds*5);
-      const target=alternate?1:Math.min(.95,scrollAmount*1.35);
-      morph+=(target-morph)*ease;tiltX+=(pointerX-tiltX)*ease;tiltY+=(pointerY-tiltY)*ease;
-      draw();
+  function update(dt) {
+    elapsed += dt;
+    intro = Math.min(1, intro + dt / 2.4);
+    const e = 1 - Math.exp(-dt * 3);
+    tiltX += (pointerX - tiltX) * e; tiltY += (pointerY - tiltY) * e;
+    for (const n of nodes) n.flash *= Math.exp(-dt * 2.2);
+    if (intro > .85) for (const pk of packets) {
+      pk.t += dt * pk.speed;
+      if (pk.t >= 1) {
+        const prev = pk.from; pk.from = pk.to; nodes[pk.from].flash = 1;
+        const options = adj[pk.from].filter(j => j !== prev);
+        pk.to = (options.length ? options : adj[pk.from])[Math.floor(random() * (options.length || adj[pk.from].length))];
+        pk.t = 0;
+      }
     }
-    raf=requestAnimationFrame(tick);
+    while (packets.length > (small ? 40 : 70)) packets.shift();
   }
-  function start(){if(visible&&!document.hidden&&!paused&&!reduced.matches&&!lost&&!destroyed&&!raf)raf=requestAnimationFrame(tick);}
-  try{init();}catch(error){console.warn('Polar: static sculpture enabled.');controls.hidden=true;scene.classList.remove('is-live');buffers.forEach(b=>gl.deleteBuffer(b));return;}
-  const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(scene);
-  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else stop();},{threshold:.01});observer.observe(hero);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
-  function motionPreference(){
-    stop();elapsed=0;tiltX=tiltY=pointerX=pointerY=0;morph=alternate?1:0;
-    scene.style.setProperty('--scene-shift','0px');scene.style.setProperty('--scene-turn','0deg');
-    pauseButton.hidden=reduced.matches;draw();start();
+  function stop() { cancelAnimationFrame(raf); raf = 0; last = 0; }
+  function tick(now) {
+    raf = 0; if (!visible || document.hidden || reduced.matches || destroyed) { last = 0; return; }
+    if (!last) last = now - 16;
+    update(Math.min((now - last) / 1000, .05)); last = now; draw();
+    raf = requestAnimationFrame(tick);
   }
-  pauseButton.hidden=reduced.matches;
-  reduced.addEventListener('change',motionPreference);
-  pauseButton.addEventListener('click',()=>{
-    paused=!paused;pauseButton.setAttribute('aria-pressed',String(paused));
-    pauseButton.textContent=paused?'▶':'Ⅱ';pauseButton.setAttribute('aria-label',paused?pauseButton.dataset.play:pauseButton.dataset.pause);
-    if(paused)stop();else start();
-  });
-  turnButton.addEventListener('click',()=>{
-    alternate=!alternate;turnButton.setAttribute('aria-pressed',String(alternate));
-    if(paused||reduced.matches){morph=alternate?1:0;draw();}else start();
-  });
-  scene.addEventListener('pointermove',event=>{
-    if(reduced.matches||paused)return;
-    const r=scene.getBoundingClientRect();pointerX=((event.clientX-r.left)/r.width-.5)*1.5;pointerY=((event.clientY-r.top)/r.height-.5)*.8;
-  },{passive:true});
-  const release=()=>{pointerX=pointerY=0;};scene.addEventListener('pointerleave',release);scene.addEventListener('pointerup',release);scene.addEventListener('pointercancel',release);
-  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();lost=true;stop();scene.classList.remove('is-live');controls.hidden=true;});
-  canvas.addEventListener('webglcontextrestored',()=>{try{init();start();}catch(error){controls.hidden=true;scene.classList.remove('is-live');}});
-  addEventListener('pagehide',event=>{
-    stop();if(event.persisted)return;destroyed=true;resizeObserver.disconnect();observer.disconnect();buffers.forEach(b=>gl.deleteBuffer(b));gl.deleteProgram(program);
-  });
-  addEventListener('pageshow',()=>{if(!destroyed)start();});
+  function start() { if (visible && !document.hidden && !reduced.matches && !destroyed && !raf) raf = requestAnimationFrame(tick); }
+  const resizeObserver = new ResizeObserver(resize); resizeObserver.observe(scene);
+  const observer = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; if (visible) start(); else stop(); }, {threshold: .01}); observer.observe(hero);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
+  reduced.addEventListener('change', () => { stop(); intro = 1; tiltX = tiltY = 0; draw(); start(); });
+  hero.addEventListener('pointermove', event => {
+    const r = scene.getBoundingClientRect();
+    mouseX = event.clientX - r.left; mouseY = event.clientY - r.top;
+    if (reduced.matches) return;
+    pointerX = (mouseX / r.width - .5) * .7; pointerY = (mouseY / r.height - .5) * .35;
+  }, {passive: true});
+  hero.addEventListener('pointerdown', event => {
+    const r = scene.getBoundingClientRect(), x = event.clientX - r.left, y = event.clientY - r.top;
+    let best = -1, bd = 1e9;
+    nodes.forEach((n, i) => { const d = Math.hypot(n.px - x, n.py - y); if (d < bd && n.pz > -.2) { bd = d; best = i; } });
+    if (best < 0 || bd > 90) return;
+    nodes[best].flash = 1; for (let i = 0; i < 8; i++) launch(best);
+    if (reduced.matches) draw();
+  }, {passive: true});
+  hero.addEventListener('pointerleave', () => { pointerX = pointerY = 0; mouseX = mouseY = -1e4; });
+  addEventListener('pagehide', event => { stop(); if (event.persisted) return; destroyed = true; resizeObserver.disconnect(); observer.disconnect(); });
+  addEventListener('pageshow', () => { if (!destroyed) start(); });
+  resize();
 })();
