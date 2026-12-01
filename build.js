@@ -14,9 +14,9 @@ const GA_ID = 'GTM-5DNNBSDF';        // Google tag ID as shown in Analytics > Da
 const META_PIXEL = '';   // Meta pixel ID (digits only)
 const GSC_TOKEN = '';    // Google Search Console verification token (content of the meta tag)
 const CONSENT = {
-  es:{text:'Usamos cookies de analítica (Google Analytics) para medir las visitas y mejorar la web. Solo se activan si aceptas.', yes:'Aceptar', no:'Rechazar', open:'Cookies'},
-  ca:{text:'Fem servir galetes d’analítica (Google Analytics) per mesurar les visites i millorar el web. Només s’activen si acceptes.', yes:'Acceptar', no:'Rebutjar', open:'Galetes'},
-  en:{text:'We use analytics cookies (Google Analytics) to measure visits and improve the site. They are only enabled if you accept.', yes:'Accept', no:'Reject', open:'Cookies'}
+  es:{text:'Usamos cookies de analítica (Google Analytics) para medir las visitas y mejorar la web. Solo se activan si aceptas. <a href="/legal.html#cookies">Más información</a>.', yes:'Aceptar', no:'Rechazar', open:'Cookies'},
+  ca:{text:'Fem servir galetes d’analítica (Google Analytics) per mesurar les visites i millorar el web. Només s’activen si acceptes. <a href="/legal.html#cookies">Més informació</a>.', yes:'Acceptar', no:'Rebutjar', open:'Galetes'},
+  en:{text:'We use analytics cookies (Google Analytics) to measure visits and improve the site. They are only enabled if you accept. <a href="/legal.html#cookies">More information</a>.', yes:'Accept', no:'Reject', open:'Cookies'}
 };
 function consentBlock(lang){
   if (!GA_ID && !META_PIXEL) return '';
@@ -24,6 +24,9 @@ function consentBlock(lang){
   return '<div class="consent" id="consent" hidden role="dialog" aria-label="Cookies"><p>'+c.text+'</p><div class="consent-btns"><button type="button" class="btn btn-ghost" id="consent-no">'+c.no+'</button><button type="button" class="btn btn-gold" id="consent-yes">'+c.yes+'</button></div></div>\n'+
     '<script type="application/json" id="track-data">'+JSON.stringify({ga:GA_ID, pixel:META_PIXEL})+'</'+'script>\n';
 }
+// Booking link (Calendly, Cal.com, Google Calendar…). While empty, no booking button is shown.
+const BOOKING_URL = '';
+const OG_IMAGE = 'og-image-v3.jpg';
 const FORM_KEY = 'c070d5d3-1854-4e62-8bfb-cd42bbfa4aaf';
 const WA_DISPLAY = '647 06 98 50';
 const WAICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-4px"><path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.69 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>';
@@ -209,7 +212,7 @@ const DIAG = {
     sub:'Unos <b>{eur} €</b> al año: el equivalente a <b>{fte}</b> personas a jornada completa.',
     actionsTitle:'Por dónde empezaría',
     note:'Supuestos: 46 semanas laborables y un 40 % de las horas repetitivas automatizable. Es una estimación orientativa, no un presupuesto. No guardamos ningún dato.',
-    waBtn:'Recibir el plan por WhatsApp', mail:{label:'O déjanos tu email y te lo enviamos', ph:'nombre@empresa.com', btn:'Enviarme el plan', sending:'Enviando…', sent:'Recibido. Te escribiremos con el plan detallado.', error:'No se ha podido enviar. Escríbenos a '+EMAIL+'.', invalid:'Escribe un email válido.', consent:'Usaremos tu email solo para responderte.'}, subject:'Diagnóstico de automatización',
+    waBtn:'Recibir el plan por WhatsApp', mail:{label:'O déjanos tu email y te lo enviamos', ph:'nombre@empresa.com', btn:'Enviarme el plan', sending:'Enviando…', sent:'Recibido. Te escribiremos con el plan detallado.', error:'No se ha podido enviar. Escríbenos a '+EMAIL+'.', invalid:'Escribe un email válido.', consent:'Usaremos tu email solo para responderte. <a href="/legal.html#privacidad">Privacidad</a>.'}, subject:'Diagnóstico de automatización',
     actions:{
       speed:['Respuesta a leads en menos de 5 minutos','Un asistente contesta y cualifica cada consulta al instante por WhatsApp o email, y avisa al comercial cuando el lead está listo.'],
       wa:['Atención automática de consultas frecuentes','Un agente de IA resuelve las preguntas repetidas y pasa a una persona solo lo que lo necesita.'],
@@ -233,7 +236,7 @@ const DIAG = {
     sub:'Uns <b>{eur} €</b> l’any: l’equivalent a <b>{fte}</b> persones a jornada completa.',
     actionsTitle:'Per on començaria',
     note:'Supòsits: 46 setmanes laborables i un 40 % de les hores repetitives automatitzable. És una estimació orientativa, no un pressupost. No desem cap dada.',
-    waBtn:'Rebre el pla per WhatsApp', mail:{label:'O deixa’ns el teu email i t’ho enviem', ph:'nom@empresa.com', btn:'Envia’m el pla', sending:'Enviant…', sent:'Rebut. T’escriurem amb el pla detallat.', error:'No s’ha pogut enviar. Escriu-nos a '+EMAIL+'.', invalid:'Escriu un email vàlid.', consent:'Farem servir el teu email només per respondre’t.'}, subject:'Diagnòstic d’automatització',
+    waBtn:'Rebre el pla per WhatsApp', mail:{label:'O deixa’ns el teu email i t’ho enviem', ph:'nom@empresa.com', btn:'Envia’m el pla', sending:'Enviant…', sent:'Rebut. T’escriurem amb el pla detallat.', error:'No s’ha pogut enviar. Escriu-nos a '+EMAIL+'.', invalid:'Escriu un email vàlid.', consent:'Farem servir el teu email només per respondre’t. <a href="/legal.html#privacidad">Privacitat</a>.'}, subject:'Diagnòstic d’automatització',
     actions:{
       speed:['Resposta a leads en menys de 5 minuts','Un assistent contesta i qualifica cada consulta a l’instant per WhatsApp o email, i avisa el comercial quan el lead està a punt.'],
       wa:['Atenció automàtica de consultes freqüents','Un agent d’IA resol les preguntes repetides i passa a una persona només el que cal.'],
@@ -257,7 +260,7 @@ const DIAG = {
     sub:'About <b>€{eur}</b> a year: the equivalent of <b>{fte}</b> full-time people.',
     actionsTitle:'Where I would start',
     note:'Assumptions: 46 working weeks and 40% of repetitive hours can be automated. This is a rough estimate, not a quote. We store no data.',
-    waBtn:'Get the plan on WhatsApp', mail:{label:'Or leave your email and we will send it', ph:'name@company.com', btn:'Send me the plan', sending:'Sending…', sent:'Received. We will write to you with the detailed plan.', error:'It could not be sent. Write to us at '+EMAIL+'.', invalid:'Enter a valid email.', consent:'We will use your email only to reply to you.'}, subject:'Automation diagnosis',
+    waBtn:'Get the plan on WhatsApp', mail:{label:'Or leave your email and we will send it', ph:'name@company.com', btn:'Send me the plan', sending:'Sending…', sent:'Received. We will write to you with the detailed plan.', error:'It could not be sent. Write to us at '+EMAIL+'.', invalid:'Enter a valid email.', consent:'We will use your email only to reply to you. <a href="/legal.html#privacidad">Privacy</a>.'}, subject:'Automation diagnosis',
     actions:{
       speed:['Reply to leads in under 5 minutes','An assistant answers and qualifies every enquiry instantly by WhatsApp or email, and alerts sales when the lead is ready.'],
       wa:['Automatic answers to frequent enquiries','An AI agent handles repeated questions and hands over to a person only what needs one.'],
@@ -316,12 +319,130 @@ function caseSection(lang){
     '<ul class="tags" data-in>'+c.items.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></section>';
 }
 
+// ---------- Shared chrome for the home page and the Spanish sub-pages ----------
+const LEGAL = { es:['Legal','Aviso legal','Privacidad','Cookies'], ca:['Legal','Avís legal','Privacitat','Galetes'], en:['Legal','Legal notice','Privacy','Cookies'] };
+const ABOUT = {
+  es: { label:'Quién hay detrás', text:'Soy <em>Pol Valés.</em> He liderado el marketing y la tecnología de un grupo de clínicas que pasó de 3 a más de 50 centros. Desde Polar hago lo mismo para otras empresas: <em>menos trabajo manual y más ventas.</em>' },
+  ca: { label:'Qui hi ha al darrere', text:'Soc <em>Pol Valés.</em> He liderat el màrqueting i la tecnologia d’un grup de clíniques que va passar de 3 a més de 50 centres. Des de Polar faig el mateix per a altres empreses: <em>menys feina manual i més vendes.</em>' },
+  en: { label:'Who is behind it', text:'I am <em>Pol Valés.</em> I led marketing and technology for a clinic group that grew from 3 to more than 50 centres. At Polar I do the same for other companies: <em>less manual work and more sales.</em>' }
+};
+function aboutSection(lang){
+  const a = ABOUT[lang];
+  const photo = fs.existsSync('pol.jpg') ? '<img src="/pol.jpg" alt="Pol Valés" class="about-photo" width="240" height="240" loading="lazy" data-in>' : '';
+  return '<section class="about" id="pol"><div class="wrap"><h2 class="label" data-in>'+a.label+'</h2>'+photo+'<p class="about-text" data-in>'+a.text+'</p></div></section>';
+}
+function contactButtons(lang){
+  const t = T[lang];
+  return (BOOKING_URL ? '<a href="'+BOOKING_URL+'" class="btn btn-ink" target="_blank" rel="noopener" data-book>'+t.cta_b1+'</a>' : '')+
+    '<a href="https://wa.me/'+WA+'" class="btn '+(BOOKING_URL?'btn-line':'btn-ink')+'" target="_blank" rel="noopener">'+WAICON+' '+t.wa+'</a><a href="mailto:'+EMAIL+'" class="btn btn-line">'+EMAIL+'</a>';
+}
+function siteFooter(lang, home){
+  const t = T[lang], l = LEGAL[lang];
+  return '<a class="wa-float" href="https://wa.me/'+WA+'" aria-label="WhatsApp '+WA_DISPLAY+'" target="_blank" rel="noopener">'+WAICON+'</a>\n'+
+  '<footer><div class="wrap foot-in">'+
+    '<div><img src="/logo-dark.svg" alt="Polar Consulting Group" class="foot-img" width="112" height="17"><div class="foot-tag">'+t.foot_tag+' · Barcelona</div></div>'+
+    '<div class="foot-col"><h5>'+t.foot_links+'</h5><a href="'+home+'#serveis">'+t.nav[0]+'</a><a href="'+home+'#diagnostico">'+EXPERIENCE[lang].calc+'</a><a href="'+home+'#proces">'+t.nav[1]+'</a></div>'+
+    (lang==='es' ? '<div class="foot-col"><h5>'+t.nav[0]+'</h5>'+SERVICES.map(s=>'<a href="/'+s.file+'">'+s.short+'</a>').join('')+'</div>' : '')+
+    '<div class="foot-col"><h5>'+t.foot_contact+'</h5><a href="mailto:'+EMAIL+'">'+EMAIL+'</a><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp '+WA_DISPLAY+'</a></div>'+
+    '<div class="foot-col"><h5>'+l[0]+'</h5><a href="/legal.html">'+l[1]+'</a><a href="/legal.html#privacidad">'+l[2]+'</a><a href="/legal.html#cookies">'+l[3]+'</a></div>'+
+  '</div><div class="wrap foot-note">© 2026 Polar Consulting Group · '+t.foot_note+((GA_ID||META_PIXEL)?' · <button type="button" class="cookie-open" id="cookie-open">'+CONSENT[lang].open+'</button>':'')+'</div></footer>\n'+
+  consentBlock(lang)+
+  '<script src="/polar-experience.js?v='+assetVersion+'" defer></'+'script>\n</body>\n</html>\n';
+}
+
+// ---------- Spanish service pages ----------
+const SERVICES = [
+  { file:'automatizacion-whatsapp.html', short:'Automatización de WhatsApp', row:5,
+    title:'Automatización de WhatsApp para empresas | Polar Consulting Group',
+    desc:'Automatizamos la atención y la captación por WhatsApp de tu empresa: respuesta inmediata a cada lead, cualificación, citas y seguimiento, conectado a tu CRM.',
+    h1:['WhatsApp que responde solo.','Y vende.'],
+    lead:'Automatizamos la atención y la captación por WhatsApp: cada consulta recibe respuesta al momento, se cualifica y llega a tu equipo lista para cerrar.',
+    problems:[['Leads que se enfrían','Cuando la primera respuesta tarda horas, muchas consultas ya han escrito a otro.'],['Un equipo que repite lo mismo','Horarios, precios, disponibilidad: las mismas preguntas ocupan horas cada semana.'],['Conversaciones sin seguimiento','Sin registro en el CRM, nadie sabe qué se prometió ni a quién hay que volver a escribir.']],
+    includes:['Asistente de IA entrenado con la información de tu negocio','Cualificación de leads y aviso al comercial','Reserva de citas y recordatorios automáticos','Seguimiento de presupuestos y leads sin respuesta','Integración con tu CRM y tus formularios','Panel con volumen, tiempos de respuesta y conversión'] },
+  { file:'implantacion-crm.html', short:'Implantación de CRM', row:2,
+    title:'Implantación de CRM para empresas | Polar Consulting Group',
+    desc:'Implantamos y conectamos tu CRM con la web, WhatsApp y la publicidad para que cada lead y cada venta queden registrados sin trabajo manual.',
+    h1:['Un CRM que tu equipo','usa de verdad.'],
+    lead:'Implantamos y conectamos tu CRM para que cada lead, cada conversación y cada venta queden registrados sin trabajo manual.',
+    problems:[['Datos repartidos','Excel, correo, WhatsApp y la cabeza de cada comercial: nadie tiene la foto completa.'],['Un CRM que nadie rellena','Si registrar cuesta más que vender, el equipo deja de usarlo.'],['Decisiones a ojo','Sin datos fiables no se sabe qué canal trae clientes ni dónde se pierden las ventas.']],
+    includes:['Diagnóstico de los procesos comerciales','Configuración del embudo, los campos y los permisos','Migración y limpieza de datos','Integración con web, formularios, WhatsApp y publicidad','Automatizaciones de seguimiento y tareas','Cuadros de mando y formación al equipo'] },
+  { file:'captacion-leads.html', short:'Captación de leads', row:3,
+    title:'Captación de leads para empresas | Polar Consulting Group',
+    desc:'Diseñamos y gestionamos la captación de tu empresa: campañas de pago, páginas de aterrizaje, seguimiento de cada lead y medición del retorno.',
+    h1:['Más leads.','Y mejor medidos.'],
+    lead:'Diseñamos y gestionamos la captación de tu empresa de punta a punta: campañas, páginas de aterrizaje, seguimiento y medición del retorno.',
+    problems:[['Inversión sin retorno claro','Se gasta en publicidad, pero nadie puede decir cuánto vuelve por cada euro.'],['Leads de poca calidad','Muchos formularios y pocas ventas: el problema suele estar en el mensaje, la segmentación o el seguimiento.'],['Crecer sin perder el control','Escalar la inversión sin una medición fiable multiplica también lo que se desperdicia.']],
+    includes:['Estrategia de canales y presupuesto','Campañas de publicidad de pago','Páginas de aterrizaje pensadas para convertir','Medición de conversiones y atribución','Seguimiento automático de cada lead','Informe periódico con coste por lead y retorno'] },
+  { file:'agentes-ia.html', short:'Agentes de IA', row:0,
+    title:'Agentes de IA y automatización de procesos | Polar Consulting Group',
+    desc:'Construimos agentes de IA y automatizaciones a medida que se encargan de las tareas repetitivas de tu empresa, con revisión humana donde hace falta.',
+    h1:['Agentes de IA','que hacen el trabajo.'],
+    lead:'Construimos agentes y automatizaciones a medida que se encargan de las tareas repetitivas de tu empresa, con revisión humana donde hace falta.',
+    problems:[['Horas en tareas repetitivas','Copiar datos, clasificar correos, preparar informes: trabajo necesario que no aporta margen.'],['Errores manuales','Cada dato tecleado a mano es una oportunidad de equivocarse.'],['Equipos que no escalan','Si cada cliente nuevo exige más manos, crecer cuesta lo mismo que se gana.']],
+    includes:['Mapa de procesos y cálculo del ahorro','Agentes de IA a medida para atención, ventas y administración','Lectura automática de facturas y documentos','Integración entre tus sistemas: CRM, ERP y hojas de cálculo','Informes y cuadros de mando automáticos','Supervisión, métricas y mejora continua'] }
+];
+
+function docPage(o){
+  const t = T.es, url = BASE+'/'+o.file;
+  return '<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'+
+  '<title>'+o.title+'</title>\n<meta name="description" content="'+o.desc+'">\n<link rel="canonical" href="'+url+'">\n'+
+  '<meta name="theme-color" content="#ffffff">\n<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'+
+  '<meta property="og:type" content="website">\n<meta property="og:locale" content="es_ES">\n<meta property="og:title" content="'+o.title+'">\n<meta property="og:description" content="'+o.desc+'">\n<meta property="og:url" content="'+url+'">\n<meta property="og:site_name" content="Polar Consulting Group">\n<meta property="og:image" content="'+BASE+'/'+OG_IMAGE+'">\n<meta name="twitter:card" content="summary_large_image">\n'+
+  '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">\n'+
+  '<script>document.documentElement.className="js";setTimeout(function(){document.documentElement.classList.add("shown")},4000)</'+'script>\n'+
+  (o.ld ? '<script type="application/ld+json">'+JSON.stringify(o.ld)+'</'+'script>\n' : '')+
+  '<link rel="stylesheet" href="/polar-experience.css?v='+assetVersion+'">\n</head>\n<body>\n'+
+  '<a href="#main" class="skip">'+t.skip+'</a>\n'+
+  '<nav id="nav"><div class="wrap nav-in"><a href="/" class="brand"><img src="/logo-dark.svg" alt="Polar Consulting Group" class="brand-img" width="112" height="17"></a>'+
+    '<div class="nav-right"><a href="/#serveis" class="nav-link">'+t.nav[0]+'</a><a href="/#contacte" class="nav-link">'+MIN.es.nav+'</a></div></div></nav>\n'+
+  o.body+'\n'+siteFooter('es','/');
+}
+
+function servicePage(s){
+  const t = T.es, pad = i => '0'+(i+1);
+  const body = '<header class="hero page-hero"><div class="wrap"><p class="label"><a href="/#serveis">'+t.nav[0]+'</a> / '+s.short+'</p>'+
+    '<h1><b class="ln"><i>'+s.h1[0]+'</i></b> <b class="ln dim"><i>'+s.h1[1]+'</i></b></h1><p class="lead" data-in style="--d:.45s">'+s.lead+'</p>'+
+    '<div class="hero-cta" data-in style="--d:.55s"><a href="/#diagnostico" class="btn btn-ink">'+EXPERIENCE.es.calc+'</a><a href="https://wa.me/'+WA+'" class="btn btn-line" target="_blank" rel="noopener">'+t.navcta+'</a></div></div></header>\n'+
+    '<main id="main">\n'+
+    '<section><div class="wrap"><h2 class="label" data-in>Qué resolvemos</h2><div class="rows plain">'+s.problems.map((p,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></article>').join('')+'</div></div></section>\n'+
+    '<section><div class="wrap"><h2 class="label" data-in>Qué incluye</h2><ul class="checks">'+s.includes.map((x,i)=>'<li data-in style="--d:'+(i*.05)+'s">'+x+'</li>').join('')+'</ul></div></section>\n'+
+    '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+t.proc.map((p,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s"><span>'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>').join('')+'</div></div></section>\n'+
+    '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN.es.contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons('es')+'</div></div></section>\n'+
+    '</main>';
+  const ld = {"@context":"https://schema.org","@type":"Service","name":s.short,"description":s.desc,"url":BASE+'/'+s.file,"areaServed":{"@type":"Country","name":"Spain"},"provider":{"@type":"ProfessionalService","name":"Polar Consulting Group","url":BASE+'/'}};
+  return docPage({file:s.file, title:s.title, desc:s.desc, body, ld});
+}
+
+// ---------- Legal page (Spanish). Draft: have it reviewed before relying on it. ----------
+function legalPage(){
+  const owner = 'POLAR CONSULTING GROUP 33 SL', addr = 'Carrer Mallorca 312, 2-1, 08037 Barcelona';
+  const body = '<header class="hero page-hero"><div class="wrap"><h1><b class="ln"><i>Aviso legal,</i></b> <b class="ln dim"><i>privacidad y cookies.</i></b></h1></div></header>\n<main id="main"><section><div class="wrap prose">'+
+  '<h2 id="aviso">Aviso legal</h2>'+
+  '<p>Este sitio web, polarconsultinggroup.com, es titularidad de '+owner+', con NIF B75764274 y domicilio en '+addr+'. Puedes contactar en <a href="mailto:'+EMAIL+'">'+EMAIL+'</a>.</p>'+
+  '<p>El sitio informa sobre los servicios de consultoría tecnológica de la empresa. Los textos, el diseño y el código son propiedad de su titular o se usan con licencia, y no pueden reproducirse sin permiso.</p>'+
+  '<p>La calculadora de diagnóstico ofrece estimaciones orientativas a partir de los datos que introduces y de los supuestos que se indican junto al resultado. No constituye un presupuesto ni una garantía de resultados.</p>'+
+  '<p>Este sitio se rige por la legislación española.</p>'+
+  '<h2 id="privacidad">Política de privacidad</h2>'+
+  '<h3>Responsable</h3><p>'+owner+', NIF B75764274, '+addr+'. Contacto: <a href="mailto:'+EMAIL+'">'+EMAIL+'</a>.</p>'+
+  '<h3>Qué datos tratamos</h3><ul><li>Los que nos envías con el formulario del diagnóstico: tu email, el nombre de tu empresa si lo indicas y las respuestas de la calculadora.</li><li>Los que nos facilitas al escribirnos por WhatsApp o por correo electrónico.</li><li>Datos de navegación recogidos con Google Analytics, solo si aceptas las cookies.</li></ul>'+
+  '<h3>Para qué y con qué base</h3><p>Usamos tus datos para responder a tu solicitud y enviarte la información que pides, sobre la base de tu consentimiento y de la aplicación de medidas previas a un posible contrato. Los datos de navegación se usan para medir el uso de la web, sobre la base de tu consentimiento.</p>'+
+  '<h3>Quién interviene</h3><p>Para prestar el servicio usamos proveedores que tratan datos por nuestra cuenta: Web3Forms (envío del formulario), Google (analítica), GitHub (alojamiento de la web), nuestro proveedor de correo electrónico y WhatsApp, si eliges escribirnos por ese canal. Algunos de ellos pueden tratar datos fuera del Espacio Económico Europeo. No vendemos ni cedemos tus datos a terceros para sus propios fines.</p>'+
+  '<h3>Cuánto tiempo</h3><p>Conservamos tus datos mientras dure la relación contigo o hasta que nos pidas que los eliminemos, y después solo durante los plazos que exija la ley.</p>'+
+  '<h3>Tus derechos</h3><p>Puedes acceder a tus datos, rectificarlos, suprimirlos, oponerte a su tratamiento, limitarlo o pedir su portabilidad escribiendo a <a href="mailto:'+EMAIL+'">'+EMAIL+'</a>. Puedes retirar tu consentimiento en cualquier momento. Si crees que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>'+
+  '<h2 id="cookies">Política de cookies</h2>'+
+  '<p>Este sitio no instala cookies de analítica hasta que las aceptas. Si aceptas, se carga Google Analytics, que usa cookies propias de este dominio (como <code>_ga</code>) para distinguir visitantes y medir el uso de la web.</p>'+
+  '<p>Tu elección se guarda en el almacenamiento local de tu navegador con el nombre <code>polar-consent</code>, para no volver a preguntarte. La calculadora de diagnóstico funciona en tu navegador y no guarda nada.</p>'+
+  '<p>Puedes cambiar tu elección cuando quieras con el enlace «Cookies» que aparece al pie de cada página, o borrando los datos de este sitio en tu navegador.</p>'+
+  '</div></section></main>';
+  return docPage({file:'legal.html', title:'Aviso legal, privacidad y cookies | Polar Consulting Group', desc:'Aviso legal, política de privacidad y política de cookies de polarconsultinggroup.com.', body});
+}
+
 function ld(lang){
   const m = META[lang];
   const obj = {
     "@context":"https://schema.org","@type":"ProfessionalService",
     "name":"Polar Consulting Group","description":m.desc,"url":URLS[lang],
-    "email":EMAIL,"image":BASE+"/og-image-v2.jpg","logo":BASE+"/logo.png","priceRange":"€€",
+    "email":EMAIL,"image":BASE+"/"+OG_IMAGE,"logo":BASE+"/logo.png","priceRange":"€€",
     "inLanguage":lang,
     "areaServed":[{"@type":"Country","name":"Spain"},{"@type":"Place","name":"Europe"},{"@type":"Country","name":"France"},{"@type":"Country","name":"Germany"},{"@type":"Country","name":"Netherlands"},{"@type":"Country","name":"Italy"},{"@type":"Country","name":"Portugal"},{"@type":"Country","name":"Ireland"},{"@type":"Country","name":"United Kingdom"},{"@type":"Country","name":"Switzerland"}],
     "address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressRegion":"Catalunya","addressCountry":"ES"},
@@ -351,7 +472,8 @@ function langSwitch(lang){
 function page(lang){
   const t=T[lang], m=META[lang], n=MIN[lang];
   const pad = i => '0'+(i+1);
-  const svc = t.svc.map((s,i) => '<article class="row" style="--i:'+i+'" data-n="'+pad(i)+'"><span class="row-n">'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p><span class="row-count" aria-hidden="true">'+pad(i)+' / '+pad(t.svc.length-1)+'</span></article>').join('');
+  const more = i => { const sv = lang==='es' && SERVICES.find(x => x.row===i); return sv ? ' <a class="row-more" href="/'+sv.file+'">Ver más →</a>' : ''; };
+  const svc = t.svc.map((s,i) => '<article class="row" style="--i:'+i+'" data-n="'+pad(i)+'"><span class="row-n">'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+more(i)+'</p><span class="row-count" aria-hidden="true">'+pad(i)+' / '+pad(t.svc.length-1)+'</span></article>').join('');
   const proc = t.proc.map((s,i) => '<div class="step" data-in style="--d:'+(i*.1)+'s"><span>'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>').join('');
 
   return '<!DOCTYPE html>\n<html lang="'+t.htmllang+'">\n<head>\n'+
@@ -370,12 +492,12 @@ function page(lang){
   '<meta property="og:description" content="'+m.socialDesc+'">\n'+
   '<meta property="og:url" content="'+URLS[lang]+'">\n'+
   '<meta property="og:site_name" content="Polar Consulting Group">\n'+
-  '<meta property="og:image" content="'+BASE+'/og-image-v2.jpg">\n'+
+  '<meta property="og:image" content="'+BASE+'/'+OG_IMAGE+'">\n'+
   '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'+
   '<meta name="twitter:card" content="summary_large_image">\n'+
   '<meta name="twitter:title" content="'+m.socialTitle+'">\n'+
   '<meta name="twitter:description" content="'+m.socialDesc+'">\n'+
-  '<meta name="twitter:image" content="'+BASE+'/og-image-v2.jpg">\n'+
+  '<meta name="twitter:image" content="'+BASE+'/'+OG_IMAGE+'">\n'+
   '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'+
   '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">\n'+
   '<script>document.documentElement.className="js";setTimeout(function(){document.documentElement.classList.add("shown")},4000)</'+'script>\n'+
@@ -390,19 +512,13 @@ function page(lang){
   '<main id="main">\n'+
   '<section class="statement"><div class="wrap"><p class="reveal" data-reveal>'+n.statement+'</p></div></section>\n'+
   caseSection(lang)+'\n'+
+  aboutSection(lang)+'\n'+
   '<section id="serveis"><div class="wrap"><h2 class="label" data-in>'+t.nav[0]+'</h2><div class="rows">'+svc+'</div></div></section>\n'+
   diagSection(lang)+'\n'+
   '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+proc+'</div></div></section>\n'+
-  '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+n.contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s"><a href="https://wa.me/'+WA+'" class="btn btn-ink" target="_blank" rel="noopener">'+WAICON+' '+t.wa+'</a><a href="mailto:'+EMAIL+'" class="btn btn-line">'+EMAIL+'</a></div></div></section>\n'+
+  '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+n.contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons(lang)+'</div></div></section>\n'+
   '</main>\n'+
-  '<a class="wa-float" href="https://wa.me/'+WA+'" aria-label="WhatsApp '+WA_DISPLAY+'" target="_blank" rel="noopener">'+WAICON+'</a>\n'+
-  '<footer><div class="wrap foot-in">'+
-    '<div><img src="/logo-dark.svg" alt="Polar Consulting Group" class="foot-img" width="112" height="17"><div class="foot-tag">'+t.foot_tag+' · Barcelona</div></div>'+
-    '<div class="foot-col"><h5>'+t.foot_links+'</h5><a href="#serveis">'+t.nav[0]+'</a><a href="#diagnostico">'+EXPERIENCE[lang].calc+'</a><a href="#proces">'+t.nav[1]+'</a></div>'+
-    '<div class="foot-col"><h5>'+t.foot_contact+'</h5><a href="mailto:'+EMAIL+'">'+EMAIL+'</a><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp '+WA_DISPLAY+'</a></div>'+
-  '</div><div class="wrap foot-note">© 2026 Polar Consulting Group · '+t.foot_note+((GA_ID||META_PIXEL)?' · <button type="button" class="cookie-open" id="cookie-open">'+CONSENT[lang].open+'</button>':'')+'</div></footer>\n'+
-  consentBlock(lang)+
-  '<script src="/polar-experience.js?v='+assetVersion+'" defer></'+'script>\n</body>\n</html>\n';
+  siteFooter(lang, '');
 }
 
 Object.keys(FILES).forEach(function(lang){ fs.writeFileSync(FILES[lang], page(lang)); console.log('wrote', FILES[lang]); });
@@ -410,11 +526,15 @@ Object.keys(FILES).forEach(function(lang){ fs.writeFileSync(FILES[lang], page(la
 // es.html was the Spanish URL before Spanish became the default: keep it as a redirect to /
 fs.writeFileSync('es.html', '<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="UTF-8">\n<title>Polar Consulting Group</title>\n<link rel="canonical" href="'+URLS.es+'">\n<meta http-equiv="refresh" content="0; url=/">\n</head>\n<body><a href="/">polarconsultinggroup.com</a></body>\n</html>\n'); console.log('wrote es.html (redirect)');
 
+SERVICES.forEach(function(s){ fs.writeFileSync(s.file, servicePage(s)); console.log('wrote', s.file); });
+fs.writeFileSync('legal.html', legalPage()); console.log('wrote legal.html');
+
 const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+
   ['es','ca','en'].map(function(l){
     var alts = ['es','ca','en'].map(function(x){return '    <xhtml:link rel="alternate" hreflang="'+x+'" href="'+URLS[x]+'"/>';}).join('\n')+'\n    <xhtml:link rel="alternate" hreflang="x-default" href="'+URLS.es+'"/>';
     return '  <url>\n    <loc>'+URLS[l]+'</loc>\n'+alts+'\n    <changefreq>monthly</changefreq>\n    <priority>'+(l==='es'?'1.0':'0.8')+'</priority>\n  </url>';
-  }).join('\n')+'\n</urlset>\n';
+  }).join('\n')+'\n'+
+  SERVICES.map(function(s){ return '  <url>\n    <loc>'+BASE+'/'+s.file+'</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>'; }).join('\n')+'\n</urlset>\n';
 fs.writeFileSync('sitemap.xml', sm); console.log('wrote sitemap.xml');
 
 fs.writeFileSync('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: '+BASE+'/sitemap.xml\n'); console.log('wrote robots.txt');
