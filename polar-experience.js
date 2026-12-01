@@ -62,8 +62,15 @@
 
   // The nav steps aside while reading down and returns on the way up; the media block grows to full bleed.
   let lastY = window.scrollY;
+  const rows = [...document.querySelectorAll('.row')];
   function motion() {
     const y = window.scrollY;
+    // Stacked service cards: a card is "on" once it enters, and "past" once the next one has slid over it.
+    const tops = rows.map(row => row.getBoundingClientRect().top);
+    rows.forEach((row, i) => {
+      if (tops[i] < innerHeight * .85) row.classList.add('on');
+      row.classList.toggle('past', i < rows.length - 1 && tops[i + 1] - tops[i] < 170);
+    });
     nav.classList.toggle('away', y > 400 && y > lastY);
     lastY = y;
     if (scene && !reduced.matches) {

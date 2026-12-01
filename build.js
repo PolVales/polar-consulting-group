@@ -351,7 +351,7 @@ function langSwitch(lang){
 function page(lang){
   const t=T[lang], m=META[lang], n=MIN[lang];
   const pad = i => '0'+(i+1);
-  const svc = t.svc.map((s,i) => '<article class="row" style="--i:'+i+'"><span class="row-n">'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></article>').join('');
+  const svc = t.svc.map((s,i) => '<article class="row" style="--i:'+i+'" data-n="'+pad(i)+'"><span class="row-n">'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p><span class="row-count" aria-hidden="true">'+pad(i)+' / '+pad(t.svc.length-1)+'</span></article>').join('');
   const proc = t.proc.map((s,i) => '<div class="step" data-in style="--d:'+(i*.1)+'s"><span>'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>').join('');
 
   return '<!DOCTYPE html>\n<html lang="'+t.htmllang+'">\n<head>\n'+
