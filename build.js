@@ -9,6 +9,21 @@ const BASE = 'https://polarconsultinggroup.com';
 const EMAIL = 'info@polarconsultinggroup.com';
 const WA = '34647069850';
 // Web3Forms public access key (https://web3forms.com). While empty, the email form stays hidden.
+// Analytics. While both IDs are empty nothing is loaded and no cookie banner is shown.
+const GA_ID = '';        // Google Analytics 4 measurement ID, e.g. G-XXXXXXXXXX
+const META_PIXEL = '';   // Meta pixel ID (digits only)
+const GSC_TOKEN = '';    // Google Search Console verification token (content of the meta tag)
+const CONSENT = {
+  es:{text:'Usamos cookies de analítica y publicidad (Google Analytics y Meta) para medir las visitas y mejorar nuestras campañas. Solo se activan si aceptas.', yes:'Aceptar', no:'Rechazar', open:'Cookies'},
+  ca:{text:'Fem servir galetes d’analítica i publicitat (Google Analytics i Meta) per mesurar les visites i millorar les nostres campanyes. Només s’activen si acceptes.', yes:'Acceptar', no:'Rebutjar', open:'Galetes'},
+  en:{text:'We use analytics and advertising cookies (Google Analytics and Meta) to measure visits and improve our campaigns. They are only enabled if you accept.', yes:'Accept', no:'Reject', open:'Cookies'}
+};
+function consentBlock(lang){
+  if (!GA_ID && !META_PIXEL) return '';
+  const c = CONSENT[lang];
+  return '<div class="consent" id="consent" hidden role="dialog" aria-label="Cookies"><p>'+c.text+'</p><div class="consent-btns"><button type="button" class="btn btn-ghost" id="consent-no">'+c.no+'</button><button type="button" class="btn btn-gold" id="consent-yes">'+c.yes+'</button></div></div>\n'+
+    '<script type="application/json" id="track-data">'+JSON.stringify({ga:GA_ID, pixel:META_PIXEL})+'</'+'script>\n';
+}
 const FORM_KEY = 'c070d5d3-1854-4e62-8bfb-cd42bbfa4aaf';
 const WA_DISPLAY = '647 06 98 50';
 const WAICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-4px"><path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.69 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>';
@@ -339,6 +354,7 @@ function page(lang){
   '<title>'+m.title+'</title>\n'+
   '<meta name="description" content="'+m.desc+'">\n'+
   '<link rel="canonical" href="'+URLS[lang]+'">\n'+altLinks()+'\n'+
+  (GSC_TOKEN ? '<meta name="google-site-verification" content="'+GSC_TOKEN+'">\n' : '')+
   '<meta name="theme-color" content="#F8F5ED">\n'+
   '<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n'+
   '<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">\n'+
@@ -385,7 +401,8 @@ function page(lang){
     '<div><div class="foot-brand"><img src="/logo-white.svg" alt="Polar Consulting Group" class="foot-img"></div><div class="foot-tag">'+t.foot_tag+'</div></div>'+
     '<div class="foot-col"><h5>'+t.foot_links+'</h5><a href="#serveis">'+t.nav[0]+'</a><a href="#proces">'+t.nav[1]+'</a><a href="#maresme">'+t.nav[2]+'</a><a href="#contacte">'+t.nav[3]+'</a></div>'+
     '<div class="foot-col"><h5>'+t.foot_contact+'</h5><a href="mailto:'+EMAIL+'" data-cursor>'+EMAIL+'</a><a href="'+BASE+'">polarconsultinggroup.com</a></div>'+
-  '</div><div class="wrap foot-note">© 2026 Polar Consulting Group · '+t.foot_note+'</div></footer>\n'+
+  '</div><div class="wrap foot-note">© 2026 Polar Consulting Group · '+t.foot_note+((GA_ID||META_PIXEL)?' · <button type="button" class="cookie-open" id="cookie-open">'+CONSENT[lang].open+'</button>':'')+'</div></footer>\n'+
+  consentBlock(lang)+
   '<script src="/polar-experience.js?v='+assetVersion+'" defer></'+'script>\n</body>\n</html>\n';
 }
 

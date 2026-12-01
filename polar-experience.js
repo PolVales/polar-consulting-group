@@ -324,12 +324,58 @@
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error(result.message || response.status);
         status.textContent = D.mail.sent; status.dataset.state = 'ok'; mailForm.classList.add('is-sent');
+        if (window.polarTrack) window.polarTrack('generate_lead', 'Lead', {method: 'email'});
       } catch (error) {
         status.textContent = D.mail.error; status.dataset.state = 'error'; send.disabled = false;
       }
     });
   }
+  form.addEventListener('input', () => { if (window.polarTrack) window.polarTrack('diagnostico_inicio', null, null, true); }, {once: true});
   form.addEventListener('input', update);
   form.addEventListener('change', update);
   update();
+})();
+
+// Analytics with consent: GA4 and the Meta pixel load only after the visitor accepts.
+(() => {
+  'use strict';
+  const source = document.getElementById('track-data');
+  if (!source) return;
+  const C = JSON.parse(source.textContent);
+  if (!C.ga && !C.pixel) return;
+  const KEY = 'polar-consent', banner = document.getElementById('consent');
+  let loaded = false; const pending = [];
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  function send(name, metaEvent, params) {
+    if (C.ga) gtag('event', name, params || {});
+    if (C.pixel && metaEvent && window.fbq) window.fbq('track', metaEvent);
+  }
+  window.polarTrack = (name, metaEvent, params, keep) => { if (loaded) send(name, metaEvent, params); else if (keep) pending.push([name, metaEvent, params]); };
+  function load() {
+    if (loaded) return; loaded = true;
+    if (C.ga) {
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.ga);
+      document.head.appendChild(s); gtag('js', new Date()); gtag('config', C.ga);
+    }
+    if (C.pixel) {
+      (function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = true; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init', C.pixel); window.fbq('track', 'PageView');
+    }
+    pending.splice(0).forEach(p => send(p[0], p[1], p[2]));
+  }
+  const read = () => { try { return localStorage.getItem(KEY); } catch (error) { return null; } };
+  const write = value => { try { localStorage.setItem(KEY, value); } catch (error) {} };
+  const choice = read();
+  if (choice === 'yes') load(); else if (choice !== 'no') banner.hidden = false;
+  document.getElementById('consent-yes').addEventListener('click', () => { write('yes'); banner.hidden = true; load(); });
+  document.getElementById('consent-no').addEventListener('click', () => { write('no'); banner.hidden = true; });
+  const reopen = document.getElementById('cookie-open');
+  if (reopen) reopen.addEventListener('click', () => { banner.hidden = false; });
+  document.addEventListener('click', event => {
+    const link = event.target.closest && event.target.closest('a[href*="wa.me"]');
+    if (!link) return;
+    if (link.id === 'dg-wa') window.polarTrack('generate_lead', 'Lead', {method: 'whatsapp'});
+    else window.polarTrack('contact_whatsapp', 'Contact');
+  });
 })();
