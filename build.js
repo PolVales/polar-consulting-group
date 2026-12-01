@@ -24,15 +24,15 @@ const META = {
     socialDesc: 'AI, web, CRM and growth for ambitious businesses across Europe.'
   },
   es: {
-    title: 'IA y automatización para pymes en España | Polar Consulting Group',
-    desc: 'Consultoría de IA y automatización para pymes españolas que facturan más de 5 M€. Automatizamos captación, atención al cliente y administración. Calcula en un minuto cuántas horas puede recuperar tu empresa.',
-    socialTitle: 'Polar Consulting Group · IA y automatización para pymes',
+    title: 'IA y automatización para empresas en España | Polar Consulting Group',
+    desc: 'Consultoría de IA y automatización para empresas españolas que facturan más de 5 M€. Automatizamos captación, atención al cliente y administración. Calcula en un minuto cuántas horas puede recuperar tu empresa.',
+    socialTitle: 'Polar Consulting Group · IA y automatización para empresas',
     socialDesc: 'Menos horas manuales, más ventas. Calcula cuánto puede recuperar tu empresa.'
   },
   ca: {
-    title: 'IA i automatització per a pimes | Polar Consulting Group',
-    desc: 'Consultoria d’IA i automatització per a pimes que facturen més de 5 M€. Automatitzem captació, atenció al client i administració. Calcula en un minut quantes hores pot recuperar la teva empresa.',
-    socialTitle: 'Polar Consulting Group · IA i automatització per a pimes',
+    title: 'IA i automatització per a empreses | Polar Consulting Group',
+    desc: 'Consultoria d’IA i automatització per a empreses que facturen més de 5 M€. Automatitzem captació, atenció al client i administració. Calcula en un minut quantes hores pot recuperar la teva empresa.',
+    socialTitle: 'Polar Consulting Group · IA i automatització per a empreses',
     socialDesc: 'Menys hores manuals, més vendes. Calcula quant pot recuperar la teva empresa.'
   }
 };
@@ -41,7 +41,7 @@ const T = {
   ca: {
     htmllang:'ca', skip:'Salta al contingut',
     nav:['Serveis','Procés','Espanya','Contacte'], navcta:'Parlem-ne', menu:'Menú',
-    eyebrow:'IA i automatització per a pimes · Espanya', badge:'Idees humanes.<br>Sistemes intel·ligents.',
+    eyebrow:'IA i automatització per a empreses · Espanya', badge:'Idees humanes.<br>Sistemes intel·ligents.',
     h1a:'IA, web i dades', h1b:'que treballen', h1c:'per tu.',
     lead:'Expert en IA, desenvolupament web, CRM, captació i màrqueting. Estratègia clara, execució impecable i resultats que es mesuren. Al teu costat, arreu d’Europa.',
     cta1:'Reserva una trucada', cta2:'Veure serveis', down:'Avall',
@@ -64,20 +64,20 @@ const T = {
       ['Implementació','Construeixo i poso en marxa, ràpid i amb la qualitat que es nota.'],
       ['Optimització','Mesurem, iterem i escalem el que de veritat funciona.']
     ],
-    mar_h:'Al costat de pimes de tot Espanya.',
+    mar_h:'Al costat d’empreses de tot Espanya.',
     mar_p:'Remot primer, presencial quan importa. Amb base a Barcelona i treballant amb empreses de tot Espanya.',
     mar_more:'i tot Espanya',
     towns:['Barcelona','Madrid','València','Sevilla','Bilbao','Saragossa','Màlaga','la Corunya'],
     cta_h:'Llestos per marcar el <span class="gold">nord</span>?',
     cta_p:'Explica’m què vols aconseguir. En una trucada de 30 minuts et dic, sense rodeigs, com ho abordaria.',
     cta_b1:'Reserva consultoria', wa:'Escriu-nos al WhatsApp',
-    foot_tag:'Consulting Group', foot_note:'IA i automatització per a pimes · IA, web, CRM, captació i màrqueting.',
+    foot_tag:'Consulting Group', foot_note:'IA i automatització per a empreses · IA, web, CRM, captació i màrqueting.',
     foot_links:'Navegació', foot_contact:'Contacte'
   },
   es: {
     htmllang:'es', skip:'Saltar al contenido',
     nav:['Servicios','Proceso','España','Contacto'], navcta:'Hablemos', menu:'Menú',
-    eyebrow:'IA y automatización para pymes · España', badge:'Ideas humanas.<br>Sistemas inteligentes.',
+    eyebrow:'IA y automatización para empresas · España', badge:'Ideas humanas.<br>Sistemas inteligentes.',
     h1a:'IA, web y datos', h1b:'que trabajan', h1c:'por ti.',
     lead:'Experto en IA, desarrollo web, CRM, captación y marketing. Estrategia clara, ejecución impecable y resultados que se miden. A tu lado, en toda Europa.',
     cta1:'Reservar una llamada', cta2:'Ver servicios', down:'Scroll',
@@ -100,14 +100,14 @@ const T = {
       ['Implementación','Construyo y pongo en marcha, rápido y con la calidad que se nota.'],
       ['Optimización','Medimos, iteramos y escalamos lo que de verdad funciona.']
     ],
-    mar_h:'Junto a pymes de toda España.',
+    mar_h:'Junto a empresas de toda España.',
     mar_p:'Remoto primero, presencial cuando importa. Con base en Barcelona y trabajando con empresas de toda España.',
     mar_more:'y toda España',
     towns:['Barcelona','Madrid','Valencia','Sevilla','Bilbao','Zaragoza','Málaga','A Coruña'],
     cta_h:'¿Listos para marcar el <span class="gold">norte</span>?',
     cta_p:'Cuéntame qué quieres conseguir. En una llamada de 30 minutos te digo, sin rodeos, cómo lo abordaría.',
     cta_b1:'Reservar consultoría', wa:'Escríbenos por WhatsApp',
-    foot_tag:'Consulting Group', foot_note:'IA y automatización para pymes en España · IA, web, CRM, captación y marketing.',
+    foot_tag:'Consulting Group', foot_note:'IA y automatización para empresas en España · IA, web, CRM, captación y marketing.',
     foot_links:'Navegación', foot_contact:'Contacto'
   },
   en: {
@@ -152,8 +152,8 @@ const ICONS = ['◆','⬡','▦','◎','✦','⟳'];
 
 const EXPERIENCE = {
   en: { calc:'Estimate your savings', index:'BCN ↗ EUROPE', first:'Think', second:'forward.', summary:'AI, digital experiences and smarter systems. We turn your next big idea into your next big move.', twist:'Change perspective', pause:'Pause animation', play:'Resume animation', intro:'01 / A new direction', statement:'Less ordinary.<br><em>More possible.</em>', detail:'Technology should open doors. We connect strategy, design and intelligent systems to move your business forward.', image:'A conversation about technology strategy on a Barcelona terrace' },
-  es: { calc:'Calcula tu ahorro', index:'BCN ↗ ESPAÑA', first:'Más', second:'margen.', summary:'IA y automatización para pymes de más de 5 M€: menos horas manuales, más ventas y todo medido.', twist:'Cambia de perspectiva', pause:'Pausar animación', play:'Reanudar animación', intro:'01 / Una nueva dirección', statement:'Menos de lo mismo.<br><em>Más posibilidades.</em>', detail:'La tecnología debe abrir puertas. Conectamos estrategia, diseño y sistemas inteligentes para hacer avanzar tu negocio.', image:'Una conversación sobre estrategia tecnológica en una terraza de Barcelona' },
-  ca: { calc:'Calcula el teu estalvi', index:'BCN ↗ ESPANYA', first:'Més', second:'marge.', summary:'IA i automatització per a pimes de més de 5 M€: menys hores manuals, més vendes i tot mesurat.', twist:'Canvia de perspectiva', pause:'Pausa l’animació', play:'Reprèn l’animació', intro:'01 / Una nova direcció', statement:'Menys del mateix.<br><em>Més possibilitats.</em>', detail:'La tecnologia ha d’obrir portes. Connectem estratègia, disseny i sistemes intel·ligents per fer avançar el teu negoci.', image:'Una conversa sobre estratègia tecnològica en una terrassa de Barcelona' }
+  es: { calc:'Calcula tu ahorro', index:'BCN ↗ ESPAÑA', first:'Más', second:'margen.', summary:'IA y automatización para empresas de más de 5 M€: menos horas manuales, más ventas y todo medido.', twist:'Cambia de perspectiva', pause:'Pausar animación', play:'Reanudar animación', intro:'01 / Una nueva dirección', statement:'Menos de lo mismo.<br><em>Más posibilidades.</em>', detail:'La tecnología debe abrir puertas. Conectamos estrategia, diseño y sistemas inteligentes para hacer avanzar tu negocio.', image:'Una conversación sobre estrategia tecnológica en una terraza de Barcelona' },
+  ca: { calc:'Calcula el teu estalvi', index:'BCN ↗ ESPANYA', first:'Més', second:'marge.', summary:'IA i automatització per a empreses de més de 5 M€: menys hores manuals, més vendes i tot mesurat.', twist:'Canvia de perspectiva', pause:'Pausa l’animació', play:'Reprèn l’animació', intro:'01 / Una nova direcció', statement:'Menys del mateix.<br><em>Més possibilitats.</em>', detail:'La tecnologia ha d’obrir portes. Connectem estratègia, disseny i sistemes intel·ligents per fer avançar el teu negoci.', image:'Una conversa sobre estratègia tecnològica en una terrassa de Barcelona' }
 };
 
 function immersiveHero(lang) {
