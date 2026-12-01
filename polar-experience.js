@@ -355,8 +355,10 @@
   function load() {
     if (loaded) return; loaded = true;
     if (C.ga) {
-      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.ga);
-      document.head.appendChild(s); gtag('js', new Date()); gtag('config', C.ga);
+      // Google now issues the tag as a GTM-… container loaded through gtm.js (no config call); older G-… IDs use gtag/js.
+      const container = C.ga.indexOf('GTM-') === 0;
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/' + (container ? 'gtm.js' : 'gtag/js') + '?id=' + encodeURIComponent(C.ga);
+      document.head.appendChild(s); gtag('js', new Date()); if (!container) gtag('config', C.ga);
     }
     if (C.pixel) {
       (function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = true; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');

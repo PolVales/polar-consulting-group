@@ -10,13 +10,13 @@ const EMAIL = 'info@polarconsultinggroup.com';
 const WA = '34647069850';
 // Web3Forms public access key (https://web3forms.com). While empty, the email form stays hidden.
 // Analytics. While both IDs are empty nothing is loaded and no cookie banner is shown.
-const GA_ID = '';        // Google Analytics 4 measurement ID, e.g. G-XXXXXXXXXX
+const GA_ID = 'GTM-5DNNBSDF';        // Google tag ID as shown in Analytics > Data streams > Web Polar (stream 16454443304)
 const META_PIXEL = '';   // Meta pixel ID (digits only)
 const GSC_TOKEN = '';    // Google Search Console verification token (content of the meta tag)
 const CONSENT = {
-  es:{text:'Usamos cookies de analítica y publicidad (Google Analytics y Meta) para medir las visitas y mejorar nuestras campañas. Solo se activan si aceptas.', yes:'Aceptar', no:'Rechazar', open:'Cookies'},
-  ca:{text:'Fem servir galetes d’analítica i publicitat (Google Analytics i Meta) per mesurar les visites i millorar les nostres campanyes. Només s’activen si acceptes.', yes:'Acceptar', no:'Rebutjar', open:'Galetes'},
-  en:{text:'We use analytics and advertising cookies (Google Analytics and Meta) to measure visits and improve our campaigns. They are only enabled if you accept.', yes:'Accept', no:'Reject', open:'Cookies'}
+  es:{text:'Usamos cookies de analítica (Google Analytics) para medir las visitas y mejorar la web. Solo se activan si aceptas.', yes:'Aceptar', no:'Rechazar', open:'Cookies'},
+  ca:{text:'Fem servir galetes d’analítica (Google Analytics) per mesurar les visites i millorar el web. Només s’activen si acceptes.', yes:'Acceptar', no:'Rebutjar', open:'Galetes'},
+  en:{text:'We use analytics cookies (Google Analytics) to measure visits and improve the site. They are only enabled if you accept.', yes:'Accept', no:'Reject', open:'Cookies'}
 };
 function consentBlock(lang){
   if (!GA_ID && !META_PIXEL) return '';
