@@ -79,9 +79,9 @@ const T = {
     proc_h:'Un mètode clar,<br>de la idea al resultat.',
     proc_p:'Sense fum. Diagnòstic, pla prioritzat per impacte, execució ràpida i millora contínua.',
     proc:[
-      ['Diagnòstic','Entenc el teu negoci, els teus números i on hi ha els colls d’ampolla.'],
+      ['Diagnòstic','Entenem el teu negoci, els teus números i on hi ha els colls d’ampolla.'],
       ['Estratègia','Dissenyem el pla i prioritzem per impacte i esforç, no per modes.'],
-      ['Implementació','Construeixo i poso en marxa, ràpid i amb la qualitat que es nota.'],
+      ['Implementació','Construïm i posem en marxa, ràpid i amb la qualitat que es nota.'],
       ['Optimització','Mesurem, iterem i escalem el que de veritat funciona.']
     ],
     mar_h:'Al costat d’empreses de tot Espanya.',
@@ -89,7 +89,7 @@ const T = {
     mar_more:'i tot Espanya',
     towns:['Barcelona','Madrid','València','Sevilla','Bilbao','Saragossa','Màlaga','la Corunya'],
     cta_h:'Llestos per marcar el <span class="gold">nord</span>?',
-    cta_p:'Explica’m què vols aconseguir. En una trucada de 30 minuts et dic, sense rodeigs, com ho abordaria.',
+    cta_p:'Explica’ns què vols aconseguir. En una trucada de 30 minuts et diem, sense rodeigs, com ho abordaríem.',
     cta_b1:'Reserva consultoria', wa:'Escriu-nos al WhatsApp',
     foot_tag:'Consulting Group', foot_note:'IA i automatització per a empreses · IA, web, CRM, captació i màrqueting.',
     foot_links:'Navegació', foot_contact:'Contacte'
@@ -115,9 +115,9 @@ const T = {
     proc_h:'Un método claro,<br>de la idea al resultado.',
     proc_p:'Sin humo. Diagnóstico, plan priorizado por impacto, ejecución rápida y mejora continua.',
     proc:[
-      ['Diagnóstico','Entiendo tu negocio, tus números y dónde están los cuellos de botella.'],
+      ['Diagnóstico','Entendemos tu negocio, tus números y dónde están los cuellos de botella.'],
       ['Estrategia','Diseñamos el plan y priorizamos por impacto y esfuerzo, no por modas.'],
-      ['Implementación','Construyo y pongo en marcha, rápido y con la calidad que se nota.'],
+      ['Implementación','Construimos y ponemos en marcha, rápido y con la calidad que se nota.'],
       ['Optimización','Medimos, iteramos y escalamos lo que de verdad funciona.']
     ],
     mar_h:'Junto a empresas de toda España.',
@@ -125,7 +125,7 @@ const T = {
     mar_more:'y toda España',
     towns:['Barcelona','Madrid','Valencia','Sevilla','Bilbao','Zaragoza','Málaga','A Coruña'],
     cta_h:'¿Listos para marcar el <span class="gold">norte</span>?',
-    cta_p:'Cuéntame qué quieres conseguir. En una llamada de 30 minutos te digo, sin rodeos, cómo lo abordaría.',
+    cta_p:'Cuéntanos qué quieres conseguir. En una llamada de 30 minutos te decimos, sin rodeos, cómo lo abordaríamos.',
     cta_b1:'Reservar consultoría', wa:'Escríbenos por WhatsApp',
     foot_tag:'Consulting Group', foot_note:'IA y automatización para empresas en España · IA, web, CRM, captación y marketing.',
     foot_links:'Navegación', foot_contact:'Contacto'
@@ -151,9 +151,9 @@ const T = {
     proc_h:'A clear method,<br>from idea to result.',
     proc_p:'No smoke. Diagnosis, an impact-first plan, fast execution and continuous improvement.',
     proc:[
-      ['Diagnosis','I learn your business, your numbers and where the bottlenecks are.'],
+      ['Diagnosis','We learn your business, your numbers and where the bottlenecks are.'],
       ['Strategy','We design the plan and prioritize by impact and effort, not hype.'],
-      ['Implementation','I build and ship — fast, with quality you can feel.'],
+      ['Implementation','We build and ship — fast, with quality you can feel.'],
       ['Optimization','We measure, iterate and scale what truly works.']
     ],
     mar_h:'Working with businesses across Europe.',
@@ -161,7 +161,7 @@ const T = {
     mar_more:'and all of Europe',
     towns:['Barcelona','Madrid','Paris','Berlin','Amsterdam','Milan','Lisbon','Dublin','London','Zurich'],
     cta_h:'Ready to set your <span class="gold">true north</span>?',
-    cta_p:'Tell me what you want to achieve. In a 30-minute call I’ll tell you, no fluff, how I’d approach it.',
+    cta_p:'Tell us what you want to achieve. In a 30-minute call we’ll tell you, no fluff, how we’d approach it.',
     cta_b1:'Book a consultation', wa:'Message us on WhatsApp',
     foot_tag:'Consulting Group', foot_note:'Technology consulting across Europe · AI, web, CRM, lead generation and marketing.',
     foot_links:'Navigation', foot_contact:'Contact'
@@ -210,7 +210,7 @@ const DIAG = {
     pains:['Responder consultas por WhatsApp o email','Pasar datos entre sistemas y Excel','Preparar informes a mano','Seguir leads y presupuestos','Facturación y administración'],
     kicker:'Estimación para tu empresa', unit:'h/año',
     sub:'Unos <b>{eur} €</b> al año: el equivalente a <b>{fte}</b> personas a jornada completa.',
-    actionsTitle:'Por dónde empezaría',
+    actionsTitle:'Por dónde empezaríamos',
     note:'Supuestos: 46 semanas laborables y un 40 % de las horas repetitivas automatizable. Es una estimación orientativa, no un presupuesto. No guardamos ningún dato.',
     waBtn:'Recibir el plan por WhatsApp', mail:{label:'O déjanos tu email y te lo enviamos', ph:'nombre@empresa.com', btn:'Enviarme el plan', sending:'Enviando…', sent:'Recibido. Te escribiremos con el plan detallado.', error:'No se ha podido enviar. Escríbenos a '+EMAIL+'.', invalid:'Escribe un email válido.', consent:'Usaremos tu email solo para responderte. <a href="/legal.html#privacidad">Privacidad</a>.'}, subject:'Diagnóstico de automatización',
     actions:{
@@ -234,7 +234,7 @@ const DIAG = {
     pains:['Respondre consultes per WhatsApp o email','Passar dades entre sistemes i Excel','Preparar informes a mà','Seguir leads i pressupostos','Facturació i administració'],
     kicker:'Estimació per a la teva empresa', unit:'h/any',
     sub:'Uns <b>{eur} €</b> l’any: l’equivalent a <b>{fte}</b> persones a jornada completa.',
-    actionsTitle:'Per on començaria',
+    actionsTitle:'Per on començaríem',
     note:'Supòsits: 46 setmanes laborables i un 40 % de les hores repetitives automatitzable. És una estimació orientativa, no un pressupost. No desem cap dada.',
     waBtn:'Rebre el pla per WhatsApp', mail:{label:'O deixa’ns el teu email i t’ho enviem', ph:'nom@empresa.com', btn:'Envia’m el pla', sending:'Enviant…', sent:'Rebut. T’escriurem amb el pla detallat.', error:'No s’ha pogut enviar. Escriu-nos a '+EMAIL+'.', invalid:'Escriu un email vàlid.', consent:'Farem servir el teu email només per respondre’t. <a href="/legal.html#privacidad">Privacitat</a>.'}, subject:'Diagnòstic d’automatització',
     actions:{
@@ -258,7 +258,7 @@ const DIAG = {
     pains:['Answering enquiries by WhatsApp or email','Moving data between systems and Excel','Building reports by hand','Following up leads and quotes','Invoicing and admin'],
     kicker:'Estimate for your company', unit:'h/year',
     sub:'About <b>€{eur}</b> a year: the equivalent of <b>{fte}</b> full-time people.',
-    actionsTitle:'Where I would start',
+    actionsTitle:'Where we would start',
     note:'Assumptions: 46 working weeks and 40% of repetitive hours can be automated. This is a rough estimate, not a quote. We store no data.',
     waBtn:'Get the plan on WhatsApp', mail:{label:'Or leave your email and we will send it', ph:'name@company.com', btn:'Send me the plan', sending:'Sending…', sent:'Received. We will write to you with the detailed plan.', error:'It could not be sent. Write to us at '+EMAIL+'.', invalid:'Enter a valid email.', consent:'We will use your email only to reply to you. <a href="/legal.html#privacidad">Privacy</a>.'}, subject:'Automation diagnosis',
     actions:{
@@ -322,14 +322,13 @@ function caseSection(lang){
 // ---------- Shared chrome for the home page and the Spanish sub-pages ----------
 const LEGAL = { es:['Legal','Aviso legal','Privacidad','Cookies'], ca:['Legal','Avís legal','Privacitat','Galetes'], en:['Legal','Legal notice','Privacy','Cookies'] };
 const ABOUT = {
-  es: { label:'Quién hay detrás', text:'Soy <em>Pol Valés.</em> He liderado el marketing y la tecnología de un grupo de clínicas que pasó de 3 a más de 50 centros. Desde Polar hago lo mismo para otras empresas: <em>menos trabajo manual y más ventas.</em>' },
-  ca: { label:'Qui hi ha al darrere', text:'Soc <em>Pol Valés.</em> He liderat el màrqueting i la tecnologia d’un grup de clíniques que va passar de 3 a més de 50 centres. Des de Polar faig el mateix per a altres empreses: <em>menys feina manual i més vendes.</em>' },
-  en: { label:'Who is behind it', text:'I am <em>Pol Valés.</em> I led marketing and technology for a clinic group that grew from 3 to more than 50 centres. At Polar I do the same for other companies: <em>less manual work and more sales.</em>' }
+  es: { label:'Quiénes somos', text:'Somos un <em>equipo</em> de marketing y tecnología. Venimos de liderar el crecimiento de un grupo de clínicas de 3 a más de 50 centros, y ahora hacemos lo mismo para otras empresas: <em>menos trabajo manual y más ventas.</em>' },
+  ca: { label:'Qui som', text:'Som un <em>equip</em> de màrqueting i tecnologia. Venim de liderar el creixement d’un grup de clíniques de 3 a més de 50 centres, i ara fem el mateix per a altres empreses: <em>menys feina manual i més vendes.</em>' },
+  en: { label:'Who we are', text:'We are a marketing and technology <em>team</em>. We come from leading the growth of a clinic group from 3 to more than 50 centres, and now we do the same for other companies: <em>less manual work and more sales.</em>' }
 };
 function aboutSection(lang){
   const a = ABOUT[lang];
-  const photo = fs.existsSync('pol.jpg') ? '<img src="/pol.jpg" alt="Pol Valés" class="about-photo" width="240" height="240" loading="lazy" data-in>' : '';
-  return '<section class="about" id="pol"><div class="wrap"><h2 class="label" data-in>'+a.label+'</h2>'+photo+'<p class="about-text" data-in>'+a.text+'</p></div></section>';
+  return '<section class="about" id="equipo"><div class="wrap"><h2 class="label" data-in>'+a.label+'</h2><p class="about-text" data-in>'+a.text+'</p></div></section>';
 }
 function contactButtons(lang){
   const t = T[lang];
