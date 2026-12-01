@@ -263,3 +263,51 @@
   addEventListener('pageshow', () => { if (!destroyed) start(); });
   resize();
 })();
+
+// Diagnosis calculator: everything is computed in the browser, nothing is stored or sent.
+(() => {
+  'use strict';
+  const source = document.getElementById('diag-data'), form = document.getElementById('diag-form');
+  if (!source || !form) return;
+  const D = JSON.parse(source.textContent);
+  const $ = id => document.getElementById(id);
+  const nf = new Intl.NumberFormat(D.locale, {maximumFractionDigits: 0});
+  const nf1 = new Intl.NumberFormat(D.locale, {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const WEEKS = 46, SHARE = .4, FTE_HOURS = 1720;
+  const PAIN_KEYS = ['wa', 'data', 'reports', 'followup', 'admin'];
+  const DEFAULT_ORDER = ['followup', 'data', 'reports', 'wa', 'admin'];
+  const fill = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => values[k]);
+  const picked = name => [...form.querySelectorAll('input[name="' + name + '"]:checked')].map(i => +i.value);
+  function update() {
+    ['people', 'hours', 'cost'].forEach(id => { const r = $('dg-' + id); $('dg-' + id + '-out').textContent = r.value + r.dataset.suffix; });
+    const people = +$('dg-people').value, hours = +$('dg-hours').value, cost = +$('dg-cost').value;
+    const total = Math.round(people * hours * WEEKS * SHARE), euros = Math.round(total * cost / 100) * 100;
+    const resp = picked('resp')[0] ?? 2, revenue = picked('revenue')[0] ?? 1, pains = picked('pains');
+    $('dg-hours-total').textContent = nf.format(total);
+    $('dg-sub').innerHTML = fill(D.sub, {eur: nf.format(euros), fte: nf1.format(total / FTE_HOURS)});
+    const keys = [];
+    if (resp >= 2) keys.push('speed');
+    pains.forEach(i => keys.push(PAIN_KEYS[i]));
+    DEFAULT_ORDER.forEach(k => { if (!keys.includes(k)) keys.push(k); });
+    const list = $('dg-actions'); list.textContent = '';
+    keys.slice(0, 3).forEach(k => {
+      const li = document.createElement('li'), b = document.createElement('b');
+      b.textContent = D.actions[k][0]; li.append(b, D.actions[k][1]); list.append(li);
+    });
+    const m = D.m, company = $('dg-company').value.trim(), lines = [m.hi, ''];
+    if (company) lines.push(m.company + ': ' + company);
+    lines.push(m.sector + ': ' + D.sectors[+$('dg-sector').value]);
+    lines.push(m.revenue + ': ' + D.revenue[revenue]);
+    lines.push(m.team + ': ' + fill(m.teamv, {p: people, h: hours, c: cost}));
+    lines.push(m.resp + ': ' + D.resp[resp]);
+    if (pains.length) lines.push(m.pains + ': ' + pains.map(i => D.pains[i]).join('; '));
+    lines.push(m.est + ': ' + fill(m.estv, {hours: nf.format(total), eur: nf.format(euros)}));
+    lines.push('', m.ask);
+    const text = lines.join('\n');
+    $('dg-wa').href = 'https://wa.me/' + D.wa + '?text=' + encodeURIComponent(text);
+    $('dg-mail').href = 'mailto:' + D.email + '?subject=' + encodeURIComponent(D.subject) + '&body=' + encodeURIComponent(text);
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  update();
+})();
