@@ -208,7 +208,7 @@ const DIAG = {
     revenue:['Menos de 5 M€','5–10 M€','10–25 M€','25–50 M€','Más de 50 M€'],
     resp:['Menos de 5 min','Menos de 1 hora','El mismo día','Más de un día'],
     pains:['Responder consultas por WhatsApp o email','Pasar datos entre sistemas y Excel','Preparar informes a mano','Seguir leads y presupuestos','Facturación y administración'],
-    kicker:'Estimación para tu empresa', unit:'h/año',
+    kicker:'Estimación para tu empresa', unit:'h/año', bar:'Ver resultado', barEur:'≈ {eur} € al año',
     sub:'Unos <b>{eur} €</b> al año: el equivalente a <b>{fte}</b> personas a jornada completa.',
     actionsTitle:'Por dónde empezaríamos',
     note:'Supuestos: 46 semanas laborables y un 40 % de las horas repetitivas automatizable. Es una estimación orientativa, no un presupuesto. No guardamos ningún dato.',
@@ -232,7 +232,7 @@ const DIAG = {
     revenue:['Menys de 5 M€','5–10 M€','10–25 M€','25–50 M€','Més de 50 M€'],
     resp:['Menys de 5 min','Menys d’1 hora','El mateix dia','Més d’un dia'],
     pains:['Respondre consultes per WhatsApp o email','Passar dades entre sistemes i Excel','Preparar informes a mà','Seguir leads i pressupostos','Facturació i administració'],
-    kicker:'Estimació per a la teva empresa', unit:'h/any',
+    kicker:'Estimació per a la teva empresa', unit:'h/any', bar:'Veure resultat', barEur:'≈ {eur} € l’any',
     sub:'Uns <b>{eur} €</b> l’any: l’equivalent a <b>{fte}</b> persones a jornada completa.',
     actionsTitle:'Per on començaríem',
     note:'Supòsits: 46 setmanes laborables i un 40 % de les hores repetitives automatitzable. És una estimació orientativa, no un pressupost. No desem cap dada.',
@@ -256,7 +256,7 @@ const DIAG = {
     revenue:['Under €5M','€5–10M','€10–25M','€25–50M','Over €50M'],
     resp:['Under 5 min','Under 1 hour','Same day','More than a day'],
     pains:['Answering enquiries by WhatsApp or email','Moving data between systems and Excel','Building reports by hand','Following up leads and quotes','Invoicing and admin'],
-    kicker:'Estimate for your company', unit:'h/year',
+    kicker:'Estimate for your company', unit:'h/year', bar:'See result', barEur:'≈ €{eur} a year',
     sub:'About <b>€{eur}</b> a year: the equivalent of <b>{fte}</b> full-time people.',
     actionsTitle:'Where we would start',
     note:'Assumptions: 46 working weeks and 40% of repetitive hours can be automated. This is a rough estimate, not a quote. We store no data.',
@@ -277,7 +277,7 @@ function diagSection(lang){
   const d = DIAG[lang];
   const chips = (name, list, type, checked) => list.map((x,i) => '<label class="chip"><input type="'+type+'" name="'+name+'" value="'+i+'"'+(checked===i?' checked':'')+'><span>'+x+'</span></label>').join('');
   const range = (id, label, min, max, val, suffix) => '<div class="fld"><label for="dg-'+id+'">'+label+'<output id="dg-'+id+'-out">'+val+suffix+'</output></label><input type="range" id="dg-'+id+'" min="'+min+'" max="'+max+'" value="'+val+'" data-suffix="'+suffix+'"></div>';
-  const data = {wa:WA, email:EMAIL, locale:d.locale, sectors:d.sectors, revenue:d.revenue, resp:d.resp, pains:d.pains, sub:d.sub, actions:d.actions, m:d.m, subject:d.subject, formKey:FORM_KEY, mail:d.mail};
+  const data = {wa:WA, email:EMAIL, locale:d.locale, sectors:d.sectors, revenue:d.revenue, resp:d.resp, pains:d.pains, sub:d.sub, actions:d.actions, m:d.m, subject:d.subject, formKey:FORM_KEY, mail:d.mail, barEur:d.barEur};
   return '<section class="diag" id="diagnostico"><div class="wrap">'+
     '<p class="section-label" data-in>'+d.label.split(' / ').pop()+'</p><h2 data-in>'+d.h+'</h2><p class="diag-lead" data-in style="--d:.1s">'+d.p+'</p>'+
     '<div class="diag-grid" data-in style="--d:.15s"><form class="diag-form" id="diag-form" novalidate onsubmit="return false">'+
@@ -290,7 +290,7 @@ function diagSection(lang){
       '<fieldset class="fld"><legend>'+d.f.resp+'</legend><div class="chips">'+chips('resp', d.resp, 'radio', 2)+'</div></fieldset>'+
       '<fieldset class="fld"><legend>'+d.f.pains+'</legend><div class="chips">'+chips('pains', d.pains, 'checkbox', -1)+'</div></fieldset>'+
     '</form>'+
-    '<aside class="diag-result" aria-live="polite"><p class="diag-kicker">'+d.kicker+'</p>'+
+    '<aside class="diag-result" id="dg-result" aria-live="polite"><p class="diag-kicker">'+d.kicker+'</p>'+
       '<p class="diag-big"><span id="dg-hours-total">0</span><small>'+d.unit+'</small></p>'+
       '<p class="diag-sub" id="dg-sub"></p>'+
       '<p class="diag-kicker diag-kicker-2">'+d.actionsTitle+'</p><ol class="diag-actions" id="dg-actions"></ol>'+
@@ -298,6 +298,7 @@ function diagSection(lang){
       '<form class="diag-mail" id="dg-mailform" hidden novalidate><label for="dg-email">'+d.mail.label+'</label><div class="diag-mail-row"><input type="email" id="dg-email" required autocomplete="email" placeholder="'+d.mail.ph+'"><button class="btn btn-gold" type="submit" id="dg-send">'+d.mail.btn+'</button></div><input type="checkbox" id="dg-bot" tabindex="-1" autocomplete="off" style="display:none"><p class="diag-mail-status" id="dg-status" role="status">'+d.mail.consent+'</p></form>'+
       '<p class="diag-note">'+d.note+'</p>'+
     '</aside></div></div>'+
+    '<div class="diag-bar" id="dg-bar" aria-hidden="true"><div><strong id="dg-bar-h">0</strong> <span>'+d.unit+'</span><small id="dg-bar-e"></small></div><a href="#dg-result" class="btn" tabindex="-1">'+d.bar+' ↓</a></div>'+
     '<script type="application/json" id="diag-data">'+JSON.stringify(data).replace(/</g,'\\u003c')+'</'+'script></section>';
 }
 

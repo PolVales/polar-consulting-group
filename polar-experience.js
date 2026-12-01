@@ -79,6 +79,8 @@
       scene.style.borderRadius = (10 * (1 - p)) + 'px';
     }
   }
+  const foot = document.querySelector('footer');
+  if (foot) new IntersectionObserver(entries => document.body.classList.toggle('at-foot', entries[0].isIntersecting), {threshold: .05}).observe(foot);
   addEventListener('scroll', motion, {passive: true});
   motion();
   if (!scene || !canvas) return;
@@ -325,11 +327,12 @@
     tweenFrame = requestAnimationFrame(frame);
   }
   function update() {
-    ['people', 'hours', 'cost'].forEach(id => { const r = $('dg-' + id); $('dg-' + id + '-out').textContent = r.value + r.dataset.suffix; });
+    ['people', 'hours', 'cost'].forEach(id => { const r = $('dg-' + id); $('dg-' + id + '-out').textContent = r.value + r.dataset.suffix; r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); });
     const people = +$('dg-people').value, hours = +$('dg-hours').value, cost = +$('dg-cost').value;
     const total = Math.round(people * hours * WEEKS * SHARE), euros = Math.round(total * cost / 100) * 100;
     const resp = picked('resp')[0] ?? 2, revenue = picked('revenue')[0] ?? 1, pains = picked('pains');
     tween(total);
+    if (bar) { $('dg-bar-h').textContent = nf.format(total); $('dg-bar-e').textContent = fill(D.barEur, {eur: nf.format(euros)}); }
     $('dg-sub').innerHTML = fill(D.sub, {eur: nf.format(euros), fte: nf1.format(total / FTE_HOURS)});
     const keys = [];
     if (resp >= 2) keys.push('speed');
@@ -377,6 +380,16 @@
     });
   }
   form.addEventListener('input', () => { if (window.polarTrack) window.polarTrack('diagnostico_inicio', null, null, true); }, {once: true});
+  // Phone-only bar: keeps the live result in view while the visitor is still answering, and jumps to the full result.
+  const bar = $('dg-bar'), result = $('dg-result');
+  if (bar) {
+    const place = () => {
+      const f = form.getBoundingClientRect(), r = result.getBoundingClientRect();
+      const show = innerWidth < 900 && f.top < innerHeight * .55 && r.top > innerHeight - 90;
+      bar.classList.toggle('show', show); document.body.classList.toggle('bar-on', show);
+    };
+    addEventListener('scroll', place, {passive: true}); addEventListener('resize', place); place();
+  }
   form.addEventListener('input', update);
   form.addEventListener('change', update);
   update();
