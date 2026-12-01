@@ -321,6 +321,7 @@ function caseSection(lang){
 
 // ---------- Shared chrome for the home page and the Spanish sub-pages ----------
 const LEGAL = { es:['Legal','Aviso legal','Privacidad','Cookies'], ca:['Legal','Avís legal','Privacitat','Galetes'], en:['Legal','Legal notice','Privacy','Cookies'] };
+const TOP = { es:'Volver arriba', ca:'Torna a dalt', en:'Back to top' };
 const ABOUT = {
   es: { label:'Quiénes somos', text:'Somos un <em>equipo</em> de marketing y tecnología. Venimos de liderar el crecimiento de un grupo de clínicas de 3 a más de 50 centros, y ahora hacemos lo mismo para otras empresas: <em>menos trabajo manual y más ventas.</em>' },
   ca: { label:'Qui som', text:'Som un <em>equip</em> de màrqueting i tecnologia. Venim de liderar el creixement d’un grup de clíniques de 3 a més de 50 centres, i ara fem el mateix per a altres empreses: <em>menys feina manual i més vendes.</em>' },
@@ -338,13 +339,17 @@ function contactButtons(lang){
 function siteFooter(lang, home){
   const t = T[lang], l = LEGAL[lang];
   return '<a class="wa-float" href="https://wa.me/'+WA+'" aria-label="WhatsApp '+WA_DISPLAY+'" target="_blank" rel="noopener">'+WAICON+'</a>\n'+
-  '<footer><div class="wrap foot-in">'+
-    '<div><img src="/logo-dark.svg" alt="Polar Consulting Group" class="foot-img" width="112" height="17"><div class="foot-tag">'+t.foot_tag+' · Barcelona</div></div>'+
-    '<div class="foot-col"><h5>'+t.foot_links+'</h5><a href="'+home+'#serveis">'+t.nav[0]+'</a><a href="'+home+'#diagnostico">'+EXPERIENCE[lang].calc+'</a><a href="'+home+'#proces">'+t.nav[1]+'</a></div>'+
-    (lang==='es' ? '<div class="foot-col"><h5>'+t.nav[0]+'</h5>'+SERVICES.map(s=>'<a href="/'+s.file+'">'+s.short+'</a>').join('')+'</div>' : '')+
-    '<div class="foot-col"><h5>'+t.foot_contact+'</h5><a href="mailto:'+EMAIL+'">'+EMAIL+'</a><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp '+WA_DISPLAY+'</a></div>'+
-    '<div class="foot-col"><h5>'+l[0]+'</h5><a href="/legal.html">'+l[1]+'</a><a href="/legal.html#privacidad">'+l[2]+'</a><a href="/legal.html#cookies">'+l[3]+'</a></div>'+
-  '</div><div class="wrap foot-note">© 2026 Polar Consulting Group · '+t.foot_note+((GA_ID||META_PIXEL)?' · <button type="button" class="cookie-open" id="cookie-open">'+CONSENT[lang].open+'</button>':'')+'</div></footer>\n'+
+  '<footer><div class="wrap">'+
+    '<div class="foot-top"><div class="foot-lead"><p class="foot-kicker">'+MIN[lang].sub+'</p><a class="foot-mail" href="mailto:'+EMAIL+'">'+EMAIL+'</a></div>'+
+    '<div class="foot-cols">'+
+      '<div class="foot-col"><h5>'+t.foot_links+'</h5><a href="'+home+'#serveis">'+t.nav[0]+'</a><a href="'+home+'#diagnostico">'+EXPERIENCE[lang].calc+'</a><a href="'+home+'#proces">'+t.nav[1]+'</a></div>'+
+      (lang==='es' ? '<div class="foot-col"><h5>'+t.nav[0]+'</h5>'+SERVICES.map(s=>'<a href="/'+s.file+'">'+s.short+'</a>').join('')+'</div>' : '')+
+      '<div class="foot-col"><h5>'+t.foot_contact+'</h5><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:'+EMAIL+'">Email</a><span>Barcelona</span></div>'+
+      '<div class="foot-col"><h5>'+l[0]+'</h5><a href="/legal.html">'+l[1]+'</a><a href="/legal.html#privacidad">'+l[2]+'</a><a href="/legal.html#cookies">'+l[3]+'</a></div>'+
+    '</div></div>'+
+    '<img src="/logo-white.svg" alt="Polar Consulting Group" class="foot-logo" width="835" height="125">'+
+    '<div class="foot-bar"><span>© 2026 Polar Consulting Group</span><span class="foot-bar-r">'+((GA_ID||META_PIXEL)?'<button type="button" class="cookie-open" id="cookie-open">'+CONSENT[lang].open+'</button>':'')+'<a href="#top">'+TOP[lang]+' ↑</a></span></div>'+
+  '</div></footer>\n'+
   consentBlock(lang)+
   '<script src="/polar-experience.js?v='+assetVersion+'" defer></'+'script>\n</body>\n</html>\n';
 }
@@ -399,7 +404,7 @@ function docPage(o){
 
 function servicePage(s){
   const t = T.es, pad = i => '0'+(i+1);
-  const body = '<header class="hero page-hero"><div class="wrap"><p class="label"><a href="/#serveis">'+t.nav[0]+'</a> / '+s.short+'</p>'+
+  const body = '<header class="hero page-hero" id="top"><div class="wrap"><p class="label"><a href="/#serveis">'+t.nav[0]+'</a> / '+s.short+'</p>'+
     '<h1><b class="ln"><i>'+s.h1[0]+'</i></b> <b class="ln dim"><i>'+s.h1[1]+'</i></b></h1><p class="lead" data-in style="--d:.45s">'+s.lead+'</p>'+
     '<div class="hero-cta" data-in style="--d:.55s"><a href="/#diagnostico" class="btn btn-ink">'+EXPERIENCE.es.calc+'</a><a href="https://wa.me/'+WA+'" class="btn btn-line" target="_blank" rel="noopener">'+t.navcta+'</a></div></div></header>\n'+
     '<main id="main">\n'+
@@ -415,7 +420,7 @@ function servicePage(s){
 // ---------- Legal page (Spanish). Draft: have it reviewed before relying on it. ----------
 function legalPage(){
   const owner = 'POLAR CONSULTING GROUP 33 SL', addr = 'Carrer Mallorca 312, 2-1, 08037 Barcelona';
-  const body = '<header class="hero page-hero"><div class="wrap"><h1><b class="ln"><i>Aviso legal,</i></b> <b class="ln dim"><i>privacidad y cookies.</i></b></h1></div></header>\n<main id="main"><section><div class="wrap prose">'+
+  const body = '<header class="hero page-hero" id="top"><div class="wrap"><h1><b class="ln"><i>Aviso legal,</i></b> <b class="ln dim"><i>privacidad y cookies.</i></b></h1></div></header>\n<main id="main"><section><div class="wrap prose">'+
   '<h2 id="aviso">Aviso legal</h2>'+
   '<p>Este sitio web, polarconsultinggroup.com, es titularidad de '+owner+', con NIF B75764274 y domicilio en '+addr+'. Puedes contactar en <a href="mailto:'+EMAIL+'">'+EMAIL+'</a>.</p>'+
   '<p>El sitio informa sobre los servicios de consultoría tecnológica de la empresa. Los textos, el diseño y el código son propiedad de su titular o se usan con licencia, y no pueden reproducirse sin permiso.</p>'+
