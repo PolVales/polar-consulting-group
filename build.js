@@ -8,6 +8,8 @@ const assetVersion = crypto.createHash('sha256').update(fs.readFileSync('polar-e
 const BASE = 'https://polarconsultinggroup.com';
 const EMAIL = 'info@polarconsultinggroup.com';
 const WA = '34647069850';
+// Web3Forms public access key (https://web3forms.com). While empty, the email form stays hidden.
+const FORM_KEY = '';
 const WA_DISPLAY = '647 06 98 50';
 const WAICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-4px"><path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.69 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>';
 const FILES = { es: 'index.html', ca: 'ca.html', en: 'en.html' };
@@ -184,7 +186,7 @@ const DIAG = {
     sub:'Unos <b>{eur} €</b> al año: el equivalente a <b>{fte}</b> personas a jornada completa.',
     actionsTitle:'Por dónde empezaría',
     note:'Supuestos: 46 semanas laborables y un 40 % de las horas repetitivas automatizable. Es una estimación orientativa, no un presupuesto. No guardamos ningún dato.',
-    waBtn:'Recibir el plan por WhatsApp', mailBtn:'Enviarlo por email', subject:'Diagnóstico de automatización',
+    waBtn:'Recibir el plan por WhatsApp', mail:{label:'O déjanos tu email y te lo enviamos', ph:'nombre@empresa.com', btn:'Enviarme el plan', sending:'Enviando…', sent:'Recibido. Te escribiremos con el plan detallado.', error:'No se ha podido enviar. Escríbenos a '+EMAIL+'.', invalid:'Escribe un email válido.', consent:'Usaremos tu email solo para responderte.'}, subject:'Diagnóstico de automatización',
     actions:{
       speed:['Respuesta a leads en menos de 5 minutos','Un asistente contesta y cualifica cada consulta al instante por WhatsApp o email, y avisa al comercial cuando el lead está listo.'],
       wa:['Atención automática de consultas frecuentes','Un agente de IA resuelve las preguntas repetidas y pasa a una persona solo lo que lo necesita.'],
@@ -208,7 +210,7 @@ const DIAG = {
     sub:'Uns <b>{eur} €</b> l’any: l’equivalent a <b>{fte}</b> persones a jornada completa.',
     actionsTitle:'Per on començaria',
     note:'Supòsits: 46 setmanes laborables i un 40 % de les hores repetitives automatitzable. És una estimació orientativa, no un pressupost. No desem cap dada.',
-    waBtn:'Rebre el pla per WhatsApp', mailBtn:'Enviar-ho per email', subject:'Diagnòstic d’automatització',
+    waBtn:'Rebre el pla per WhatsApp', mail:{label:'O deixa’ns el teu email i t’ho enviem', ph:'nom@empresa.com', btn:'Envia’m el pla', sending:'Enviant…', sent:'Rebut. T’escriurem amb el pla detallat.', error:'No s’ha pogut enviar. Escriu-nos a '+EMAIL+'.', invalid:'Escriu un email vàlid.', consent:'Farem servir el teu email només per respondre’t.'}, subject:'Diagnòstic d’automatització',
     actions:{
       speed:['Resposta a leads en menys de 5 minuts','Un assistent contesta i qualifica cada consulta a l’instant per WhatsApp o email, i avisa el comercial quan el lead està a punt.'],
       wa:['Atenció automàtica de consultes freqüents','Un agent d’IA resol les preguntes repetides i passa a una persona només el que cal.'],
@@ -232,7 +234,7 @@ const DIAG = {
     sub:'About <b>€{eur}</b> a year: the equivalent of <b>{fte}</b> full-time people.',
     actionsTitle:'Where I would start',
     note:'Assumptions: 46 working weeks and 40% of repetitive hours can be automated. This is a rough estimate, not a quote. We store no data.',
-    waBtn:'Get the plan on WhatsApp', mailBtn:'Send it by email', subject:'Automation diagnosis',
+    waBtn:'Get the plan on WhatsApp', mail:{label:'Or leave your email and we will send it', ph:'name@company.com', btn:'Send me the plan', sending:'Sending…', sent:'Received. We will write to you with the detailed plan.', error:'It could not be sent. Write to us at '+EMAIL+'.', invalid:'Enter a valid email.', consent:'We will use your email only to reply to you.'}, subject:'Automation diagnosis',
     actions:{
       speed:['Reply to leads in under 5 minutes','An assistant answers and qualifies every enquiry instantly by WhatsApp or email, and alerts sales when the lead is ready.'],
       wa:['Automatic answers to frequent enquiries','An AI agent handles repeated questions and hands over to a person only what needs one.'],
@@ -249,7 +251,7 @@ function diagSection(lang){
   const d = DIAG[lang];
   const chips = (name, list, type, checked) => list.map((x,i) => '<label class="chip"><input type="'+type+'" name="'+name+'" value="'+i+'"'+(checked===i?' checked':'')+'><span>'+x+'</span></label>').join('');
   const range = (id, label, min, max, val, suffix) => '<div class="fld"><label for="dg-'+id+'">'+label+'<output id="dg-'+id+'-out">'+val+suffix+'</output></label><input type="range" id="dg-'+id+'" min="'+min+'" max="'+max+'" value="'+val+'" data-suffix="'+suffix+'"></div>';
-  const data = {wa:WA, email:EMAIL, locale:d.locale, sectors:d.sectors, revenue:d.revenue, resp:d.resp, pains:d.pains, sub:d.sub, actions:d.actions, m:d.m, subject:d.subject};
+  const data = {wa:WA, email:EMAIL, locale:d.locale, sectors:d.sectors, revenue:d.revenue, resp:d.resp, pains:d.pains, sub:d.sub, actions:d.actions, m:d.m, subject:d.subject, formKey:FORM_KEY, mail:d.mail};
   return '<section class="diag" id="diagnostico"><div class="wrap">'+
     '<p class="section-label">'+d.label+'</p><h2>'+d.h+'</h2><p class="diag-lead">'+d.p+'</p>'+
     '<div class="diag-grid"><form class="diag-form" id="diag-form" novalidate onsubmit="return false">'+
@@ -266,7 +268,8 @@ function diagSection(lang){
       '<p class="diag-big"><span id="dg-hours-total">0</span><small>'+d.unit+'</small></p>'+
       '<p class="diag-sub" id="dg-sub"></p>'+
       '<p class="diag-kicker diag-kicker-2">'+d.actionsTitle+'</p><ol class="diag-actions" id="dg-actions"></ol>'+
-      '<div class="diag-cta"><a id="dg-wa" href="https://wa.me/'+WA+'" class="btn btn-wa" target="_blank" rel="noopener">'+WAICON+' '+d.waBtn+'</a><a id="dg-mail" href="mailto:'+EMAIL+'" class="btn btn-ghost">'+d.mailBtn+'</a></div>'+
+      '<div class="diag-cta"><a id="dg-wa" href="https://wa.me/'+WA+'" class="btn btn-wa" target="_blank" rel="noopener">'+WAICON+' '+d.waBtn+'</a></div>'+
+      '<form class="diag-mail" id="dg-mailform" hidden novalidate><label for="dg-email">'+d.mail.label+'</label><div class="diag-mail-row"><input type="email" id="dg-email" required autocomplete="email" placeholder="'+d.mail.ph+'"><button class="btn btn-gold" type="submit" id="dg-send">'+d.mail.btn+'</button></div><input type="checkbox" id="dg-bot" tabindex="-1" autocomplete="off" style="display:none"><p class="diag-mail-status" id="dg-status" role="status">'+d.mail.consent+'</p></form>'+
       '<p class="diag-note">'+d.note+'</p>'+
     '</aside></div></div>'+
     '<script type="application/json" id="diag-data">'+JSON.stringify(data).replace(/</g,'\\u003c')+'</'+'script></section>';

@@ -101,3 +101,15 @@ footer{background:var(--ink);color:var(--paper);padding:50px 0 30px}.foot-in{dis
 .case-items{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .case-items li{padding:9px 15px;border:1px solid var(--line);border-radius:100px;font-size:13px;font-weight:600}
 @media(min-width:820px){.case{padding:120px 0}.case-stats{grid-template-columns:1fr 1.25fr;margin:64px 0 48px}.case-stat{padding:40px}}
+
+.diag-mail{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.diag-mail label{display:block;font-size:13px;font-weight:700;margin-bottom:10px}
+.diag-mail-row{display:flex;flex-wrap:wrap;gap:10px}
+.diag-mail-row input{flex:1 1 220px;min-width:0;min-height:52px;border:1px solid var(--ink);border-radius:100px;background:#fff;color:var(--ink);padding:12px 20px;font:500 16px Manrope,sans-serif}
+.diag-mail-row input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.diag-mail-row .btn{flex:0 0 auto}
+.diag-mail-row .btn[disabled]{opacity:.5;cursor:default;transform:none}
+.diag-mail-status{margin-top:10px;font-size:12px;line-height:1.5;color:var(--muted)}
+.diag-mail-status[data-state=error]{color:#a3261a;font-weight:700}
+.diag-mail-status[data-state=ok]{color:var(--ink);font-weight:700}
+.diag-mail.is-sent .diag-mail-row{display:none}

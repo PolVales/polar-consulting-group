@@ -305,7 +305,29 @@
     lines.push('', m.ask);
     const text = lines.join('\n');
     $('dg-wa').href = 'https://wa.me/' + D.wa + '?text=' + encodeURIComponent(text);
-    $('dg-mail').href = 'mailto:' + D.email + '?subject=' + encodeURIComponent(D.subject) + '&body=' + encodeURIComponent(text);
+    summary = text; subject = D.subject + (company ? ' · ' + company : '');
+  }
+  let summary = '', subject = D.subject;
+  const mailForm = $('dg-mailform'), status = $('dg-status'), send = $('dg-send');
+  if (D.formKey) {
+    mailForm.hidden = false;
+    mailForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const email = $('dg-email').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status.textContent = D.mail.invalid; status.dataset.state = 'error'; $('dg-email').focus(); return; }
+      send.disabled = true; status.textContent = D.mail.sending; status.dataset.state = '';
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+          body: JSON.stringify({access_key: D.formKey, subject, from_name: 'polarconsultinggroup.com', email, message: summary, botcheck: $('dg-bot').checked})
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || response.status);
+        status.textContent = D.mail.sent; status.dataset.state = 'ok'; mailForm.classList.add('is-sent');
+      } catch (error) {
+        status.textContent = D.mail.error; status.dataset.state = 'error'; send.disabled = false;
+      }
+    });
   }
   form.addEventListener('input', update);
   form.addEventListener('change', update);
