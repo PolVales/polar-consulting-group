@@ -188,8 +188,8 @@ const MIN = {
 function immersiveHero(lang) {
   const t=T[lang], x=EXPERIENCE[lang], n=MIN[lang];
   return '<header class="hero" id="top"><div class="wrap">'+
-    '<h1>'+n.h1+'</h1><p class="hero-sub">'+n.sub+'</p>'+
-    '<div class="hero-cta"><a href="#diagnostico" class="btn btn-ink">'+x.calc+'</a><a href="https://wa.me/'+WA+'" class="btn btn-line">'+t.navcta+'</a></div>'+
+    '<h1>'+n.h1.replace('</span>','').split(' <span>').map((line,i)=>'<b class="ln'+(i?' dim':'')+'"><i>'+line+'</i></b>').join(' ')+'</h1><p class="hero-sub" data-in style="--d:.5s">'+n.sub+'</p>'+
+    '<div class="hero-cta" data-in style="--d:.62s"><a href="#diagnostico" class="btn btn-ink">'+x.calc+'</a><a href="https://wa.me/'+WA+'" class="btn btn-line">'+t.navcta+'</a></div>'+
     '<div class="media sculpture" aria-hidden="true"><canvas id="polar-sculpture"></canvas></div>'+
   '</div></header>';
 }
@@ -276,8 +276,8 @@ function diagSection(lang){
   const range = (id, label, min, max, val, suffix) => '<div class="fld"><label for="dg-'+id+'">'+label+'<output id="dg-'+id+'-out">'+val+suffix+'</output></label><input type="range" id="dg-'+id+'" min="'+min+'" max="'+max+'" value="'+val+'" data-suffix="'+suffix+'"></div>';
   const data = {wa:WA, email:EMAIL, locale:d.locale, sectors:d.sectors, revenue:d.revenue, resp:d.resp, pains:d.pains, sub:d.sub, actions:d.actions, m:d.m, subject:d.subject, formKey:FORM_KEY, mail:d.mail};
   return '<section class="diag" id="diagnostico"><div class="wrap">'+
-    '<p class="section-label">'+d.label.split(' / ').pop()+'</p><h2>'+d.h+'</h2><p class="diag-lead">'+d.p+'</p>'+
-    '<div class="diag-grid"><form class="diag-form" id="diag-form" novalidate onsubmit="return false">'+
+    '<p class="section-label" data-in>'+d.label.split(' / ').pop()+'</p><h2 data-in>'+d.h+'</h2><p class="diag-lead" data-in style="--d:.1s">'+d.p+'</p>'+
+    '<div class="diag-grid" data-in style="--d:.15s"><form class="diag-form" id="diag-form" novalidate onsubmit="return false">'+
       '<div class="fld-row"><div class="fld"><label for="dg-company">'+d.f.company+'</label><input type="text" id="dg-company" autocomplete="organization" maxlength="80"></div>'+
       '<div class="fld"><label for="dg-sector">'+d.f.sector+'</label><select id="dg-sector">'+d.sectors.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')+'</select></div></div>'+
       '<fieldset class="fld"><legend>'+d.f.revenue+'</legend><div class="chips">'+chips('revenue', d.revenue, 'radio', 1)+'</div></fieldset>'+
@@ -311,9 +311,9 @@ const CASE = {
 };
 function caseSection(lang){
   const c = CASE[lang];
-  return '<section class="work" id="caso"><div class="wrap"><h2 class="label">'+c.label.split(' / ').pop()+'</h2><p class="work-h">'+c.h+'</p><p class="lead">'+c.p+'</p>'+
-    '<div class="stats">'+c.stats.map(s=>'<div class="stat"><strong>'+s[0]+'</strong><span>'+s[1]+'</span></div>').join('')+'</div>'+
-    '<ul class="tags">'+c.items.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></section>';
+  return '<section class="work" id="caso"><div class="wrap"><h2 class="label" data-in>'+c.label.split(' / ').pop()+'</h2><p class="work-h" data-in>'+c.h+'</p><p class="lead" data-in style="--d:.1s">'+c.p+'</p>'+
+    '<div class="stats">'+c.stats.map((s,i)=>'<div class="stat" data-in data-count style="--d:'+(i*.12)+'s"><strong>'+s[0]+'</strong><span>'+s[1]+'</span></div>').join('')+'</div>'+
+    '<ul class="tags" data-in>'+c.items.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></section>';
 }
 
 function ld(lang){
@@ -351,8 +351,8 @@ function langSwitch(lang){
 function page(lang){
   const t=T[lang], m=META[lang], n=MIN[lang];
   const pad = i => '0'+(i+1);
-  const svc = t.svc.map((s,i) => '<article class="row"><span class="row-n">'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></article>').join('');
-  const proc = t.proc.map((s,i) => '<div class="step"><span>'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>').join('');
+  const svc = t.svc.map((s,i) => '<article class="row" data-in style="--d:'+(i*.06)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></article>').join('');
+  const proc = t.proc.map((s,i) => '<div class="step" data-in style="--d:'+(i*.1)+'s"><span>'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>').join('');
 
   return '<!DOCTYPE html>\n<html lang="'+t.htmllang+'">\n<head>\n'+
   '<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'+
@@ -378,6 +378,7 @@ function page(lang){
   '<meta name="twitter:image" content="'+BASE+'/og-image-v2.jpg">\n'+
   '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'+
   '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">\n'+
+  '<script>document.documentElement.className="js";setTimeout(function(){document.documentElement.classList.add("shown")},4000)</'+'script>\n'+
   '<script type="application/ld+json">'+ld(lang)+'</'+'script>\n'+
   '<link rel="stylesheet" href="/polar-experience.css?v='+assetVersion+'">\n</head>\n<body>\n'+
   '<a href="#main" class="skip">'+t.skip+'</a>\n'+
@@ -389,10 +390,10 @@ function page(lang){
   '<main id="main">\n'+
   '<section class="statement"><div class="wrap"><p class="reveal" data-reveal>'+n.statement+'</p></div></section>\n'+
   caseSection(lang)+'\n'+
-  '<section id="serveis"><div class="wrap"><h2 class="label">'+t.nav[0]+'</h2><div class="rows">'+svc+'</div></div></section>\n'+
+  '<section id="serveis"><div class="wrap"><h2 class="label" data-in>'+t.nav[0]+'</h2><div class="rows">'+svc+'</div></div></section>\n'+
   diagSection(lang)+'\n'+
-  '<section id="proces"><div class="wrap"><h2 class="label">'+t.nav[1]+'</h2><div class="steps">'+proc+'</div></div></section>\n'+
-  '<section class="contact" id="contacte"><div class="wrap"><h2>'+n.contact+'</h2><p class="lead">'+t.cta_p+'</p><div class="hero-cta"><a href="https://wa.me/'+WA+'" class="btn btn-ink" target="_blank" rel="noopener">'+WAICON+' '+t.wa+'</a><a href="mailto:'+EMAIL+'" class="btn btn-line">'+EMAIL+'</a></div></div></section>\n'+
+  '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+proc+'</div></div></section>\n'+
+  '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+n.contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s"><a href="https://wa.me/'+WA+'" class="btn btn-ink" target="_blank" rel="noopener">'+WAICON+' '+t.wa+'</a><a href="mailto:'+EMAIL+'" class="btn btn-line">'+EMAIL+'</a></div></div></section>\n'+
   '</main>\n'+
   '<a class="wa-float" href="https://wa.me/'+WA+'" aria-label="WhatsApp '+WA_DISPLAY+'" target="_blank" rel="noopener">'+WAICON+'</a>\n'+
   '<footer><div class="wrap foot-in">'+

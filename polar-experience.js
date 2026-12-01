@@ -41,6 +41,39 @@
   addEventListener('scroll', () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll); }, {passive: true});
   addEventListener('resize', updateScroll);
   updateScroll();
+
+  // Entrances: anything marked data-in fades up when it enters the viewport.
+  const countUp = element => {
+    const target = element.querySelector('strong'); if (!target || reduced.matches) return;
+    const text = target.textContent, numbers = text.match(/\d+/g).map(Number), start = performance.now();
+    const frame = now => {
+      const p = Math.min(1, (now - start) / 1500), eased = 1 - Math.pow(1 - p, 4); let i = 0;
+      target.textContent = text.replace(/\d+/g, () => Math.round(numbers[i++] * eased));
+      if (p < 1) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  };
+  const entrances = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('in'); entrances.unobserve(entry.target);
+    if (entry.target.hasAttribute('data-count')) countUp(entry.target);
+  }), {threshold: .12, rootMargin: '0px 0px -6% 0px'});
+  document.querySelectorAll('[data-in]').forEach(element => entrances.observe(element));
+
+  // The nav steps aside while reading down and returns on the way up; the media block grows to full bleed.
+  let lastY = window.scrollY;
+  function motion() {
+    const y = window.scrollY;
+    nav.classList.toggle('away', y > 400 && y > lastY);
+    lastY = y;
+    if (scene && !reduced.matches) {
+      const p = clamp(y / Math.max(1, scene.offsetTop * .9));
+      scene.style.transform = 'scale(' + (1 + (innerWidth / scene.offsetWidth - 1) * p) + ')';
+      scene.style.borderRadius = (10 * (1 - p)) + 'px';
+    }
+  }
+  addEventListener('scroll', motion, {passive: true});
+  motion();
   if (!scene || !canvas) return;
 
   // POLAR NETWORK — a living neural globe. Square nodes (the logo's dot) are wired
@@ -272,12 +305,24 @@
   const DEFAULT_ORDER = ['followup', 'data', 'reports', 'wa', 'admin'];
   const fill = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => values[k]);
   const picked = name => [...form.querySelectorAll('input[name="' + name + '"]:checked')].map(i => +i.value);
+  let shown = 0, tweenFrame = 0;
+  function tween(target) {
+    const el = $('dg-hours-total'), from = shown, start = performance.now();
+    cancelAnimationFrame(tweenFrame);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || typeof requestAnimationFrame !== 'function') { shown = target; el.textContent = nf.format(target); return; }
+    const frame = now => {
+      const p = Math.min(1, (now - start) / 450), eased = 1 - Math.pow(1 - p, 3);
+      shown = Math.round(from + (target - from) * eased); el.textContent = nf.format(shown);
+      if (p < 1) tweenFrame = requestAnimationFrame(frame);
+    };
+    tweenFrame = requestAnimationFrame(frame);
+  }
   function update() {
     ['people', 'hours', 'cost'].forEach(id => { const r = $('dg-' + id); $('dg-' + id + '-out').textContent = r.value + r.dataset.suffix; });
     const people = +$('dg-people').value, hours = +$('dg-hours').value, cost = +$('dg-cost').value;
     const total = Math.round(people * hours * WEEKS * SHARE), euros = Math.round(total * cost / 100) * 100;
     const resp = picked('resp')[0] ?? 2, revenue = picked('revenue')[0] ?? 1, pains = picked('pains');
-    $('dg-hours-total').textContent = nf.format(total);
+    tween(total);
     $('dg-sub').innerHTML = fill(D.sub, {eur: nf.format(euros), fte: nf1.format(total / FTE_HOURS)});
     const keys = [];
     if (resp >= 2) keys.push('speed');
