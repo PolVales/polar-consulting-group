@@ -2,52 +2,46 @@
   'use strict';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const nav = document.querySelector('#nav');
-  const menu = document.querySelector('#mobile-menu');
-  const menuButton = document.querySelector('#menuBtn');
-  const progress = document.querySelector('#progress');
   const hero = document.querySelector('.hero');
   const scene = document.querySelector('.sculpture');
   const canvas = document.querySelector('#polar-sculpture');
   let scrollAmount = 0;
-  function closeMenu() {
-    menu.classList.remove('open'); menuButton.classList.remove('open');
-    menuButton.setAttribute('aria-expanded', 'false'); menu.inert = true;
-    document.body.style.overflow = '';
+
+  // Statement paragraph: words darken one by one as the reader scrolls through it.
+  const reveal = document.querySelector('[data-reveal]');
+  const words = [];
+  if (reveal) {
+    const split = node => {
+      [...node.childNodes].forEach(child => {
+        if (child.nodeType === 3) {
+          const fragment = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { fragment.append(' '); return; }
+            const span = document.createElement('span'); span.className = 'w'; span.textContent = part; words.push(span); fragment.append(span);
+          });
+          child.replaceWith(fragment);
+        } else if (child.nodeType === 1) split(child);
+      });
+    };
+    split(reveal);
   }
-  menu.inert = true;
-  menuButton.setAttribute('aria-controls', 'mobile-menu');
-  menuButton.addEventListener('click', () => {
-    if (menu.classList.contains('open')) { closeMenu(); return; }
-    menu.classList.add('open'); menuButton.classList.add('open');
-    menuButton.setAttribute('aria-expanded', 'true'); menu.inert = false;
-    document.body.style.overflow = 'hidden';
-  });
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', e => {
-    if (!menu.classList.contains('open')) return;
-    if (e.key === 'Escape') { closeMenu(); menuButton.focus(); }
-    if (e.key === 'Tab') {
-      const items = [menuButton, ...menu.querySelectorAll('a')];
-      if (e.shiftKey && document.activeElement === items[0]) { e.preventDefault(); items.at(-1).focus(); }
-      else if (!e.shiftKey && document.activeElement === items.at(-1)) { e.preventDefault(); menuButton.focus(); }
-    }
-  });
-  matchMedia('(min-width:820px)').addEventListener('change', closeMenu);
+  const clamp = value => Math.min(1, Math.max(0, value));
   let scrollFrame = 0;
   function updateScroll() {
     scrollFrame = 0;
-    scrollAmount = Math.min(1, Math.max(0, window.scrollY / hero.offsetHeight));
-    document.body.classList.toggle('at-hero', scrollAmount < .8);
-    nav.classList.toggle('scrolled', window.scrollY > 36);
-    const max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
-    if (!reduced.matches) {
-      scene.style.setProperty('--scene-shift', `${scrollAmount * 100}px`);
-      scene.style.setProperty('--scene-turn', `${scrollAmount * -4}deg`);
+    nav.classList.toggle('scrolled', window.scrollY > 8);
+    scrollAmount = clamp(window.scrollY / (hero.offsetHeight || 1));
+    if (reveal) {
+      const r = reveal.getBoundingClientRect();
+      const progress = clamp((innerHeight * .82 - r.top) / (r.height + innerHeight * .3));
+      words.forEach((word, index) => { word.style.opacity = reduced.matches ? 1 : .13 + .87 * clamp(progress * (words.length + 3) - index); });
     }
   }
-  addEventListener('scroll', () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll); }, {passive:true});
+  addEventListener('scroll', () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll); }, {passive: true});
+  addEventListener('resize', updateScroll);
   updateScroll();
+  if (!scene || !canvas) return;
 
   // POLAR NETWORK — a living neural globe. Square nodes (the logo's dot) are wired
   // into a mesh; yellow data packets hop from node to node, hubs labelled with our
@@ -55,7 +49,7 @@
   // satellites orbit it. Polaris, the north node, pulses in Polar yellow.
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const INK = '23,32,30', YEL = '245,207,0';
+  const INK = '236,236,232', DARK = '11,11,11', YEL = '245,207,0';
   const MONO = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
   const small = innerWidth < 820;
   const N = small ? 140 : 240, SURFACE = Math.round(N * .74);
@@ -116,7 +110,7 @@
     const ry = t * .11 + tiltX + scroll * 1.4, rx = -.34 + tiltY + scroll * .2;
     const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
     const rad = Math.min(width, height) * .37 * (1 + scroll * .18) * (1 + .012 * Math.sin(t * .9));
-    const ox = width * .55, oy = height * .5;
+    const ox = width * .5, oy = height * .5;
 
     // orbits + satellites
     [[.42, 1.34, .16], [-.62, 1.5, -.11]].forEach(([tilt, r, speed], o) => {
@@ -201,9 +195,9 @@
       const a = Math.min(1, (n.pz - .05) * 3), text = h.label, w = ctx.measureText(text).width + 12;
       const lx = n.px + 14, ly = n.py - 14;
       ctx.strokeStyle = `rgba(${INK},${.5 * a})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(n.px + 3, n.py - 3); ctx.lineTo(lx, ly); ctx.stroke();
-      ctx.fillStyle = n.flash > .25 ? `rgba(${YEL},${a})` : `rgba(244,243,237,${.85 * a})`; ctx.fillRect(lx, ly - 9, w, 18);
+      ctx.fillStyle = n.flash > .25 ? `rgba(${YEL},${a})` : `rgba(${DARK},${.85 * a})`; ctx.fillRect(lx, ly - 9, w, 18);
       ctx.strokeStyle = `rgba(${INK},${.7 * a})`; ctx.strokeRect(lx + .5, ly - 8.5, w - 1, 17);
-      ctx.fillStyle = `rgba(${INK},${a})`; ctx.fillText(text, lx + 6, ly + .5);
+      ctx.fillStyle = `rgba(${n.flash > .25 ? DARK : INK},${a})`; ctx.fillText(text, lx + 6, ly + .5);
     }
 
     // Polaris: the north node
