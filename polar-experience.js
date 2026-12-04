@@ -61,6 +61,7 @@
   document.querySelectorAll('[data-in]').forEach(element => entrances.observe(element));
 
   // The nav steps aside while reading down and returns on the way up; the media block grows to full bleed.
+  const gauge = document.querySelector('.hero-sub');
   let lastY = window.scrollY;
   const rows = [...document.querySelectorAll('.row')];
   function motion() {
@@ -73,15 +74,17 @@
     });
     nav.classList.toggle('away', y > 400 && y > lastY);
     lastY = y;
-    if (scene && !reduced.matches) {
-      const p = clamp(y / Math.max(1, scene.offsetTop * .9));
-      scene.style.transform = 'scale(' + (1 + (innerWidth / scene.offsetWidth - 1) * p) + ')';
-      scene.style.borderRadius = (10 * (1 - p)) + 'px';
+    if (scene && gauge) {
+      const p = reduced.matches ? 0 : clamp(y / Math.max(1, scene.offsetTop * .9));
+      // The block is always full width; a clip reveals it from the content margins out to the screen edges.
+      const side = Math.max(0, gauge.getBoundingClientRect().left) * (1 - p);
+      scene.style.clipPath = 'inset(0 ' + side.toFixed(1) + 'px round ' + (10 * (1 - p)).toFixed(1) + 'px)';
     }
   }
   const foot = document.querySelector('footer');
   if (foot) new IntersectionObserver(entries => document.body.classList.toggle('at-foot', entries[0].isIntersecting), {threshold: .05}).observe(foot);
   addEventListener('scroll', motion, {passive: true});
+  addEventListener('resize', motion);
   motion();
   if (!scene || !canvas) return;
 
@@ -129,12 +132,14 @@
   for (let i = 0; i < (small ? 14 : 26); i++) launch(Math.floor(random() * N));
 
   let visible = false, destroyed = false, raf = 0, last = 0, elapsed = 0, intro = reduced.matches ? 1 : 0;
-  let width = 1, height = 1, dpr = 1, tiltX = 0, tiltY = 0, pointerX = 0, pointerY = 0, mouseX = -1e4, mouseY = -1e4;
+  let width = 1, height = 1, dpr = 1, unit = 1, tiltX = 0, tiltY = 0, pointerX = 0, pointerY = 0, mouseX = -1e4, mouseY = -1e4;
   function resize() {
     if (destroyed) return;
-    const r = scene.getBoundingClientRect(); width = r.width; height = r.height;
+    // unit: on big screens the whole drawing (nodes, lines, labels) scales up instead of staying hairline-thin.
+    const r = scene.getBoundingClientRect(); unit = Math.min(2.6, Math.max(1, Math.min(r.width, r.height) / 640));
+    width = r.width / unit; height = r.height / unit;
     dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.max(1, Math.round(width * dpr)); canvas.height = Math.max(1, Math.round(height * dpr));
+    canvas.width = Math.max(1, Math.round(r.width * dpr)); canvas.height = Math.max(1, Math.round(r.height * dpr));
     draw(); start();
   }
   const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
@@ -146,7 +151,7 @@
   }
   function draw() {
     if (destroyed) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(dpr * unit, 0, 0, dpr * unit, 0, 0);
     ctx.clearRect(0, 0, width, height);
     const t = elapsed, scroll = reduced.matches ? 0 : scrollAmount;
     const ry = t * .11 + tiltX + scroll * 1.4, rx = -.34 + tiltY + scroll * .2;
@@ -282,12 +287,12 @@
   reduced.addEventListener('change', () => { stop(); intro = 1; tiltX = tiltY = 0; draw(); start(); });
   hero.addEventListener('pointermove', event => {
     const r = scene.getBoundingClientRect();
-    mouseX = event.clientX - r.left; mouseY = event.clientY - r.top;
+    mouseX = (event.clientX - r.left) / unit; mouseY = (event.clientY - r.top) / unit;
     if (reduced.matches) return;
-    pointerX = (mouseX / r.width - .5) * .7; pointerY = (mouseY / r.height - .5) * .35;
+    pointerX = (mouseX / width - .5) * .7; pointerY = (mouseY / height - .5) * .35;
   }, {passive: true});
   hero.addEventListener('pointerdown', event => {
-    const r = scene.getBoundingClientRect(), x = event.clientX - r.left, y = event.clientY - r.top;
+    const r = scene.getBoundingClientRect(), x = (event.clientX - r.left) / unit, y = (event.clientY - r.top) / unit;
     let best = -1, bd = 1e9;
     nodes.forEach((n, i) => { const d = Math.hypot(n.px - x, n.py - y); if (d < bd && n.pz > -.2) { bd = d; best = i; } });
     if (best < 0 || bd > 90) return;

@@ -193,8 +193,7 @@ function immersiveHero(lang) {
   return '<header class="hero" id="top"><div class="wrap">'+
     '<h1>'+n.h1.replace('</span>','').split(' <span>').map((line,i)=>'<b class="ln'+(i?' dim':'')+'"><i>'+line+'</i></b>').join(' ')+'</h1><p class="hero-sub" data-in style="--d:.5s">'+n.sub+'</p>'+
     '<div class="hero-cta" data-in style="--d:.62s"><a href="#diagnostico" class="btn btn-ink">'+x.calc+'</a><a href="https://wa.me/'+WA+'" class="btn btn-line">'+t.navcta+'</a></div>'+
-    '<div class="media sculpture" aria-hidden="true"><canvas id="polar-sculpture"></canvas></div>'+
-  '</div></header>';
+  '</div><div class="media sculpture" aria-hidden="true"><canvas id="polar-sculpture"></canvas></div></header>';
 }
 
 
