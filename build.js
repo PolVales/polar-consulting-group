@@ -12,7 +12,7 @@ const WA = '34647069850';
 // Analytics. While both IDs are empty nothing is loaded and no cookie banner is shown.
 const GA_ID = 'GTM-5DNNBSDF';        // Google tag ID as shown in Analytics > Data streams > Web Polar (stream 16454443304)
 const META_PIXEL = '';   // Meta pixel ID (digits only)
-const GSC_TOKEN = '';    // Google Search Console verification token (content of the meta tag)
+const GSC_TOKEN = 'juLlAJh9K0_stiPG8nZrXq8HyGIZhYMQ4Kn8gs95gsg';    // Google Search Console verification token (content of the meta tag)
 const CONSENT = {
   es:{text:'Usamos cookies de analítica (Google Analytics) para medir las visitas y mejorar la web. Solo se activan si aceptas. <a href="/legal.html#cookies">Más información</a>.', yes:'Aceptar', no:'Rechazar', open:'Cookies'},
   ca:{text:'Fem servir galetes d’analítica (Google Analytics) per mesurar les visites i millorar el web. Només s’activen si acceptes. <a href="/legal.html#cookies">Més informació</a>.', yes:'Acceptar', no:'Rebutjar', open:'Galetes'},
