@@ -369,6 +369,7 @@ const SERVICES = [
     h1:['Un CRM que tu equipo','usa de verdad.'],
     lead:'Implantamos y conectamos tu CRM para que cada lead, cada conversación y cada venta queden registrados sin trabajo manual.',
     problems:[['Datos repartidos','Excel, correo, WhatsApp y la cabeza de cada comercial: nadie tiene la foto completa.'],['Un CRM que nadie rellena','Si registrar cuesta más que vender, el equipo deja de usarlo.'],['Decisiones a ojo','Sin datos fiables no se sabe qué canal trae clientes ni dónde se pierden las ventas.']],
+    guide:['crm-empresas-industriales.html','Cómo elegir un CRM para una empresa industrial: criterios, errores frecuentes y preguntas para el proveedor →'],
     includes:['Diagnóstico de los procesos comerciales','Configuración del embudo, los campos y los permisos','Migración y limpieza de datos','Integración con web, formularios, WhatsApp y publicidad','Automatizaciones de seguimiento y tareas','Cuadros de mando y formación al equipo'] },
   { file:'captacion-leads.html', short:'Captación de leads', row:3,
     title:'Captación de leads para empresas | Polar Consulting Group',
@@ -411,6 +412,7 @@ function servicePage(s){
     '<main id="main">\n'+
     '<section><div class="wrap"><h2 class="label" data-in>Qué resolvemos</h2><div class="rows plain">'+s.problems.map((p,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></article>').join('')+'</div></div></section>\n'+
     '<section><div class="wrap"><h2 class="label" data-in>Qué incluye</h2><ul class="checks">'+s.includes.map((x,i)=>'<li data-in style="--d:'+(i*.05)+'s">'+x+'</li>').join('')+'</ul></div></section>\n'+
+    (s.guide ? '<section><div class="wrap"><h2 class="label" data-in>Guía</h2><div class="prose"><p data-in><a href="/'+s.guide[0]+'">'+s.guide[1]+'</a></p></div></div></section>\n' : '')+
     '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+t.proc.map((p,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s"><span>'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>').join('')+'</div></div></section>\n'+
     '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN.es.contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons('es')+'</div></div></section>\n'+
     '</main>';
@@ -462,6 +464,7 @@ function localPage(L){
     '<section><div class="wrap"><h2 class="label" data-in>'+L.l_who+'</h2><ul class="checks">'+L.who.map((x,i)=>'<li data-in style="--d:'+(i*.05)+'s">'+x+'</li>').join('')+'</ul></div></section>\n'+
     '<section id="maresme"><div class="wrap"><h2 class="label" data-in>'+L.l_area+'</h2><div class="prose"><p data-in>'+L.area+towns+'</p><p data-in>'+L.area2+'</p></div></div></section>\n'+
     '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+t.proc.map((p,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s"><span>'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>').join('')+'</div></div></section>\n'+
+    (GUIDE_LINKS[L.lang] ? '<section id="guias"><div class="wrap"><h2 class="label" data-in>'+(L.lang==='ca'?'Guies':'Guías')+'</h2><div class="prose"><ul>'+GUIDE_LINKS[L.lang].map(g=>'<li data-in><a href="/'+g[0]+'">'+g[1]+'</a></li>').join('')+'</ul></div></div></section>\n' : '')+
     '<section id="faq"><div class="wrap"><h2 class="label" data-in>'+L.l_faq+'</h2><div class="rows plain">'+L.faq.map((q,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+q[0]+'</h3><p>'+q[1]+'</p></article>').join('')+'</div></div></section>\n'+
     '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN[L.lang].contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons(L.lang)+'</div></div></section>\n'+
     '</main>';
@@ -476,6 +479,157 @@ function localPage(L){
   return docPage({lang:L.lang, file:L.file, title:L.title, desc:L.desc, body, ld, alts:LOCAL_ALTS});
 }
 
+
+// ---------- Articles / guides (es + ca), same pattern as LOCAL ----------
+const ART_CRM_ALTS = [['es','crm-empresas-industriales.html'],['ca','crm-empresas-industriales-ca.html']];
+const ARTICLES = [
+  { lang:'es', file:'crm-empresas-industriales.html', alts:ART_CRM_ALTS, crumb:'Guías', date:'2026-12-09', dateText:'9 de diciembre de 2026',
+    title:'CRM para empresas industriales: cómo elegir sin equivocarte | Polar Consulting Group',
+    desc:'Qué debe tener un CRM para una empresa industrial o de distribución: conexión con el ERP, ofertas, cuentas con varios contactos, agentes y postventa. Criterios y preguntas para el proveedor.',
+    h1:['CRM para empresas industriales:','cómo elegir sin equivocarte.'],
+    lead:'Una empresa industrial no vende como una tienda online. Ciclos largos, ofertas técnicas, pocos clientes que pesan mucho y un ERP que ya manda. Esta guía explica qué pedirle a un CRM en ese contexto y cómo evitar que acabe abandonado.',
+    l_faq:'Preguntas frecuentes', l_related:'Sigue leyendo',
+    body:
+'<h2>Por qué la venta industrial necesita otro CRM</h2>'+
+'<p>La mayoría de CRM se diseñan pensando en embudos rápidos: llega un lead, se le llama, se cierra o se descarta. En una empresa industrial, textil o de distribución el día a día es distinto:</p>'+
+'<ul><li><strong>Ciclos largos.</strong> Entre la primera visita y el primer pedido pueden pasar meses, con muestras, homologaciones y varias versiones de la oferta.</li>'+
+'<li><strong>Pocas cuentas, mucho peso.</strong> Perder un cliente grande se nota en la cuenta de resultados. Lo importante es detectar a tiempo que un cliente compra menos, no solo captar leads nuevos.</li>'+
+'<li><strong>Varias personas por cliente.</strong> Compras, calidad, ingeniería y dirección intervienen en la misma decisión, cada una con sus preguntas.</li>'+
+'<li><strong>El ERP ya existe.</strong> Clientes, artículos, tarifas, pedidos y facturas viven en el ERP. Si el CRM no habla con él, el equipo teclea dos veces y deja de usarlo.</li></ul>'+
+'<p>Por eso la pregunta no es qué CRM es el mejor, sino qué CRM encaja con tu forma de vender y con los sistemas que ya tienes.</p>'+
+'<h2>Antes de mirar programas: dibuja tu proceso comercial</h2>'+
+'<p>Antes de pedir una sola demo, escribe en una página cómo vendéis hoy. Basta con responder a cinco preguntas:</p>'+
+'<ol><li>¿De dónde llegan los clientes nuevos? Ferias, agentes, web, recomendaciones, licitaciones.</li>'+
+'<li>¿Qué pasos hay entre el primer contacto y el pedido? Visita, muestra, oferta, negociación, alta de cliente.</li>'+
+'<li>¿Quién hace cada paso? Comerciales propios, agentes externos, oficina técnica, administración.</li>'+
+'<li>¿Qué información se pierde hoy? Ofertas sin seguimiento, notas de visita en libretas, correos que solo ve una persona.</li>'+
+'<li>¿Qué quiere ver la dirección cada lunes? Cartera de ofertas abiertas, previsión de pedidos, clientes en riesgo.</li></ol>'+
+'<p>Con esa página en la mano, cualquier demo se convierte en una comprobación: ¿resuelve esto o no?</p>'+
+'<h2>Ocho criterios para elegir un CRM industrial</h2>'+
+'<h3>1. Integración con el ERP</h3>'+
+'<p>Es el criterio que más proyectos hunde. Comprueba qué datos se sincronizan y en qué sentido: clientes y contactos, artículos y tarifas, pedidos, facturas, riesgo o crédito disponible. Pregunta si existe un conector para tu ERP (Sage, a3, Business Central, SAP Business One, Ekon…) o si habrá que desarrollarlo, y quién lo mantendrá cuando cambie una versión.</p>'+
+'<h3>2. Ofertas y presupuestos</h3>'+
+'<p>En industria la oferta es el centro de la venta. El CRM debe guardar las versiones, las tarifas especiales por cliente y la fecha de validez, y avisar cuando una oferta lleva días sin respuesta. Si las ofertas se siguen haciendo en Excel fuera del CRM, nadie sabrá qué hay abierto.</p>'+
+'<h3>3. Cuentas con varios contactos y centros</h3>'+
+'<p>Un mismo cliente puede tener varias plantas, varios compradores y una central que negocia. El CRM debe agrupar todo eso en una cuenta, con el historial de visitas, llamadas, correos y pedidos en una sola vista.</p>'+
+'<h3>4. Uso en movilidad</h3>'+
+'<p>Los comerciales registran la visita en el coche o en el stand de la feria, o no la registran. Prueba la aplicación móvil con un comercial real antes de decidir: si apuntar una visita le cuesta más de un minuto, no lo hará.</p>'+
+'<h3>5. Agentes y distribuidores</h3>'+
+'<p>Si vendes a través de agentes externos, necesitas permisos por zona o por cartera: que cada agente vea sus clientes y sus ofertas, y que tú veas lo que hace cada uno.</p>'+
+'<h3>6. Postventa e incidencias</h3>'+
+'<p>Reclamaciones de calidad, devoluciones y entregas fuera de plazo afectan a la siguiente venta. Tenerlas en el mismo CRM permite al comercial llegar a la visita sabiendo qué ha pasado.</p>'+
+'<h3>7. Informes que respondan a preguntas reales</h3>'+
+'<p>Más allá del embudo, pide tres informes: ofertas abiertas por comercial y antigüedad, previsión de pedidos del trimestre y clientes cuya frecuencia de compra ha caído. Este último cruza datos del ERP y suele ser el que más dinero salva.</p>'+
+'<h3>8. Coste total, no solo licencias</h3>'+
+'<p>El precio por usuario es la parte pequeña. Suma la implantación, la integración con el ERP, la migración de datos, la formación y el mantenimiento del conector. Compara opciones por coste total a tres años.</p>'+
+'<h2>Tres caminos posibles</h2>'+
+'<ul><li><strong>El módulo CRM de tu ERP.</strong> No hay integración que mantener porque los datos ya están ahí. A cambio, suele ser menos cómodo para el comercial y más pobre en automatización y en móvil.</li>'+
+'<li><strong>Un CRM generalista</strong> (HubSpot, Salesforce, Pipedrive, Zoho y similares). Buena experiencia de uso, aplicaciones móviles cuidadas y muchas integraciones. Exige conectar bien el ERP y adaptar el embudo a la venta industrial.</li>'+
+'<li><strong>Un CRM vertical</strong> pensado para un sector concreto. Puede traer de serie lo que necesitas, pero comprueba su conexión con tu ERP y la solidez del proveedor a largo plazo.</li></ul>'+
+'<p>No hay una respuesta única. Una empresa con un ERP moderno y pocos comerciales puede quedarse con el módulo del ERP; una con agentes, ferias y captación digital suele necesitar un CRM generalista bien conectado.</p>'+
+'<h2>Errores que hacen que el CRM acabe abandonado</h2>'+
+'<ul><li>Elegir por la demo más vistosa en lugar de por el proceso que dibujaste.</li>'+
+'<li>Migrar años de Excel sin limpiar: duplicados y contactos que ya no existen hacen desconfiar del sistema desde el primer día.</li>'+
+'<li>No decidir quién registra qué. Si no está claro, nadie lo hace.</li>'+
+'<li>Dejar la integración con el ERP para una segunda fase que nunca llega.</li>'+
+'<li>Pedir al comercial que rellene veinte campos. Empieza con los mínimos y añade solo lo que alguien vaya a usar.</li></ul>'+
+'<h2>Preguntas para hacer a cualquier proveedor</h2>'+
+'<ol><li>¿Qué datos se sincronizan con mi ERP, en qué sentido y cada cuánto?</li>'+
+'<li>¿Cómo se gestionan las versiones de una oferta y las tarifas especiales por cliente?</li>'+
+'<li>¿Puede un agente externo ver solo su cartera?</li>'+
+'<li>¿Qué pasa con mis datos si dejo de usar el CRM? ¿Puedo exportarlos completos?</li>'+
+'<li>¿Cuál es el coste total a tres años con implantación, integración y formación incluidas?</li>'+
+'<li>¿Puedo hablar con una empresa industrial que ya lo use?</li></ol>'+
+'<h2>Cómo lo hacemos en Polar</h2>'+
+'<p>Empezamos por el proceso comercial y por el ERP, no por el programa. Con eso proponemos la opción que encaja, la configuramos, la conectamos con el ERP, la web y WhatsApp, migramos los datos limpios y formamos al equipo. Puedes ver el detalle en <a href="/implantacion-crm.html">implantación de CRM para empresas</a>. Si tu empresa está en Mataró o el Maresme, mira también <a href="/consultoria-ia-mataro.html">cómo trabajamos con empresas del Maresme</a>.</p>',
+    faq:[['¿Cuánto tiempo lleva implantar un CRM en una empresa industrial?','Depende sobre todo de la integración con el ERP y del estado de los datos. Lo recomendable es implantarlo por fases: primero cuentas, contactos y ofertas, y después automatizaciones e informes.'],
+         ['¿Puedo usar el módulo CRM de mi ERP en lugar de un CRM aparte?','Sí, y a veces es la mejor opción. Conviene probarlo con los comerciales, sobre todo en el móvil, y comprobar si cubre ofertas, agentes y postventa.'],
+         ['¿Qué pasa con los datos que tenemos en Excel?','Se pueden migrar, pero antes hay que limpiarlos: eliminar duplicados, unificar nombres de empresa y descartar contactos que ya no existen.']]
+  },
+  { lang:'ca', file:'crm-empresas-industriales-ca.html', alts:ART_CRM_ALTS, crumb:'Guies', date:'2026-12-09', dateText:'9 de desembre de 2026',
+    title:'CRM per a empreses industrials: com triar sense equivocar-se | Polar Consulting Group',
+    desc:'Què ha de tenir un CRM per a una empresa industrial o de distribució: connexió amb l’ERP, ofertes, comptes amb diversos contactes, agents i postvenda. Criteris i preguntes per al proveïdor.',
+    h1:['CRM per a empreses industrials:','com triar sense equivocar-se.'],
+    lead:'Una empresa industrial no ven com una botiga en línia. Cicles llargs, ofertes tècniques, pocs clients que pesen molt i un ERP que ja mana. Aquesta guia explica què demanar a un CRM en aquest context i com evitar que acabi abandonat.',
+    l_faq:'Preguntes freqüents', l_related:'Continua llegint',
+    body:
+'<h2>Per què la venda industrial necessita un altre CRM</h2>'+
+'<p>La majoria de CRM estan pensats per a embuts ràpids: arriba un lead, se’l truca, es tanca o es descarta. En una empresa industrial, tèxtil o de distribució el dia a dia és diferent:</p>'+
+'<ul><li><strong>Cicles llargs.</strong> Entre la primera visita i la primera comanda poden passar mesos, amb mostres, homologacions i diverses versions de l’oferta.</li>'+
+'<li><strong>Pocs comptes, molt de pes.</strong> Perdre un client gran es nota al compte de resultats. L’important és detectar a temps que un client compra menys, no només captar leads nous.</li>'+
+'<li><strong>Diverses persones per client.</strong> Compres, qualitat, enginyeria i direcció intervenen en la mateixa decisió, cadascuna amb les seves preguntes.</li>'+
+'<li><strong>L’ERP ja existeix.</strong> Clients, articles, tarifes, comandes i factures viuen a l’ERP. Si el CRM no hi parla, l’equip tecleja dues vegades i el deixa de fer servir.</li></ul>'+
+'<p>Per això la pregunta no és quin CRM és el millor, sinó quin CRM encaixa amb la vostra manera de vendre i amb els sistemes que ja teniu.</p>'+
+'<h2>Abans de mirar programes: dibuixa el procés comercial</h2>'+
+'<p>Abans de demanar cap demo, escriu en una pàgina com veneu avui. N’hi ha prou de respondre cinc preguntes:</p>'+
+'<ol><li>D’on arriben els clients nous? Fires, agents, web, recomanacions, licitacions.</li>'+
+'<li>Quins passos hi ha entre el primer contacte i la comanda? Visita, mostra, oferta, negociació, alta de client.</li>'+
+'<li>Qui fa cada pas? Comercials propis, agents externs, oficina tècnica, administració.</li>'+
+'<li>Quina informació es perd avui? Ofertes sense seguiment, notes de visita en llibretes, correus que només veu una persona.</li>'+
+'<li>Què vol veure la direcció cada dilluns? Cartera d’ofertes obertes, previsió de comandes, clients en risc.</li></ol>'+
+'<p>Amb aquesta pàgina a la mà, qualsevol demo es converteix en una comprovació: resol això o no?</p>'+
+'<h2>Vuit criteris per triar un CRM industrial</h2>'+
+'<h3>1. Integració amb l’ERP</h3>'+
+'<p>És el criteri que enfonsa més projectes. Comprova quines dades se sincronitzen i en quin sentit: clients i contactes, articles i tarifes, comandes, factures, risc o crèdit disponible. Pregunta si hi ha un connector per al vostre ERP (Sage, a3, Business Central, SAP Business One, Ekon…) o si caldrà desenvolupar-lo, i qui el mantindrà quan canviï una versió.</p>'+
+'<h3>2. Ofertes i pressupostos</h3>'+
+'<p>A la indústria l’oferta és el centre de la venda. El CRM ha de guardar les versions, les tarifes especials per client i la data de validesa, i avisar quan una oferta fa dies que no té resposta. Si les ofertes es continuen fent en Excel fora del CRM, ningú sabrà què hi ha obert.</p>'+
+'<h3>3. Comptes amb diversos contactes i centres</h3>'+
+'<p>Un mateix client pot tenir diverses plantes, diversos compradors i una central que negocia. El CRM ho ha d’agrupar tot en un compte, amb l’historial de visites, trucades, correus i comandes en una sola vista.</p>'+
+'<h3>4. Ús en mobilitat</h3>'+
+'<p>Els comercials registren la visita al cotxe o a l’estand de la fira, o no la registren. Prova l’aplicació mòbil amb un comercial real abans de decidir: si apuntar una visita li costa més d’un minut, no ho farà.</p>'+
+'<h3>5. Agents i distribuïdors</h3>'+
+'<p>Si veneu a través d’agents externs, necessiteu permisos per zona o per cartera: que cada agent vegi els seus clients i les seves ofertes, i que vosaltres vegeu què fa cadascun.</p>'+
+'<h3>6. Postvenda i incidències</h3>'+
+'<p>Reclamacions de qualitat, devolucions i lliuraments fora de termini afecten la venda següent. Tenir-les al mateix CRM permet al comercial arribar a la visita sabent què ha passat.</p>'+
+'<h3>7. Informes que responguin preguntes reals</h3>'+
+'<p>Més enllà de l’embut, demana tres informes: ofertes obertes per comercial i antiguitat, previsió de comandes del trimestre i clients que han reduït la freqüència de compra. Aquest últim creua dades de l’ERP i sol ser el que salva més diners.</p>'+
+'<h3>8. Cost total, no només llicències</h3>'+
+'<p>El preu per usuari és la part petita. Suma-hi la implantació, la integració amb l’ERP, la migració de dades, la formació i el manteniment del connector. Compara les opcions pel cost total a tres anys.</p>'+
+'<h2>Tres camins possibles</h2>'+
+'<ul><li><strong>El mòdul CRM del vostre ERP.</strong> No hi ha integració per mantenir perquè les dades ja hi són. A canvi, sol ser menys còmode per al comercial i més pobre en automatització i en mòbil.</li>'+
+'<li><strong>Un CRM generalista</strong> (HubSpot, Salesforce, Pipedrive, Zoho i similars). Bona experiència d’ús, aplicacions mòbils cuidades i moltes integracions. Exigeix connectar bé l’ERP i adaptar l’embut a la venda industrial.</li>'+
+'<li><strong>Un CRM vertical</strong> pensat per a un sector concret. Pot portar de sèrie el que necessiteu, però comproveu la connexió amb el vostre ERP i la solidesa del proveïdor a llarg termini.</li></ul>'+
+'<p>No hi ha una resposta única. Una empresa amb un ERP modern i pocs comercials es pot quedar amb el mòdul de l’ERP; una amb agents, fires i captació digital sol necessitar un CRM generalista ben connectat.</p>'+
+'<h2>Errors que fan que el CRM acabi abandonat</h2>'+
+'<ul><li>Triar per la demo més vistosa en lloc del procés que has dibuixat.</li>'+
+'<li>Migrar anys d’Excel sense netejar: duplicats i contactes que ja no existeixen fan desconfiar del sistema des del primer dia.</li>'+
+'<li>No decidir qui registra què. Si no està clar, ningú ho fa.</li>'+
+'<li>Deixar la integració amb l’ERP per a una segona fase que no arriba mai.</li>'+
+'<li>Demanar al comercial que ompli vint camps. Comença pels mínims i afegeix només el que algú farà servir.</li></ul>'+
+'<h2>Preguntes per fer a qualsevol proveïdor</h2>'+
+'<ol><li>Quines dades se sincronitzen amb el meu ERP, en quin sentit i cada quant?</li>'+
+'<li>Com es gestionen les versions d’una oferta i les tarifes especials per client?</li>'+
+'<li>Un agent extern pot veure només la seva cartera?</li>'+
+'<li>Què passa amb les meves dades si deixo de fer servir el CRM? Les puc exportar completes?</li>'+
+'<li>Quin és el cost total a tres anys amb implantació, integració i formació incloses?</li>'+
+'<li>Puc parlar amb una empresa industrial que ja el faci servir?</li></ol>'+
+'<h2>Com ho fem a Polar</h2>'+
+'<p>Comencem pel procés comercial i per l’ERP, no pel programa. A partir d’aquí proposem l’opció que encaixa, la configurem, la connectem amb l’ERP, el web i WhatsApp, migrem les dades netes i formem l’equip. Pots veure el detall a <a href="/implantacion-crm.html">implantació de CRM per a empreses</a> (en castellà). Si la teva empresa és a Mataró o al Maresme, mira també <a href="/consultoria-ia-mataro-ca.html">com treballem amb empreses del Maresme</a>.</p>',
+    faq:[['Quant de temps es triga a implantar un CRM en una empresa industrial?','Depèn sobretot de la integració amb l’ERP i de l’estat de les dades. El recomanable és implantar-lo per fases: primer comptes, contactes i ofertes, i després automatitzacions i informes.'],
+         ['Puc fer servir el mòdul CRM del meu ERP en lloc d’un CRM a part?','Sí, i de vegades és la millor opció. Convé provar-lo amb els comercials, sobretot al mòbil, i comprovar si cobreix ofertes, agents i postvenda.'],
+         ['Què passa amb les dades que tenim en Excel?','Es poden migrar, però abans s’han de netejar: eliminar duplicats, unificar noms d’empresa i descartar contactes que ja no existeixen.']]
+  }
+];
+const GUIDE_LINKS = { es:[['crm-empresas-industriales.html','CRM para empresas industriales: cómo elegir']], ca:[['crm-empresas-industriales-ca.html','CRM per a empreses industrials: com triar']] };
+function articlePage(A){
+  const t = T[A.lang], pad = i => '0'+(i+1), home = A.lang==='ca' ? '/ca.html' : '/', local = LOCAL_LINK[A.lang];
+  const body = '<header class="hero page-hero" id="top"><div class="wrap"><p class="label"><a href="'+home+'">Polar</a> / '+A.crumb+'</p>'+
+    '<h1><b class="ln"><i>'+A.h1[0]+'</i></b> <b class="ln dim"><i>'+A.h1[1]+'</i></b></h1><p class="lead" data-in style="--d:.45s">'+A.lead+'</p>'+
+    '<p class="label" data-in style="--d:.5s"><time datetime="'+A.date+'">'+A.dateText+'</time></p></div></header>\n'+
+    '<main id="main">\n'+
+    '<section><div class="wrap"><article class="prose">'+A.body+'</article></div></section>\n'+
+    '<section id="faq"><div class="wrap"><h2 class="label" data-in>'+A.l_faq+'</h2><div class="rows plain">'+A.faq.map((q,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+q[0]+'</h3><p>'+q[1]+'</p></article>').join('')+'</div></div></section>\n'+
+    '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN[A.lang].contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons(A.lang)+'</div></div></section>\n'+
+    '</main>';
+  const url = BASE+'/'+A.file;
+  const ld = {"@context":"https://schema.org","@graph":[
+    {"@type":"Article","headline":A.h1.join(' '),"description":A.desc,"inLanguage":A.lang,"datePublished":A.date,"dateModified":A.date,"mainEntityOfPage":url,"image":BASE+'/'+OG_IMAGE,
+     "author":{"@type":"Organization","name":"Polar Consulting Group","url":BASE+'/'},"publisher":{"@type":"Organization","name":"Polar Consulting Group","logo":{"@type":"ImageObject","url":BASE+'/logo.png'}}},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Polar Consulting Group","item":BASE+home},{"@type":"ListItem","position":2,"name":A.h1.join(' '),"item":url}]},
+    {"@type":"FAQPage","mainEntity":A.faq.map(q=>({"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}}))}
+  ]};
+  return docPage({lang:A.lang, file:A.file, title:A.title, desc:A.desc, body, ld, alts:A.alts});
+}
 
 // ---------- Legal page (Spanish). Draft: have it reviewed before relying on it. ----------
 function legalPage(){
@@ -593,6 +747,7 @@ fs.writeFileSync('es.html', '<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta ch
 SERVICES.forEach(function(s){ fs.writeFileSync(s.file, servicePage(s)); console.log('wrote', s.file); });
 fs.writeFileSync('legal.html', legalPage()); console.log('wrote legal.html');
 LOCAL.forEach(function(L){ fs.writeFileSync(L.file, localPage(L)); console.log('wrote', L.file); });
+ARTICLES.forEach(function(A){ fs.writeFileSync(A.file, articlePage(A)); console.log('wrote', A.file); });
 
 const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+
   ['es','ca','en'].map(function(l){
@@ -600,7 +755,8 @@ const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.si
     return '  <url>\n    <loc>'+URLS[l]+'</loc>\n'+alts+'\n    <changefreq>monthly</changefreq>\n    <priority>'+(l==='es'?'1.0':'0.8')+'</priority>\n  </url>';
   }).join('\n')+'\n'+
   SERVICES.map(function(s){ return '  <url>\n    <loc>'+BASE+'/'+s.file+'</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>'; }).join('\n')+'\n'+
-  LOCAL.map(function(L){ return '  <url>\n    <loc>'+BASE+'/'+L.file+'</loc>\n'+LOCAL_ALTS.map(function(a){return '    <xhtml:link rel="alternate" hreflang="'+a[0]+'" href="'+BASE+'/'+a[1]+'"/>';}).join('\n')+'\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>'; }).join('\n')+'\n</urlset>\n';
+  LOCAL.map(function(L){ return '  <url>\n    <loc>'+BASE+'/'+L.file+'</loc>\n'+LOCAL_ALTS.map(function(a){return '    <xhtml:link rel="alternate" hreflang="'+a[0]+'" href="'+BASE+'/'+a[1]+'"/>';}).join('\n')+'\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>'; }).join('\n')+'\n'+
+  ARTICLES.map(function(A){ return '  <url>\n    <loc>'+BASE+'/'+A.file+'</loc>\n    <lastmod>'+A.date+'</lastmod>\n'+A.alts.map(function(a){return '    <xhtml:link rel="alternate" hreflang="'+a[0]+'" href="'+BASE+'/'+a[1]+'"/>';}).join('\n')+'\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>'; }).join('\n')+'\n</urlset>\n';
 fs.writeFileSync('sitemap.xml', sm); console.log('wrote sitemap.xml');
 
 fs.writeFileSync('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: '+BASE+'/sitemap.xml\n'); console.log('wrote robots.txt');
