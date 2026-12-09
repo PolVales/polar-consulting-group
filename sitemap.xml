@@ -47,4 +47,18 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://polarconsultinggroup.com/consultoria-ia-mataro.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://polarconsultinggroup.com/consultoria-ia-mataro.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://polarconsultinggroup.com/consultoria-ia-mataro-ca.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://polarconsultinggroup.com/consultoria-ia-mataro-ca.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://polarconsultinggroup.com/consultoria-ia-mataro.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://polarconsultinggroup.com/consultoria-ia-mataro-ca.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

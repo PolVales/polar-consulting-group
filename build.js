@@ -344,7 +344,7 @@ function siteFooter(lang, home){
     '<div class="foot-cols">'+
       '<div class="foot-col"><h5>'+t.foot_links+'</h5><a href="'+home+'#serveis">'+t.nav[0]+'</a><a href="'+home+'#diagnostico">'+EXPERIENCE[lang].calc+'</a><a href="'+home+'#proces">'+t.nav[1]+'</a></div>'+
       (lang==='es' ? '<div class="foot-col"><h5>'+t.nav[0]+'</h5>'+SERVICES.map(s=>'<a href="/'+s.file+'">'+s.short+'</a>').join('')+'</div>' : '')+
-      '<div class="foot-col"><h5>'+t.foot_contact+'</h5><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:'+EMAIL+'">Email</a><span>Barcelona</span></div>'+
+      '<div class="foot-col"><h5>'+t.foot_contact+'</h5><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:'+EMAIL+'">Email</a><span>Barcelona</span>'+(LOCAL_LINK[lang] ? '<a href="/'+LOCAL_LINK[lang][0]+'">'+LOCAL_LINK[lang][1]+'</a>' : '')+'</div>'+
       '<div class="foot-col"><h5>'+l[0]+'</h5><a href="/legal.html">'+l[1]+'</a><a href="/legal.html#privacidad">'+l[2]+'</a><a href="/legal.html#cookies">'+l[3]+'</a></div>'+
     '</div></div>'+
     '<img src="/logo-white.svg" alt="Polar Consulting Group" class="foot-logo" width="835" height="125">'+
@@ -387,19 +387,20 @@ const SERVICES = [
 ];
 
 function docPage(o){
-  const t = T.es, url = BASE+'/'+o.file;
-  return '<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'+
+  const lang = o.lang || 'es', t = T[lang], url = BASE+'/'+o.file, home = lang==='ca' ? '/ca.html' : '/';
+  return '<!DOCTYPE html>\n<html lang="'+lang+'">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'+
   '<title>'+o.title+'</title>\n<meta name="description" content="'+o.desc+'">\n<link rel="canonical" href="'+url+'">\n'+
+  (o.alts ? o.alts.map(a=>'<link rel="alternate" hreflang="'+a[0]+'" href="'+BASE+'/'+a[1]+'">').join('\n')+'\n' : '')+
   '<meta name="theme-color" content="#ffffff">\n<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'+
-  '<meta property="og:type" content="website">\n<meta property="og:locale" content="es_ES">\n<meta property="og:title" content="'+o.title+'">\n<meta property="og:description" content="'+o.desc+'">\n<meta property="og:url" content="'+url+'">\n<meta property="og:site_name" content="Polar Consulting Group">\n<meta property="og:image" content="'+BASE+'/'+OG_IMAGE+'">\n<meta name="twitter:card" content="summary_large_image">\n'+
+  '<meta property="og:type" content="website">\n<meta property="og:locale" content="'+OGLOC[lang]+'">\n<meta property="og:title" content="'+o.title+'">\n<meta property="og:description" content="'+o.desc+'">\n<meta property="og:url" content="'+url+'">\n<meta property="og:site_name" content="Polar Consulting Group">\n<meta property="og:image" content="'+BASE+'/'+OG_IMAGE+'">\n<meta name="twitter:card" content="summary_large_image">\n'+
   '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">\n'+
   '<script>document.documentElement.className="js";setTimeout(function(){document.documentElement.classList.add("shown")},4000)</'+'script>\n'+
   (o.ld ? '<script type="application/ld+json">'+JSON.stringify(o.ld)+'</'+'script>\n' : '')+
   '<link rel="stylesheet" href="/polar-experience.css?v='+assetVersion+'">\n</head>\n<body>\n'+
   '<a href="#main" class="skip">'+t.skip+'</a>\n'+
-  '<nav id="nav"><div class="wrap nav-in"><a href="/" class="brand"><img src="/logo-dark.svg" alt="Polar Consulting Group" class="brand-img" width="112" height="17"></a>'+
-    '<div class="nav-right"><a href="/#serveis" class="nav-link">'+t.nav[0]+'</a><a href="/#contacte" class="nav-link">'+MIN.es.nav+'</a></div></div></nav>\n'+
-  o.body+'\n'+siteFooter('es','/');
+  '<nav id="nav"><div class="wrap nav-in"><a href="'+home+'" class="brand"><img src="/logo-dark.svg" alt="Polar Consulting Group" class="brand-img" width="112" height="17"></a>'+
+    '<div class="nav-right">'+(o.alts ? '<div class="lang" role="navigation" aria-label="Idioma">'+o.alts.map(a=>'<a href="/'+a[1]+'"'+(a[0]===lang?' class="on" aria-current="true"':'')+' hreflang="'+a[0]+'">'+a[0].toUpperCase()+'</a>').join('')+'</div>' : '')+'<a href="'+home+'#serveis" class="nav-link">'+t.nav[0]+'</a><a href="'+home+'#contacte" class="nav-link">'+MIN[lang].nav+'</a></div></div></nav>\n'+
+  o.body+'\n'+siteFooter(lang, home);
 }
 
 function servicePage(s){
@@ -416,6 +417,65 @@ function servicePage(s){
   const ld = {"@context":"https://schema.org","@type":"Service","name":s.short,"description":s.desc,"url":BASE+'/'+s.file,"areaServed":{"@type":"Country","name":"Spain"},"provider":{"@type":"ProfessionalService","name":"Polar Consulting Group","url":BASE+'/'}};
   return docPage({file:s.file, title:s.title, desc:s.desc, body, ld});
 }
+
+// ---------- Local landing pages: Mataró y el Maresme (es + ca) ----------
+const MARESME_TOWNS = ['Mataró','Arenys de Mar','Arenys de Munt','Argentona','Cabrera de Mar','Cabrils','Vilassar de Mar','Vilassar de Dalt','Premià de Mar','Premià de Dalt','El Masnou','Teià','Alella','Montgat','Tiana','Sant Andreu de Llavaneres','Sant Vicenç de Montalt','Caldes d’Estrac','Canet de Mar','Sant Pol de Mar','Calella','Pineda de Mar','Santa Susanna','Malgrat de Mar','Palafolls','Tordera','Dosrius','Òrrius','Sant Cebrià de Vallalta','Sant Iscle de Vallalta'];
+const LOCAL_ALTS = [['es','consultoria-ia-mataro.html'],['ca','consultoria-ia-mataro-ca.html']];
+const LOCAL_LINK = { es:['consultoria-ia-mataro.html','Mataró y Maresme'], ca:['consultoria-ia-mataro-ca.html','Mataró i Maresme'] };
+const LOCAL = [
+  { lang:'es', file:'consultoria-ia-mataro.html', crumb:'Mataró y Maresme',
+    title:'Consultoría de IA y automatización en Mataró y el Maresme | Polar Consulting Group',
+    desc:'IA, automatización de WhatsApp, CRM y captación de clientes para empresas de Mataró y el Maresme. Desde Barcelona, a media hora. Te atendemos en catalán o castellano.',
+    h1:['IA y automatización','para empresas del Maresme.'],
+    lead:'Ayudamos a empresas de Mataró y de toda la comarca a dedicar menos horas a tareas manuales y a convertir más consultas en clientes: WhatsApp que responde solo, un CRM que se usa y publicidad que se mide.',
+    l_prob:'Qué resolvemos', l_svc:'Qué hacemos', l_who:'Para quién', l_area:'Dónde trabajamos', l_faq:'Preguntas frecuentes', more:'Ver más →',
+    problems:[['Consultas que se quedan sin respuesta','WhatsApp, Instagram y formularios reciben mensajes por la noche y el fin de semana. Si nadie contesta, ese cliente acaba en otra empresa.'],['Demasiado trabajo administrativo','Presupuestos, facturas y seguimientos hechos a mano que quitan horas a vender y a atender.'],['Publicidad sin saber qué funciona','Se invierte en Google y en redes, pero nadie sabe cuántos clientes salen de cada euro.']],
+    svc:[['automatizacion-whatsapp.html','Automatización de WhatsApp','Respuesta inmediata a cada consulta, cualificación, citas y recordatorios, conectado a tu CRM.'],['implantacion-crm.html','Implantación de CRM','Cada lead, conversación y venta registrados sin trabajo manual, con cuadros de mando claros.'],['captacion-leads.html','Captación de clientes','Campañas en Google y redes, páginas que convierten y medición del retorno de cada euro.'],['agentes-ia.html','Agentes de IA','Automatizaciones a medida para atención, ventas y administración, con revisión humana donde hace falta.']],
+    who:['Comercio y tiendas','Hostelería y turismo de costa','Industria, textil y distribución','Clínicas y centros de salud','Servicios profesionales e inmobiliarias'],
+    area:'Trabajamos con empresas de todo el Maresme: ',
+    area2:'Nuestra oficina está en Barcelona, a una media hora de Mataró.',
+    faq:[['¿Tenéis oficina en Mataró?','Nuestra oficina está en Barcelona, a una media hora de Mataró. Trabajamos con empresas de todo el Maresme por videollamada, WhatsApp y correo.'],['¿Qué se puede automatizar en mi empresa?','Lo habitual es empezar por la atención por WhatsApp, las citas y recordatorios, los presupuestos, la lectura de facturas y los informes. Con la calculadora de la web ves en un minuto cuántas horas puede recuperar tu empresa.'],['¿Cuánto se tarda en ver resultados?','Priorizamos lo que más impacto tiene con menos esfuerzo, para que notes el primer cambio pronto y no tras meses de proyecto.'],['¿Atendéis en catalán?','Sí. Trabajamos en catalán, castellano e inglés.']]
+  },
+  { lang:'ca', file:'consultoria-ia-mataro-ca.html', crumb:'Mataró i Maresme',
+    title:'Consultoria d’IA i automatització a Mataró i el Maresme | Polar Consulting Group',
+    desc:'IA, automatització de WhatsApp, CRM i captació de clients per a empreses de Mataró i el Maresme. Des de Barcelona, a mitja hora. T’atenem en català o castellà.',
+    h1:['IA i automatització','per a empreses del Maresme.'],
+    lead:'Ajudem empreses de Mataró i de tota la comarca a dedicar menys hores a feines manuals i a convertir més consultes en clients: WhatsApp que respon sol, un CRM que es fa servir i publicitat que es mesura.',
+    l_prob:'Què resolem', l_svc:'Què fem', l_who:'Per a qui', l_area:'On treballem', l_faq:'Preguntes freqüents', more:'Més informació →',
+    problems:[['Consultes que es queden sense resposta','WhatsApp, Instagram i formularis reben missatges de nit i el cap de setmana. Si ningú contesta, aquell client acaba en una altra empresa.'],['Massa feina administrativa','Pressupostos, factures i seguiments fets a mà que treuen hores de vendre i d’atendre.'],['Publicitat sense saber què funciona','S’inverteix a Google i a les xarxes, però ningú sap quants clients surten de cada euro.']],
+    svc:[['automatizacion-whatsapp.html','Automatització de WhatsApp','Resposta immediata a cada consulta, qualificació, cites i recordatoris, connectat al teu CRM.'],['implantacion-crm.html','Implantació de CRM','Cada lead, conversa i venda registrats sense feina manual, amb quadres de comandament clars.'],['captacion-leads.html','Captació de clients','Campanyes a Google i a les xarxes, pàgines que converteixen i mesura del retorn de cada euro.'],['agentes-ia.html','Agents d’IA','Automatitzacions a mida per a atenció, vendes i administració, amb revisió humana on cal.']],
+    who:['Comerç i botigues','Hostaleria i turisme de costa','Indústria, tèxtil i distribució','Clíniques i centres de salut','Serveis professionals i immobiliàries'],
+    area:'Treballem amb empreses de tot el Maresme: ',
+    area2:'La nostra oficina és a Barcelona, a una mitja hora de Mataró.',
+    faq:[['Teniu oficina a Mataró?','La nostra oficina és a Barcelona, a una mitja hora de Mataró. Treballem amb empreses de tot el Maresme per videotrucada, WhatsApp i correu.'],['Què es pot automatitzar a la meva empresa?','El més habitual és començar per l’atenció per WhatsApp, les cites i recordatoris, els pressupostos, la lectura de factures i els informes. Amb la calculadora del web veus en un minut quantes hores pot recuperar la teva empresa.'],['Quant es triga a veure resultats?','Prioritzem el que té més impacte amb menys esforç, perquè notis el primer canvi aviat i no després de mesos de projecte.'],['Atenem en català?','Sí. Treballem en català, castellà i anglès.']]
+  }
+];
+function localPage(L){
+  const t = T[L.lang], pad = i => '0'+(i+1), home = L.lang==='ca' ? '/ca.html' : '/';
+  const towns = MARESME_TOWNS.slice(0,-1).join(', ')+(L.lang==='ca'?' i ':' y ')+MARESME_TOWNS[MARESME_TOWNS.length-1]+'.';
+  const body = '<header class="hero page-hero" id="top"><div class="wrap"><p class="label"><a href="'+home+'#serveis">'+t.nav[0]+'</a> / '+L.crumb+'</p>'+
+    '<h1><b class="ln"><i>'+L.h1[0]+'</i></b> <b class="ln dim"><i>'+L.h1[1]+'</i></b></h1><p class="lead" data-in style="--d:.45s">'+L.lead+'</p>'+
+    '<div class="hero-cta" data-in style="--d:.55s"><a href="'+home+'#diagnostico" class="btn btn-ink">'+EXPERIENCE[L.lang].calc+'</a><a href="https://wa.me/'+WA+'" class="btn btn-line" target="_blank" rel="noopener">'+t.navcta+'</a></div></div></header>\n'+
+    '<main id="main">\n'+
+    '<section><div class="wrap"><h2 class="label" data-in>'+L.l_prob+'</h2><div class="rows plain">'+L.problems.map((p,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></article>').join('')+'</div></div></section>\n'+
+    '<section id="serveis"><div class="wrap"><h2 class="label" data-in>'+L.l_svc+'</h2><div class="rows plain">'+L.svc.map((p,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+p[1]+'</h3><p>'+p[2]+' <a class="row-more" href="/'+p[0]+'">'+L.more+'</a></p></article>').join('')+'</div></div></section>\n'+
+    '<section><div class="wrap"><h2 class="label" data-in>'+L.l_who+'</h2><ul class="checks">'+L.who.map((x,i)=>'<li data-in style="--d:'+(i*.05)+'s">'+x+'</li>').join('')+'</ul></div></section>\n'+
+    '<section id="maresme"><div class="wrap"><h2 class="label" data-in>'+L.l_area+'</h2><div class="prose"><p data-in>'+L.area+towns+'</p><p data-in>'+L.area2+'</p></div></div></section>\n'+
+    '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+t.proc.map((p,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s"><span>'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>').join('')+'</div></div></section>\n'+
+    '<section id="faq"><div class="wrap"><h2 class="label" data-in>'+L.l_faq+'</h2><div class="rows plain">'+L.faq.map((q,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+q[0]+'</h3><p>'+q[1]+'</p></article>').join('')+'</div></div></section>\n'+
+    '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN[L.lang].contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons(L.lang)+'</div></div></section>\n'+
+    '</main>';
+  const ld = {"@context":"https://schema.org","@graph":[
+    {"@type":"ProfessionalService","@id":BASE+'/#org',"name":"Polar Consulting Group","url":BASE+'/',"email":EMAIL,"telephone":"+"+WA,"image":BASE+'/'+OG_IMAGE,"logo":BASE+'/logo.png',"priceRange":"€€",
+     "address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressRegion":"Catalunya","addressCountry":"ES"},
+     "areaServed":[{"@type":"AdministrativeArea","name":"Maresme"}].concat(MARESME_TOWNS.map(n=>({"@type":"City","name":n}))),
+     "availableLanguage":["ca","es","en"]},
+    {"@type":"WebPage","url":BASE+'/'+L.file,"name":L.title,"description":L.desc,"inLanguage":L.lang,"about":{"@id":BASE+'/#org'}},
+    {"@type":"FAQPage","mainEntity":L.faq.map(q=>({"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}}))}
+  ]};
+  return docPage({lang:L.lang, file:L.file, title:L.title, desc:L.desc, body, ld, alts:LOCAL_ALTS});
+}
+
 
 // ---------- Legal page (Spanish). Draft: have it reviewed before relying on it. ----------
 function legalPage(){
@@ -532,13 +592,15 @@ fs.writeFileSync('es.html', '<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta ch
 
 SERVICES.forEach(function(s){ fs.writeFileSync(s.file, servicePage(s)); console.log('wrote', s.file); });
 fs.writeFileSync('legal.html', legalPage()); console.log('wrote legal.html');
+LOCAL.forEach(function(L){ fs.writeFileSync(L.file, localPage(L)); console.log('wrote', L.file); });
 
 const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+
   ['es','ca','en'].map(function(l){
     var alts = ['es','ca','en'].map(function(x){return '    <xhtml:link rel="alternate" hreflang="'+x+'" href="'+URLS[x]+'"/>';}).join('\n')+'\n    <xhtml:link rel="alternate" hreflang="x-default" href="'+URLS.es+'"/>';
     return '  <url>\n    <loc>'+URLS[l]+'</loc>\n'+alts+'\n    <changefreq>monthly</changefreq>\n    <priority>'+(l==='es'?'1.0':'0.8')+'</priority>\n  </url>';
   }).join('\n')+'\n'+
-  SERVICES.map(function(s){ return '  <url>\n    <loc>'+BASE+'/'+s.file+'</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>'; }).join('\n')+'\n</urlset>\n';
+  SERVICES.map(function(s){ return '  <url>\n    <loc>'+BASE+'/'+s.file+'</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>'; }).join('\n')+'\n'+
+  LOCAL.map(function(L){ return '  <url>\n    <loc>'+BASE+'/'+L.file+'</loc>\n'+LOCAL_ALTS.map(function(a){return '    <xhtml:link rel="alternate" hreflang="'+a[0]+'" href="'+BASE+'/'+a[1]+'"/>';}).join('\n')+'\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>'; }).join('\n')+'\n</urlset>\n';
 fs.writeFileSync('sitemap.xml', sm); console.log('wrote sitemap.xml');
 
 fs.writeFileSync('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: '+BASE+'/sitemap.xml\n'); console.log('wrote robots.txt');
