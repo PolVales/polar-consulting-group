@@ -476,6 +476,41 @@ const HOW_IA = [
       [34,52,26,44].map((h,i)=>'<rect x="'+(210+i*20)+'" y="'+(178-h)+'" width="12" height="'+h+'" rx="2" fill="'+(i===1?IL.ink:IL.dim)+'"/>').join('')+'</g>')]
 ];
 
+// Ilustraciones del método en la portada (es / ca / en)
+const PROC_TXT = {
+  es:{map:'Tu proceso hoy', neck:'Cuello de botella', hrs:'horas a mano', imp:'Impacto', eff:'Esfuerzo', first:'Primero', wk:'S', live:'En marcha', meas:'Resultado medido'},
+  ca:{map:'El teu procés avui', neck:'Coll d’ampolla', hrs:'hores a mà', imp:'Impacte', eff:'Esforç', first:'Primer', wk:'S', live:'En marxa', meas:'Resultat mesurat'},
+  en:{map:'Your process today', neck:'Bottleneck', hrs:'manual hours', imp:'Impact', eff:'Effort', first:'First', wk:'W', live:'Live', meas:'Measured result'}
+};
+function procIllustrations(lang){
+  const L = PROC_TXT[lang];
+  const nodes = [50,120,190,260];
+  return [
+    ilSvg(L.map, ilCard(22,30,276,170,L.map)+
+      '<line x1="50" y1="110" x2="260" y2="110" stroke="'+IL.ink+'" stroke-width="2"/>'+
+      nodes.map((x,i)=>i===2 ? '<circle cx="'+x+'" cy="110" r="18" fill="'+IL.y+'" stroke="'+IL.ink+'" stroke-width="2"/><path d="M'+(x-6)+' 102h12l-12 16h12z" fill="none" stroke="'+IL.ink+'" stroke-width="1.8" stroke-linejoin="round"/>'
+                                : '<circle cx="'+x+'" cy="110" r="12" fill="'+IL.paper+'" stroke="'+IL.ink+'" stroke-width="2"/>').join('')+
+      '<rect x="136" y="142" width="108" height="40" rx="8" fill="'+IL.ink+'"/><text x="148" y="159" font-size="10" font-weight="700" fill="'+IL.paper+'">'+L.neck+'</text><text x="148" y="173" font-size="9" fill="'+IL.dim+'">'+L.hrs+'</text>'+
+      '<path d="M190 128v14" stroke="'+IL.ink+'" stroke-width="2"/>'),
+    ilSvg(L.imp+' / '+L.eff, ilCard(22,24,276,182,'')+
+      '<rect x="62" y="40" width="108" height="66" rx="8" fill="'+IL.y+'"/><text x="74" y="60" font-size="11" font-weight="700" fill="'+IL.ink+'">'+L.first+'</text>'+
+      '<line x1="62" y1="40" x2="62" y2="176" stroke="'+IL.ink+'" stroke-width="2"/><line x1="62" y1="176" x2="280" y2="176" stroke="'+IL.ink+'" stroke-width="2"/>'+
+      '<line x1="170" y1="40" x2="170" y2="176" stroke="'+IL.ink+'" stroke-opacity=".15"/><line x1="62" y1="108" x2="280" y2="108" stroke="'+IL.ink+'" stroke-opacity=".15"/>'+
+      [[98,84,8,IL.ink],[134,74,7,IL.ink],[118,92,6,IL.ink],[210,70,7,IL.dim],[234,140,6,IL.dim],[102,148,6,IL.dim],[252,94,5,IL.dim]].map(d=>'<circle cx="'+d[0]+'" cy="'+d[1]+'" r="'+d[2]+'" fill="'+d[3]+'"/>').join('')+
+      '<text x="56" y="108" font-size="9" fill="'+IL.muted+'" text-anchor="end" transform="rotate(-90 50 108)">'+L.imp+'</text>'+
+      '<text x="276" y="194" font-size="9" fill="'+IL.muted+'" text-anchor="end">'+L.eff+' →</text>'),
+    ilSvg(L.live, ilCard(22,30,276,170,'')+
+      [1,2,3,4].map((w,i)=>'<text x="'+(86+i*52)+'" y="56" font-size="10" font-weight="700" text-anchor="middle" fill="'+IL.muted+'">'+L.wk+w+'</text>').join('')+
+      [[60,52,IL.ink],[100,80,IL.ink],[150,82,IL.ink],[200,56,IL.y]].map((b,i)=>'<rect x="'+b[0]+'" y="'+(70+i*24)+'" width="'+b[1]+'" height="14" rx="7" fill="'+b[2]+'"/>').join('')+
+      ilCheck(272,149)+'<text x="248" y="186" font-size="10" font-weight="700" text-anchor="end" fill="'+IL.ink+'">'+L.live+'</text>'),
+    ilSvg(L.meas, ilCard(22,30,276,170,L.meas)+
+      '<line x1="46" y1="180" x2="276" y2="180" stroke="'+IL.ink+'" stroke-opacity=".2"/>'+
+      (()=>{const pts=[[50,168],[90,160],[130,150],[170,128],[210,112],[250,84]];return '<path d="M50 180L'+pts.map(p=>p.join(' ')).join('L')+'L250 180Z" fill="'+IL.soft+'"/>'+
+        '<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+IL.ink+'" stroke-width="2.5" stroke-linejoin="round"/>'+
+        pts.slice(0,-1).map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="'+IL.ink+'"/>').join('')+'<circle cx="250" cy="84" r="8" fill="'+IL.y+'" stroke="'+IL.ink+'" stroke-width="2"/>';})())
+  ];
+}
+
 // ---------- Spanish service pages ----------
 const SVC_SHORT = {
   ca:{'automatizacion-whatsapp.html':'Automatització de WhatsApp','implantacion-crm.html':'Implantació de CRM','captacion-leads.html':'Captació de leads','agentes-ia.html':'Agents d’IA'},
@@ -825,7 +860,8 @@ function page(lang){
   const pad = i => '0'+(i+1);
   const more = i => { const sv = lang==='es' && SERVICES.find(x => x.row===i); return sv ? ' <a class="row-more" href="/'+sv.file+'">Ver más →</a>' : ''; };
   const svc = t.svc.map((s,i) => '<article class="row" style="--i:'+i+'" data-n="'+pad(i)+'"><span class="row-n">'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+more(i)+'</p><span class="row-count" aria-hidden="true">'+pad(i)+' / '+pad(t.svc.length-1)+'</span></article>').join('');
-  const proc = t.proc.map((s,i) => '<div class="step" data-in style="--d:'+(i*.1)+'s"><span>'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>').join('');
+  const procIl = procIllustrations(lang);
+  const proc = t.proc.map((s,i) => '<div class="step" data-in style="--d:'+(i*.1)+'s">'+procIl[i]+'<span>'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>').join('');
 
   return '<!DOCTYPE html>\n<html lang="'+t.htmllang+'">\n<head>\n'+
   '<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'+
