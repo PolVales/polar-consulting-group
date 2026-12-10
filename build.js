@@ -400,6 +400,82 @@ const HOW_WA = [
       '<rect x="176" y="142" width="122" height="44" rx="10" fill="'+IL.ink+'"/>'+ilLines(188,160,['Aviso al comercial','Llamar antes del jueves'],9,IL.paper,14))]
 ];
 
+function ilCard(x,y,w,h,title){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="12" fill="'+IL.paper+'" stroke="'+IL.ink+'" stroke-width="2"/>'+(title?'<text x="'+(x+16)+'" y="'+(y+26)+'" font-size="12" font-weight="700" fill="'+IL.ink+'">'+title+'</text>':''); }
+function ilPill(x,y,w,txt,fill,col){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="20" rx="10" fill="'+fill+'"/><text x="'+(x+w/2)+'" y="'+(y+14)+'" font-size="10" font-weight="700" text-anchor="middle" fill="'+col+'">'+txt+'</text>'; }
+function ilBar(x,y,w,c){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="8" rx="4" fill="'+(c||IL.soft)+'"/>'; }
+function ilCheck(x,y){ return '<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+IL.ink+'"/><path d="M'+(x-3.5)+' '+y+'l2.5 2.5 4.5-5" stroke="'+IL.paper+'" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }
+const HOW_CRM = [
+  ['Los leads entran solos','Formularios de la web, WhatsApp y anuncios llegan al CRM sin teclear nada.',
+    ilSvg('Contactos de la web, WhatsApp y anuncios entran en el CRM',
+      [['Web',40],['WhatsApp',96],['Anuncio',152]].map(a=>ilPill(24,a[1],84,a[0],IL.paper,IL.ink)+'<rect x="24" y="'+a[1]+'" width="84" height="20" rx="10" fill="none" stroke="'+IL.ink+'" stroke-opacity=".25"/>'+
+        '<path d="M110 '+(a[1]+10)+'C150 '+(a[1]+10)+' 150 112 186 112" stroke="'+IL.ink+'" stroke-width="1.5" fill="none"/>').join('')+
+      ilCard(186,58,112,108,'CRM')+'<circle cx="208" cy="106" r="6" fill="'+IL.y+'"/>'+ilBar(220,102,60)+'<circle cx="208" cy="126" r="6" fill="'+IL.dim+'"/>'+ilBar(220,122,48)+'<circle cx="208" cy="146" r="6" fill="'+IL.dim+'"/>'+ilBar(220,142,54))],
+  ['Un embudo que se entiende','Cada oportunidad en su fase, con su importe y su responsable, a la vista de todo el equipo.',
+    ilSvg('Embudo comercial por fases con tarjetas',
+      [['Nuevo',3],['Contacto',2],['Propuesta',2],['Ganado',1]].map((c,i)=>{const x=20+i*72;let o='<text x="'+(x+4)+'" y="44" font-size="10" font-weight="700" fill="'+IL.ink+'">'+c[0]+'</text>';
+        for(let k=0;k<c[1];k++){const y=56+k*50, hi=(i===2&&k===0);o+='<rect x="'+x+'" y="'+y+'" width="64" height="42" rx="8" fill="'+(hi?IL.y:IL.paper)+'" stroke="'+IL.ink+'" stroke-opacity="'+(hi?'0':'.18')+'"/>'+ilBar(x+8,y+10,40,hi?IL.ink:IL.dim)+ilBar(x+8,y+24,26,hi?IL.paper:IL.soft);}
+        return o;}).join(''))],
+  ['Seguimiento automático','El CRM crea las tareas y avisa cuando un presupuesto lleva días sin respuesta.',
+    ilSvg('Tareas de seguimiento creadas automáticamente',
+      ilCard(36,30,248,170,'Tareas de hoy')+
+      '<rect x="52" y="70" width="216" height="40" rx="8" fill="'+IL.soft+'"/>'+ilCheck(70,90)+'<text x="86" y="94" font-size="11" fill="'+IL.ink+'">Llamar · lead de la web</text>'+
+      '<rect x="52" y="118" width="216" height="40" rx="8" fill="'+IL.ink+'"/><circle cx="70" cy="138" r="6" fill="'+IL.y+'"/>'+
+      '<text x="86" y="135" font-size="11" font-weight="700" fill="'+IL.paper+'">Presupuesto sin respuesta</text><text x="86" y="149" font-size="9" fill="'+IL.dim+'">3 días · enviar recordatorio</text>'+
+      '<rect x="52" y="166" width="216" height="20" rx="6" fill="'+IL.soft+'"/>')],
+  ['Datos para decidir','Qué canal trae clientes, dónde se pierden las ventas y cuánto hay en juego cada mes.',
+    ilSvg('Cuadro de mando con oportunidades por canal',
+      ilCard(28,30,264,170,'Oportunidades por canal')+
+      [['Web',150],['WhatsApp',118],['Anuncios',84],['Referidos',52]].map((r,i)=>{const y=62+i*32;return '<text x="46" y="'+(y+13)+'" font-size="10" fill="'+IL.muted+'">'+r[0]+'</text><rect x="110" y="'+(y+2)+'" width="'+r[1]+'" height="14" rx="4" fill="'+(i===0?IL.ink:IL.dim)+'"/>';}).join(''))]
+];
+const HOW_LEADS = [
+  ['Campaña con objetivo','Anuncios en Google y redes dirigidos a quien ya busca lo que vendes, en tu zona.',
+    ilSvg('Anuncio en un buscador',
+      ilCard(26,30,268,170,'')+'<rect x="44" y="46" width="232" height="28" rx="14" fill="'+IL.soft+'"/><circle cx="62" cy="60" r="6" fill="none" stroke="'+IL.ink+'" stroke-width="1.6"/><path d="M66 64l5 5" stroke="'+IL.ink+'" stroke-width="1.6"/>'+
+      '<text x="78" y="64" font-size="11" fill="'+IL.ink+'">mantenimiento industrial Mataró</text>'+
+      '<text x="44" y="98" font-size="9" font-weight="700" fill="'+IL.ink+'">Patrocinado</text><text x="104" y="98" font-size="9" fill="'+IL.muted+'">tuempresa.com</text>'+
+      '<text x="44" y="118" font-size="13" font-weight="700" fill="'+IL.ink+'">Presupuesto en 24 h</text>'+ilBar(44,128,200)+ilBar(44,142,150)+
+      '<rect x="44" y="164" width="4" height="22" fill="'+IL.y+'"/>'+ilBar(56,166,120)+ilBar(56,180,90))],
+  ['Una página que convierte','Una página de aterrizaje por campaña, con el mensaje justo y un formulario corto.',
+    ilSvg('Página de aterrizaje con formulario',
+      ilCard(26,24,268,184,'')+'<circle cx="44" cy="40" r="3" fill="'+IL.dim+'"/><circle cx="54" cy="40" r="3" fill="'+IL.dim+'"/><circle cx="64" cy="40" r="3" fill="'+IL.dim+'"/><line x1="27" y1="52" x2="293" y2="52" stroke="'+IL.ink+'" stroke-opacity=".12"/>'+
+      '<text x="44" y="82" font-size="15" font-weight="700" fill="'+IL.ink+'">Pide tu</text><text x="44" y="100" font-size="15" font-weight="700" fill="'+IL.ink+'">presupuesto</text>'+ilBar(44,112,96)+ilBar(44,126,70)+
+      '<rect x="166" y="66" width="112" height="126" rx="10" fill="'+IL.soft+'"/>'+[78,104,130].map(y=>'<rect x="178" y="'+y+'" width="88" height="18" rx="5" fill="'+IL.paper+'"/>').join('')+
+      '<rect x="178" y="158" width="88" height="22" rx="6" fill="'+IL.ink+'"/><text x="222" y="173" font-size="10" font-weight="700" text-anchor="middle" fill="'+IL.paper+'">Enviar</text>')],
+  ['Cada lead, al momento','Respuesta automática al instante, registro en el CRM y aviso al comercial.',
+    ilSvg('El lead recibe respuesta y el comercial un aviso', ilPhone('Nuevo lead',
+      '<rect x="98" y="86" width="124" height="52" rx="10" fill="'+IL.ink+'"/>'+ilLines(108,105,['Gracias. Te llamamos','hoy antes de las 13 h.'],10,IL.paper,15)+
+      '<circle cx="104" cy="152" r="4" fill="'+IL.y+'"/><text x="112" y="155" font-size="9" fill="'+IL.muted+'">Automático · al momento</text>'+
+      '<rect x="98" y="168" width="124" height="34" rx="8" fill="'+IL.soft+'"/><text x="108" y="189" font-size="10" font-weight="700" fill="'+IL.ink+'">Aviso al comercial</text>'))],
+  ['El coste por cliente, medido','De cada clic a cada venta: sabes qué campaña paga y cuál hay que parar.',
+    ilSvg('Embudo de clics, leads y clientes',
+      ilCard(28,30,264,170,'De clic a cliente')+
+      [['Clics',220,IL.dim],['Leads',140,IL.dim],['Clientes',70,IL.ink]].map((r,i)=>{const y=60+i*40,x=160-r[1]/2;return '<rect x="'+x+'" y="'+y+'" width="'+r[1]+'" height="28" rx="6" fill="'+r[2]+'"/><text x="160" y="'+(y+18)+'" font-size="11" font-weight="700" text-anchor="middle" fill="'+(i===2?IL.paper:IL.ink)+'">'+r[0]+'</text>';}).join('')+
+      ilPill(112,178,96,'Coste por cliente',IL.y,IL.ink))]
+];
+const HOW_IA = [
+  ['Llega el documento','Facturas, albaranes, pedidos o correos: entran por el canal de siempre.',
+    ilSvg('Una factura llega por correo',
+      '<g transform="rotate(-4 160 118)">'+ilCard(104,28,112,150,'')+'<text x="118" y="52" font-size="11" font-weight="700" fill="'+IL.ink+'">FACTURA</text>'+[66,80,94].map(y=>ilBar(118,y,80)).join('')+'<line x1="118" y1="116" x2="202" y2="116" stroke="'+IL.ink+'" stroke-opacity=".15"/>'+ilBar(118,126,50)+ilBar(176,126,26,IL.dim)+ilBar(118,140,40)+ilBar(176,140,26,IL.dim)+'</g>'+
+      '<rect x="46" y="160" width="80" height="52" rx="8" fill="'+IL.ink+'"/><path d="M46 166l40 24 40-24" stroke="'+IL.paper+'" stroke-width="2" fill="none"/>')],
+  ['El agente lo lee','Extrae los datos que importan y los comprueba contra tus reglas y tus pedidos.',
+    ilSvg('El agente de IA extrae los datos de la factura',
+      ilCard(22,30,124,170,'')+[54,74].map(y=>ilBar(36,y,90)).join('')+'<rect x="34" y="98" width="100" height="14" rx="4" fill="'+IL.y+'"/>'+ilBar(36,122,70)+'<rect x="34" y="142" width="64" height="14" rx="4" fill="'+IL.y+'"/>'+ilBar(36,166,84)+
+      '<path d="M150 115h22" stroke="'+IL.ink+'" stroke-width="2"/><path d="M168 109l7 6-7 6" stroke="'+IL.ink+'" stroke-width="2" fill="none"/>'+
+      ilCard(180,46,120,138,'')+[['Proveedor',70],['Fecha',104],['Importe',138]].map(r=>'<text x="194" y="'+r[1]+'" font-size="9" fill="'+IL.muted+'">'+r[0]+'</text>'+ilBar(194,r[1]+8,80,IL.ink)).join('')+
+      '<circle cx="286" cy="60" r="5" fill="'+IL.y+'"/>')],
+  ['Revisión donde hace falta','Lo que cuadra sigue solo; lo que no, llega a una persona con el motivo.',
+    ilSvg('La mayoría se valida sola y una excepción pasa a revisión',
+      ilCard(30,30,260,170,'Validación')+
+      [70,104].map(y=>'<rect x="46" y="'+(y-14)+'" width="228" height="28" rx="7" fill="'+IL.soft+'"/>'+ilCheck(62,y)+ilBar(78,y-4,120,IL.dim)).join('')+
+      '<rect x="46" y="124" width="228" height="56" rx="8" fill="'+IL.ink+'"/><circle cx="62" cy="142" r="6" fill="'+IL.y+'"/>'+
+      '<text x="76" y="146" font-size="11" font-weight="700" fill="'+IL.paper+'">Revisar: importe distinto</text><text x="76" y="164" font-size="9" fill="'+IL.dim+'">del pedido · asignado a administración</text>')],
+  ['Directo a tus sistemas','Los datos llegan al ERP, al CRM o a la hoja de cálculo, y el informe se prepara solo.',
+    ilSvg('Los datos entran en el ERP y el informe se genera solo',
+      ilCard(24,30,180,170,'ERP · Facturas')+[66,92,118,144].map((y,i)=>'<rect x="38" y="'+y+'" width="152" height="18" rx="5" fill="'+(i===3?IL.y:IL.soft)+'"/>'+ilBar(46,y+5,50,i===3?IL.ink:IL.dim)+ilBar(150,y+5,30,i===3?IL.ink:IL.dim)).join('')+
+      '<g transform="rotate(5 250 140)">'+ilCard(196,86,104,110,'')+'<text x="208" y="108" font-size="10" font-weight="700" fill="'+IL.ink+'">Informe</text>'+
+      [34,52,26,44].map((h,i)=>'<rect x="'+(210+i*20)+'" y="'+(178-h)+'" width="12" height="'+h+'" rx="2" fill="'+(i===1?IL.ink:IL.dim)+'"/>').join('')+'</g>')]
+];
+
 // ---------- Spanish service pages ----------
 const SVC_SHORT = {
   ca:{'automatizacion-whatsapp.html':'Automatització de WhatsApp','implantacion-crm.html':'Implantació de CRM','captacion-leads.html':'Captació de leads','agentes-ia.html':'Agents d’IA'},
@@ -414,7 +490,7 @@ const SERVICES = [
     problems:[['Leads que se enfrían','Cuando la primera respuesta tarda horas, muchas consultas ya han escrito a otro.'],['Un equipo que repite lo mismo','Horarios, precios, disponibilidad: las mismas preguntas ocupan horas cada semana.'],['Conversaciones sin seguimiento','Sin registro en el CRM, nadie sabe qué se prometió ni a quién hay que volver a escribir.']],
     faq:[["¿Qué se puede automatizar en el WhatsApp de una empresa?","Lo más habitual es la primera respuesta a cada consulta, las preguntas repetidas (horarios, disponibilidad, plazos, documentación), la cualificación del contacto, la reserva de citas, los recordatorios y el seguimiento de presupuestos sin respuesta. Lo que necesita criterio humano pasa a una persona del equipo con todo el contexto de la conversación."],["¿Hace falta la API oficial de WhatsApp Business?","Para automatizar con garantías, sí. La aplicación de WhatsApp Business del móvil sirve para un equipo pequeño que responde a mano; la API permite conectar el número a un asistente de IA, al CRM y a varias personas a la vez. Te ayudamos con el alta y la verificación del número."],["¿El asistente responde cosas que no debe?","El asistente se entrena solo con la información que valida tu empresa y tiene límites claros: si no sabe algo o la consulta es delicada, lo deriva a una persona. Revisamos las conversaciones las primeras semanas para ajustar respuestas."],["¿Cuánto se tarda en ponerlo en marcha?","Un proyecto de automatización de WhatsApp está en marcha en 3 o 4 semanas: diagnóstico, configuración del asistente, integración con el CRM y pruebas con el equipo antes de abrirlo a los clientes. Los costes de la API de Meta y del consumo de IA van aparte, al coste."]],
     includes:['Asistente de IA entrenado con la información de tu negocio','Cualificación de leads y aviso al comercial','Reserva de citas y recordatorios automáticos','Seguimiento de presupuestos y leads sin respuesta','Integración con tu CRM y tus formularios','Panel con volumen, tiempos de respuesta y conversión'] },
-  { file:'implantacion-crm.html', short:'Implantación de CRM', row:2,
+  { file:'implantacion-crm.html', short:'Implantación de CRM', row:2, how:HOW_CRM,
     title:'Implantación de CRM para empresas | Polar Consulting Group',
     desc:'Implantamos y conectamos tu CRM con la web, WhatsApp y la publicidad para que cada lead y cada venta queden registrados sin trabajo manual.',
     h1:['Un CRM que tu equipo','usa de verdad.'],
@@ -423,7 +499,7 @@ const SERVICES = [
     guide:['crm-empresas-industriales.html','Cómo elegir un CRM para una empresa industrial: criterios, errores frecuentes y preguntas para el proveedor →'],
     faq:[["¿Qué CRM recomendáis?","Depende de cómo vende tu empresa, de los sistemas que ya usas y de quién lo va a usar cada día. Trabajamos con los CRM más extendidos y elegimos contigo el que encaja, sin compromiso con ningún fabricante. Si ya tienes uno, normalmente lo aprovechamos."],["¿Qué pasa con los datos que tenemos en Excel o en otro programa?","Se migran y se limpian: duplicados, contactos sin empresa, campos vacíos. Es una parte del proyecto que conviene hacer bien desde el principio, porque un CRM con datos sucios deja de usarse en pocas semanas."],["¿Cómo conseguís que el equipo lo use?","Reduciendo lo que hay que teclear a mano. Los leads de la web, WhatsApp y la publicidad entran solos, las tareas de seguimiento se crean automáticamente y cada comercial ve solo lo que necesita. Además formamos al equipo con sus propios casos."],["¿Cuánto dura la implantación?","La implantación está en marcha en 3 o 4 semanas para la mayoría de empresas. Si hay integración con el ERP o mucho histórico que migrar, lo planificamos por fases para que el equipo empiece a usarlo cuanto antes."]],
     includes:['Diagnóstico de los procesos comerciales','Configuración del embudo, los campos y los permisos','Migración y limpieza de datos','Integración con web, formularios, WhatsApp y publicidad','Automatizaciones de seguimiento y tareas','Cuadros de mando y formación al equipo'] },
-  { file:'captacion-leads.html', short:'Captación de leads', row:3,
+  { file:'captacion-leads.html', short:'Captación de leads', row:3, how:HOW_LEADS,
     title:'Captación de leads para empresas | Polar Consulting Group',
     desc:'Diseñamos y gestionamos la captación de tu empresa: campañas de pago, páginas de aterrizaje, seguimiento de cada lead y medición del retorno.',
     h1:['Más leads.','Y mejor medidos.'],
@@ -431,7 +507,7 @@ const SERVICES = [
     problems:[['Inversión sin retorno claro','Se gasta en publicidad, pero nadie puede decir cuánto vuelve por cada euro.'],['Leads de poca calidad','Muchos formularios y pocas ventas: el problema suele estar en el mensaje, la segmentación o el seguimiento.'],['Crecer sin perder el control','Escalar la inversión sin una medición fiable multiplica también lo que se desperdicia.']],
     faq:[["¿En qué canales hacéis campañas?","Principalmente Google Ads y Meta (Facebook e Instagram), y LinkedIn cuando el cliente es otra empresa. Elegimos los canales según dónde busca tu cliente, no según una plantilla."],["¿La inversión en anuncios está incluida?","No. La inversión publicitaria se paga directamente a Google, Meta o LinkedIn y es tuya: tú decides el presupuesto y lo ves en tus propias cuentas. Nuestro trabajo es la estrategia, las campañas, las páginas de aterrizaje y la medición."],["¿Cómo medís si una campaña funciona?","Seguimos cada lead desde el anuncio hasta el CRM, de forma que se sabe cuánto cuesta cada contacto y cuántos acaban en venta. Con ese dato se decide dónde invertir más y qué campañas parar."],["¿Qué pasa con los leads cuando llegan?","Reciben respuesta automática al momento, quedan registrados en el CRM y el comercial recibe un aviso con los datos. Muchos presupuestos se pierden porque nadie vuelve a escribir: el seguimiento automático evita ese hueco."]],
     includes:['Estrategia de canales y presupuesto','Campañas de publicidad de pago','Páginas de aterrizaje pensadas para convertir','Medición de conversiones y atribución','Seguimiento automático de cada lead','Informe periódico con coste por lead y retorno'] },
-  { file:'agentes-ia.html', short:'Agentes de IA', row:0,
+  { file:'agentes-ia.html', short:'Agentes de IA', row:0, how:HOW_IA,
     title:'Agentes de IA y automatización de procesos | Polar Consulting Group',
     desc:'Construimos agentes de IA y automatizaciones a medida que se encargan de las tareas repetitivas de tu empresa, con revisión humana donde hace falta.',
     h1:['Agentes de IA','que hacen el trabajo.'],
