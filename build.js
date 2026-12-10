@@ -354,13 +354,59 @@ function siteFooter(lang, home){
   '<script src="/polar-experience.js?v='+assetVersion+'" defer></'+'script>\n</body>\n</html>\n';
 }
 
+
+// ---------- Ilustraciones «Cómo funciona» (SVG en línea, colores de marca) ----------
+const IL = { ink:'#0b0b0b', paper:'#ffffff', soft:'#f4f4f2', muted:'#858585', dim:'#c6c6c6', y:'#F5CF00' };
+function ilSvg(label, inner){
+  return '<svg viewBox="0 0 320 230" width="100%" role="img" aria-label="'+label+'" font-family="Inter Tight, Arial, sans-serif" style="display:block;margin:0 0 18px">'+
+    '<rect width="320" height="230" rx="14" fill="'+IL.soft+'"/>'+inner+'</svg>';
+}
+function ilPhone(head, inner){
+  return '<g><rect x="86" y="22" width="148" height="230" rx="22" fill="'+IL.paper+'" stroke="'+IL.ink+'" stroke-width="2"/>'+
+    '<rect x="136" y="30" width="48" height="6" rx="3" fill="'+IL.ink+'"/>'+
+    '<circle cx="108" cy="56" r="9" fill="'+IL.dim+'"/><text x="124" y="60" font-size="11" font-weight="700" fill="'+IL.ink+'">'+head+'</text>'+
+    '<line x1="87" y1="74" x2="233" y2="74" stroke="'+IL.ink+'" stroke-opacity=".12"/>'+inner+'</g>';
+}
+function ilLines(x, y, lines, size, fill, lh){ return lines.map((l,i)=>'<text x="'+x+'" y="'+(y+i*lh)+'" font-size="'+size+'" fill="'+fill+'">'+l+'</text>').join(''); }
+const HOW_WA = [
+  ['El cliente escribe','A cualquier hora, al WhatsApp de tu empresa. Sin formularios ni esperas.',
+    ilSvg('Un cliente escribe por WhatsApp a las 22:47', ilPhone('Cliente',
+      '<rect x="98" y="88" width="118" height="46" rx="10" fill="'+IL.soft+'"/>'+ilLines(108,107,['Hola, ¿tenéis cita','el jueves?'],11,IL.ink,15)+
+      '<text x="206" y="146" font-size="9" fill="'+IL.muted+'" text-anchor="end">22:47</text>'+
+      '<rect x="98" y="160" width="86" height="10" rx="5" fill="'+IL.soft+'"/><rect x="98" y="176" width="60" height="10" rx="5" fill="'+IL.soft+'"/>'))],
+  ['La IA responde al momento','Con la información de tu negocio: horarios, servicios, disponibilidad. Lo delicado pasa a una persona.',
+    ilSvg('El asistente de IA responde en el mismo minuto', ilPhone('Tu empresa',
+      '<rect x="98" y="86" width="92" height="30" rx="10" fill="'+IL.soft+'"/>'+ilLines(108,105,['¿Cita el jueves?'],10,IL.muted,14)+
+      '<rect x="112" y="126" width="112" height="62" rx="10" fill="'+IL.ink+'"/>'+ilLines(122,145,['Sí: a las 10:00 o','a las 17:30. ¿Cuál','te va mejor?'],11,IL.paper,15)+
+      '<circle cx="174" cy="200" r="4" fill="'+IL.y+'"/><text x="182" y="203" font-size="9" fill="'+IL.muted+'">IA · 22:47</text>'))],
+  ['Cita y recordatorio','Reserva el hueco en tu agenda y envía el recordatorio el día antes para que nadie falle.',
+    ilSvg('Cita reservada el jueves a las 10:00 con recordatorio', 
+      '<rect x="44" y="28" width="232" height="174" rx="12" fill="'+IL.paper+'" stroke="'+IL.ink+'" stroke-width="2"/>'+
+      '<text x="62" y="56" font-size="12" font-weight="700" fill="'+IL.ink+'">Agenda</text>'+
+      ['L','M','X','J','V'].map((d,i)=>{const x=62+i*42, on=d==='J';return '<rect x="'+x+'" y="70" width="34" height="58" rx="8" fill="'+(on?IL.y:IL.soft)+'"/>'+
+        '<text x="'+(x+17)+'" y="90" font-size="11" font-weight="700" text-anchor="middle" fill="'+IL.ink+'">'+d+'</text>'+
+        (on?'<text x="'+(x+17)+'" y="114" font-size="10" font-weight="700" text-anchor="middle" fill="'+IL.ink+'">10:00</text>':'<rect x="'+(x+7)+'" y="106" width="20" height="6" rx="3" fill="'+IL.dim+'"/>');}).join('')+
+      '<line x1="62" y1="146" x2="258" y2="146" stroke="'+IL.ink+'" stroke-opacity=".12"/>'+
+      '<path d="M70 176c0-9 4-15 10-15s10 6 10 15l3 4H67z" fill="'+IL.ink+'"/><circle cx="80" cy="184" r="3" fill="'+IL.ink+'"/>'+
+      ilLines(104,167,['Recordatorio enviado','miércoles, 10:00'],11,IL.ink,16))],
+  ['Todo queda en tu CRM','Cada conversación con su estado, y aviso al comercial cuando hace falta una persona.',
+    ilSvg('El lead queda registrado en el CRM y se avisa al comercial', 
+      '<rect x="30" y="28" width="210" height="174" rx="12" fill="'+IL.paper+'" stroke="'+IL.ink+'" stroke-width="2"/>'+
+      '<text x="48" y="56" font-size="12" font-weight="700" fill="'+IL.ink+'">CRM · Leads</text>'+
+      '<rect x="44" y="70" width="182" height="56" rx="8" fill="'+IL.soft+'"/>'+
+      '<circle cx="62" cy="96" r="9" fill="'+IL.dim+'"/>'+ilLines(78,90,['Lead nuevo · WhatsApp','Cita jueves 10:00'],10,IL.ink,13)+
+      '<rect x="78" y="108" width="92" height="12" rx="6" fill="'+IL.y+'"/><text x="124" y="117" font-size="8" font-weight="700" text-anchor="middle" fill="'+IL.ink+'">CITA CONFIRMADA</text>'+
+      [134,160].map(y=>'<rect x="44" y="'+y+'" width="182" height="20" rx="6" fill="'+IL.soft+'"/>').join('')+
+      '<rect x="176" y="142" width="122" height="44" rx="10" fill="'+IL.ink+'"/>'+ilLines(188,160,['Aviso al comercial','Llamar antes del jueves'],9,IL.paper,14))]
+];
+
 // ---------- Spanish service pages ----------
 const SVC_SHORT = {
   ca:{'automatizacion-whatsapp.html':'Automatització de WhatsApp','implantacion-crm.html':'Implantació de CRM','captacion-leads.html':'Captació de leads','agentes-ia.html':'Agents d’IA'},
   en:{'automatizacion-whatsapp.html':'WhatsApp automation','implantacion-crm.html':'CRM implementation','captacion-leads.html':'Lead generation','agentes-ia.html':'AI agents'}
 };
 const SERVICES = [
-  { file:'automatizacion-whatsapp.html', short:'Automatización de WhatsApp', row:5,
+  { file:'automatizacion-whatsapp.html', short:'Automatización de WhatsApp', row:5, how:HOW_WA,
     title:'Automatización de WhatsApp para empresas | Polar Consulting Group',
     desc:'Automatizamos la atención y la captación por WhatsApp de tu empresa: respuesta inmediata a cada lead, cualificación, citas y seguimiento, conectado a tu CRM.',
     h1:['WhatsApp que responde solo.','Y vende.'],
@@ -419,6 +465,7 @@ function servicePage(s){
     '<div class="hero-cta" data-in style="--d:.55s"><a href="/#diagnostico" class="btn btn-ink">'+EXPERIENCE.es.calc+'</a><a href="https://wa.me/'+WA+'" class="btn btn-line" target="_blank" rel="noopener">'+t.navcta+'</a></div></div></header>\n'+
     '<main id="main">\n'+
     '<section><div class="wrap"><h2 class="label" data-in>Qué resolvemos</h2><div class="rows plain">'+s.problems.map((p,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></article>').join('')+'</div></div></section>\n'+
+    (s.how ? '<section id="como-funciona"><div class="wrap"><h2 class="label" data-in>Cómo funciona</h2><div class="steps">'+s.how.map((h,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s">'+h[2]+'<span>'+pad(i)+'</span><h3>'+h[0]+'</h3><p>'+h[1]+'</p></div>').join('')+'</div></div></section>\n' : '')+
     '<section><div class="wrap"><h2 class="label" data-in>Qué incluye</h2><ul class="checks">'+s.includes.map((x,i)=>'<li data-in style="--d:'+(i*.05)+'s">'+x+'</li>').join('')+'</ul></div></section>\n'+
     (s.guide ? '<section><div class="wrap"><h2 class="label" data-in>Guía</h2><div class="prose"><p data-in><a href="/'+s.guide[0]+'">'+s.guide[1]+'</a></p></div></div></section>\n' : '')+
     '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+t.proc.map((p,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s"><span>'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>').join('')+'</div></div></section>\n'+
