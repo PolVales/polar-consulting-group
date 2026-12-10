@@ -343,7 +343,7 @@ function siteFooter(lang, home){
     '<div class="foot-top"><div class="foot-lead"><p class="foot-kicker">'+MIN[lang].sub+'</p><a class="foot-mail" href="mailto:'+EMAIL+'">'+EMAIL+'</a></div>'+
     '<div class="foot-cols">'+
       '<div class="foot-col"><h5>'+t.foot_links+'</h5><a href="'+home+'#serveis">'+t.nav[0]+'</a><a href="'+home+'#diagnostico">'+EXPERIENCE[lang].calc+'</a><a href="'+home+'#proces">'+t.nav[1]+'</a></div>'+
-      (lang==='es' ? '<div class="foot-col"><h5>'+t.nav[0]+'</h5>'+SERVICES.map(s=>'<a href="/'+s.file+'">'+s.short+'</a>').join('')+'</div>' : '')+
+      '<div class="foot-col"><h5>'+t.nav[0]+'</h5>'+SERVICES.map(s=>'<a href="/'+s.file+'"'+(lang==='es'?'':' hreflang="es"')+'>'+((SVC_SHORT[lang]||{})[s.file]||s.short)+'</a>').join('')+'</div>'+
       '<div class="foot-col"><h5>'+t.foot_contact+'</h5><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:'+EMAIL+'">Email</a><span>Barcelona</span>'+(LOCAL_LINK[lang] ? '<a href="/'+LOCAL_LINK[lang][0]+'">'+LOCAL_LINK[lang][1]+'</a>' : '')+'</div>'+
       '<div class="foot-col"><h5>'+l[0]+'</h5><a href="/legal.html">'+l[1]+'</a><a href="/legal.html#privacidad">'+l[2]+'</a><a href="/legal.html#cookies">'+l[3]+'</a></div>'+
     '</div></div>'+
@@ -355,6 +355,10 @@ function siteFooter(lang, home){
 }
 
 // ---------- Spanish service pages ----------
+const SVC_SHORT = {
+  ca:{'automatizacion-whatsapp.html':'Automatització de WhatsApp','implantacion-crm.html':'Implantació de CRM','captacion-leads.html':'Captació de leads','agentes-ia.html':'Agents d’IA'},
+  en:{'automatizacion-whatsapp.html':'WhatsApp automation','implantacion-crm.html':'CRM implementation','captacion-leads.html':'Lead generation','agentes-ia.html':'AI agents'}
+};
 const SERVICES = [
   { file:'automatizacion-whatsapp.html', short:'Automatización de WhatsApp', row:5,
     title:'Automatización de WhatsApp para empresas | Polar Consulting Group',
@@ -362,6 +366,7 @@ const SERVICES = [
     h1:['WhatsApp que responde solo.','Y vende.'],
     lead:'Automatizamos la atención y la captación por WhatsApp: cada consulta recibe respuesta al momento, se cualifica y llega a tu equipo lista para cerrar.',
     problems:[['Leads que se enfrían','Cuando la primera respuesta tarda horas, muchas consultas ya han escrito a otro.'],['Un equipo que repite lo mismo','Horarios, precios, disponibilidad: las mismas preguntas ocupan horas cada semana.'],['Conversaciones sin seguimiento','Sin registro en el CRM, nadie sabe qué se prometió ni a quién hay que volver a escribir.']],
+    faq:[["¿Qué se puede automatizar en el WhatsApp de una empresa?","Lo más habitual es la primera respuesta a cada consulta, las preguntas repetidas (horarios, disponibilidad, plazos, documentación), la cualificación del contacto, la reserva de citas, los recordatorios y el seguimiento de presupuestos sin respuesta. Lo que necesita criterio humano pasa a una persona del equipo con todo el contexto de la conversación."],["¿Hace falta la API oficial de WhatsApp Business?","Para automatizar con garantías, sí. La aplicación de WhatsApp Business del móvil sirve para un equipo pequeño que responde a mano; la API permite conectar el número a un asistente de IA, al CRM y a varias personas a la vez. Te ayudamos con el alta y la verificación del número."],["¿El asistente responde cosas que no debe?","El asistente se entrena solo con la información que valida tu empresa y tiene límites claros: si no sabe algo o la consulta es delicada, lo deriva a una persona. Revisamos las conversaciones las primeras semanas para ajustar respuestas."],["¿Cuánto se tarda en ponerlo en marcha?","Un proyecto de automatización de WhatsApp está en marcha en 3 o 4 semanas: diagnóstico, configuración del asistente, integración con el CRM y pruebas con el equipo antes de abrirlo a los clientes. Los costes de la API de Meta y del consumo de IA van aparte, al coste."]],
     includes:['Asistente de IA entrenado con la información de tu negocio','Cualificación de leads y aviso al comercial','Reserva de citas y recordatorios automáticos','Seguimiento de presupuestos y leads sin respuesta','Integración con tu CRM y tus formularios','Panel con volumen, tiempos de respuesta y conversión'] },
   { file:'implantacion-crm.html', short:'Implantación de CRM', row:2,
     title:'Implantación de CRM para empresas | Polar Consulting Group',
@@ -370,6 +375,7 @@ const SERVICES = [
     lead:'Implantamos y conectamos tu CRM para que cada lead, cada conversación y cada venta queden registrados sin trabajo manual.',
     problems:[['Datos repartidos','Excel, correo, WhatsApp y la cabeza de cada comercial: nadie tiene la foto completa.'],['Un CRM que nadie rellena','Si registrar cuesta más que vender, el equipo deja de usarlo.'],['Decisiones a ojo','Sin datos fiables no se sabe qué canal trae clientes ni dónde se pierden las ventas.']],
     guide:['crm-empresas-industriales.html','Cómo elegir un CRM para una empresa industrial: criterios, errores frecuentes y preguntas para el proveedor →'],
+    faq:[["¿Qué CRM recomendáis?","Depende de cómo vende tu empresa, de los sistemas que ya usas y de quién lo va a usar cada día. Trabajamos con los CRM más extendidos y elegimos contigo el que encaja, sin compromiso con ningún fabricante. Si ya tienes uno, normalmente lo aprovechamos."],["¿Qué pasa con los datos que tenemos en Excel o en otro programa?","Se migran y se limpian: duplicados, contactos sin empresa, campos vacíos. Es una parte del proyecto que conviene hacer bien desde el principio, porque un CRM con datos sucios deja de usarse en pocas semanas."],["¿Cómo conseguís que el equipo lo use?","Reduciendo lo que hay que teclear a mano. Los leads de la web, WhatsApp y la publicidad entran solos, las tareas de seguimiento se crean automáticamente y cada comercial ve solo lo que necesita. Además formamos al equipo con sus propios casos."],["¿Cuánto dura la implantación?","La implantación está en marcha en 3 o 4 semanas para la mayoría de empresas. Si hay integración con el ERP o mucho histórico que migrar, lo planificamos por fases para que el equipo empiece a usarlo cuanto antes."]],
     includes:['Diagnóstico de los procesos comerciales','Configuración del embudo, los campos y los permisos','Migración y limpieza de datos','Integración con web, formularios, WhatsApp y publicidad','Automatizaciones de seguimiento y tareas','Cuadros de mando y formación al equipo'] },
   { file:'captacion-leads.html', short:'Captación de leads', row:3,
     title:'Captación de leads para empresas | Polar Consulting Group',
@@ -377,6 +383,7 @@ const SERVICES = [
     h1:['Más leads.','Y mejor medidos.'],
     lead:'Diseñamos y gestionamos la captación de tu empresa de punta a punta: campañas, páginas de aterrizaje, seguimiento y medición del retorno.',
     problems:[['Inversión sin retorno claro','Se gasta en publicidad, pero nadie puede decir cuánto vuelve por cada euro.'],['Leads de poca calidad','Muchos formularios y pocas ventas: el problema suele estar en el mensaje, la segmentación o el seguimiento.'],['Crecer sin perder el control','Escalar la inversión sin una medición fiable multiplica también lo que se desperdicia.']],
+    faq:[["¿En qué canales hacéis campañas?","Principalmente Google Ads y Meta (Facebook e Instagram), y LinkedIn cuando el cliente es otra empresa. Elegimos los canales según dónde busca tu cliente, no según una plantilla."],["¿La inversión en anuncios está incluida?","No. La inversión publicitaria se paga directamente a Google, Meta o LinkedIn y es tuya: tú decides el presupuesto y lo ves en tus propias cuentas. Nuestro trabajo es la estrategia, las campañas, las páginas de aterrizaje y la medición."],["¿Cómo medís si una campaña funciona?","Seguimos cada lead desde el anuncio hasta el CRM, de forma que se sabe cuánto cuesta cada contacto y cuántos acaban en venta. Con ese dato se decide dónde invertir más y qué campañas parar."],["¿Qué pasa con los leads cuando llegan?","Reciben respuesta automática al momento, quedan registrados en el CRM y el comercial recibe un aviso con los datos. Muchos presupuestos se pierden porque nadie vuelve a escribir: el seguimiento automático evita ese hueco."]],
     includes:['Estrategia de canales y presupuesto','Campañas de publicidad de pago','Páginas de aterrizaje pensadas para convertir','Medición de conversiones y atribución','Seguimiento automático de cada lead','Informe periódico con coste por lead y retorno'] },
   { file:'agentes-ia.html', short:'Agentes de IA', row:0,
     title:'Agentes de IA y automatización de procesos | Polar Consulting Group',
@@ -384,6 +391,7 @@ const SERVICES = [
     h1:['Agentes de IA','que hacen el trabajo.'],
     lead:'Construimos agentes y automatizaciones a medida que se encargan de las tareas repetitivas de tu empresa, con revisión humana donde hace falta.',
     problems:[['Horas en tareas repetitivas','Copiar datos, clasificar correos, preparar informes: trabajo necesario que no aporta margen.'],['Errores manuales','Cada dato tecleado a mano es una oportunidad de equivocarse.'],['Equipos que no escalan','Si cada cliente nuevo exige más manos, crecer cuesta lo mismo que se gana.']],
+    faq:[["¿Qué es un agente de IA en una empresa?","Es un programa que hace una tarea completa siguiendo tus reglas: leer un documento, extraer los datos, comprobarlos y dejarlos en el sistema que toca, o preparar un informe con los datos de varias fuentes. Donde hace falta criterio, deja el trabajo preparado para que una persona lo revise."],["¿Qué procesos conviene automatizar primero?","Los que se repiten mucho, siguen reglas claras y hoy se hacen copiando datos a mano: lectura de facturas y albaranes, presupuestos, clasificación de correos, informes semanales. Empezamos calculando las horas que ocupan para priorizar por impacto."],["¿Se conecta con nuestro ERP y nuestros programas?","Sí, siempre que el sistema permita conexión por API, base de datos o exportación de ficheros. Lo comprobamos en el diagnóstico antes de comprometer nada."],["¿Qué pasa con la confidencialidad de los datos?","Usamos proveedores de IA con condiciones empresariales que no entrenan sus modelos con tus datos, damos a cada agente solo los permisos que necesita y dejamos registro de lo que hace."]],
     includes:['Mapa de procesos y cálculo del ahorro','Agentes de IA a medida para atención, ventas y administración','Lectura automática de facturas y documentos','Integración entre tus sistemas: CRM, ERP y hojas de cálculo','Informes y cuadros de mando automáticos','Supervisión, métricas y mejora continua'] }
 ];
 
@@ -414,9 +422,11 @@ function servicePage(s){
     '<section><div class="wrap"><h2 class="label" data-in>Qué incluye</h2><ul class="checks">'+s.includes.map((x,i)=>'<li data-in style="--d:'+(i*.05)+'s">'+x+'</li>').join('')+'</ul></div></section>\n'+
     (s.guide ? '<section><div class="wrap"><h2 class="label" data-in>Guía</h2><div class="prose"><p data-in><a href="/'+s.guide[0]+'">'+s.guide[1]+'</a></p></div></div></section>\n' : '')+
     '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+t.proc.map((p,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s"><span>'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>').join('')+'</div></div></section>\n'+
+    (s.faq ? '<section id="faq"><div class="wrap"><h2 class="label" data-in>Preguntas frecuentes</h2><div class="rows plain">'+s.faq.map((q,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+q[0]+'</h3><p>'+q[1]+'</p></article>').join('')+'</div></div></section>\n' : '')+
     '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN.es.contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons('es')+'</div></div></section>\n'+
     '</main>';
-  const ld = {"@context":"https://schema.org","@type":"Service","name":s.short,"description":s.desc,"url":BASE+'/'+s.file,"areaServed":{"@type":"Country","name":"Spain"},"provider":{"@type":"ProfessionalService","name":"Polar Consulting Group","url":BASE+'/'}};
+  const svc = {"@type":"Service","name":s.short,"description":s.desc,"url":BASE+'/'+s.file,"areaServed":{"@type":"Country","name":"Spain"},"provider":{"@type":"ProfessionalService","name":"Polar Consulting Group","url":BASE+'/'}};
+  const ld = s.faq ? {"@context":"https://schema.org","@graph":[svc,{"@type":"FAQPage","mainEntity":s.faq.map(q=>({"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}}))}]} : Object.assign({"@context":"https://schema.org"},svc);
   return docPage({file:s.file, title:s.title, desc:s.desc, body, ld});
 }
 
