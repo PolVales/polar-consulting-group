@@ -518,6 +518,7 @@ const SVC_SHORT = {
 };
 const SERVICES = [
   { file:'automatizacion-whatsapp.html', short:'Automatización de WhatsApp', row:5, how:HOW_WA,
+    guide:['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp en una empresa: tarifa de Meta por mensaje, consumo de IA, plataforma y un ejemplo de cálculo →'],
     title:'Automatización de WhatsApp para empresas | Polar Consulting Group',
     desc:'Automatizamos la atención y la captación por WhatsApp de tu empresa: respuesta inmediata a cada lead, cualificación, citas y seguimiento, conectado a tu CRM.',
     h1:['WhatsApp que responde solo.','Y vende.'],
@@ -649,6 +650,65 @@ function localPage(L){
 
 
 // ---------- Articles / guides (es + ca), same pattern as LOCAL ----------
+// Ilustraciones de la guía «Cuánto cuesta automatizar WhatsApp» (es + ca)
+function howWaCost(lang){
+  const ca = lang==='ca';
+  const L = ca ? {
+    t1:'Meta cobra per missatge', p1:'Només paguen els missatges que envia l’empresa. Les respostes de servei tenen 1.000 missatges gratis al mes.',
+    c1:'Missatges de l’empresa', r1:[['Servei','1.000 gratis al mes'],['Utilitat','recordatoris i avisos'],['Màrqueting','campanyes i ofertes'],['Autenticació','codis d’accés']],
+    a1:'Tipus de missatge que cobra Meta: servei, utilitat, màrqueting i autenticació',
+    t2:'La finestra de 24 hores', p2:'Quan el client escriu, s’obre una finestra de 24 h per respondre lliurement. Fora d’ella, només plantilles aprovades.',
+    c2:['El client escriu','Finestra de 24 h','Després: només plantilles','Respostes de servei','Plantilla aprovada'],
+    a2:'Després del missatge del client hi ha 24 hores per respondre; després només es poden enviar plantilles',
+    t3:'Posada en marxa', p3:'Un pagament únic: número verificat, assistent entrenat, connexió amb el CRM i proves amb l’equip.',
+    c3:['Projecte · 3-4 setmanes','Número verificat a l’API','Assistent entrenat','CRM connectat','Proves amb l’equip'],
+    a3:'Llista de la posada en marxa: número verificat, assistent, CRM i proves',
+    t4:'El cost de cada mes', p4:'Missatges de Meta, consum d’IA i llicències, al cost. A més, el manteniment, amb una quota fixa.',
+    c4:['Cada mes',['API de Meta','Consum d’IA','Plataforma o CRM','Manteniment'],'Al cost','Quota'],
+    a4:'Partides mensuals: API de Meta, consum d’IA i plataforma al cost, i manteniment amb quota'
+  } : {
+    t1:'Meta cobra por mensaje', p1:'Solo pagan los mensajes que envía la empresa. Las respuestas de servicio tienen 1.000 mensajes gratis al mes.',
+    c1:'Mensajes de la empresa', r1:[['Servicio','1.000 gratis al mes'],['Utilidad','recordatorios y avisos'],['Marketing','campañas y ofertas'],['Autenticación','códigos de acceso']],
+    a1:'Tipos de mensaje que cobra Meta: servicio, utilidad, marketing y autenticación',
+    t2:'La ventana de 24 horas', p2:'Cuando el cliente escribe, se abre una ventana de 24 h para responder libremente. Fuera de ella, solo plantillas aprobadas.',
+    c2:['El cliente escribe','Ventana de 24 h','Después: solo plantillas','Respuestas de servicio','Plantilla aprobada'],
+    a2:'Tras el mensaje del cliente hay 24 horas para responder; después solo se pueden enviar plantillas',
+    t3:'Puesta en marcha', p3:'Un pago único: número verificado, asistente entrenado, conexión con el CRM y pruebas con el equipo.',
+    c3:['Proyecto · 3-4 semanas','Número verificado en la API','Asistente entrenado','CRM conectado','Pruebas con el equipo'],
+    a3:'Lista de la puesta en marcha: número verificado, asistente, CRM y pruebas',
+    t4:'El coste de cada mes', p4:'Mensajes de Meta, consumo de IA y licencias, al coste. Además, el mantenimiento, con una cuota fija.',
+    c4:['Cada mes',['API de Meta','Consumo de IA','Plataforma o CRM','Mantenimiento'],'Al coste','Cuota'],
+    a4:'Partidas mensuales: API de Meta, consumo de IA y plataforma al coste, y mantenimiento con cuota'
+  };
+  return [
+    [L.t1, L.p1, ilSvg(L.a1,
+      ilCard(26,22,268,186,L.c1)+
+      L.r1.map((r,i)=>{const y=60+i*36;return '<rect x="40" y="'+(y-4)+'" width="240" height="28" rx="7" fill="'+IL.soft+'"/>'+
+        ilPill(48,y,96,r[0],i===0?IL.y:IL.paper,IL.ink)+(i===0?'':'<rect x="48" y="'+y+'" width="96" height="20" rx="10" fill="none" stroke="'+IL.ink+'" stroke-opacity=".25"/>')+
+        '<text x="156" y="'+(y+14)+'" font-size="10" fill="'+(i===0?IL.ink:IL.muted)+'"'+(i===0?' font-weight="700"':'')+'>'+r[1]+'</text>';}).join(''))],
+    [L.t2, L.p2, ilSvg(L.a2,
+      '<text x="34" y="62" font-size="11" font-weight="700" fill="'+IL.ink+'">'+L.c2[0]+'</text>'+
+      '<path d="M40 70v28" stroke="'+IL.ink+'" stroke-width="1.5"/>'+
+      '<rect x="34" y="100" width="170" height="22" rx="11" fill="'+IL.y+'"/><circle cx="45" cy="111" r="5" fill="'+IL.ink+'"/>'+
+      '<text x="124" y="115" font-size="10" font-weight="700" text-anchor="middle" fill="'+IL.ink+'">'+L.c2[1]+'</text>'+
+      '<path d="M206 111h82" stroke="'+IL.muted+'" stroke-width="2" stroke-dasharray="4 4"/>'+
+      '<text x="288" y="94" font-size="9" text-anchor="end" fill="'+IL.muted+'">'+L.c2[2]+'</text>'+
+      '<rect x="34" y="146" width="128" height="40" rx="10" fill="'+IL.paper+'" stroke="'+IL.ink+'" stroke-opacity=".25"/>'+ilCheck(52,166)+
+      '<text x="66" y="170" font-size="9" font-weight="700" fill="'+IL.ink+'">'+L.c2[3]+'</text>'+
+      '<rect x="176" y="146" width="112" height="40" rx="10" fill="'+IL.ink+'"/>'+
+      '<text x="232" y="170" font-size="9" font-weight="700" text-anchor="middle" fill="'+IL.paper+'">'+L.c2[4]+'</text>')],
+    [L.t3, L.p3, ilSvg(L.a3,
+      ilCard(36,22,248,186,L.c3[0])+
+      L.c3.slice(1).map((x,i)=>{const y=70+i*34;return '<rect x="50" y="'+(y-13)+'" width="220" height="26" rx="7" fill="'+IL.soft+'"/>'+ilCheck(66,y)+
+        '<text x="82" y="'+(y+4)+'" font-size="10" font-weight="600" fill="'+IL.ink+'">'+x+'</text>';}).join(''))],
+    [L.t4, L.p4, ilSvg(L.a4,
+      ilCard(26,22,268,186,L.c4[0])+
+      L.c4[1].map((x,i)=>{const y=60+i*36, last=i===3;return '<text x="42" y="'+(y+10)+'" font-size="10" font-weight="600" fill="'+IL.ink+'">'+x+'</text>'+
+        ilBar(42,y+16,[120,70,90,150][i],last?IL.ink:IL.dim)+
+        ilPill(214,y+2,64,last?L.c4[3]:L.c4[2],last?IL.y:IL.soft,IL.ink);}).join(''))]
+  ];
+}
+const ART_WA_ALTS = [['es','cuanto-cuesta-automatizar-whatsapp.html'],['ca','cuanto-cuesta-automatizar-whatsapp-ca.html']];
 const ART_CRM_ALTS = [['es','crm-empresas-industriales.html'],['ca','crm-empresas-industriales-ca.html']];
 const ARTICLES = [
   { lang:'es', file:'crm-empresas-industriales.html', alts:ART_CRM_ALTS, crumb:'Guías', date:'2026-12-09', dateText:'9 de diciembre de 2026',
@@ -777,14 +837,124 @@ const ARTICLES = [
          ['Puc fer servir el mòdul CRM del meu ERP en lloc d’un CRM a part?','Sí, i de vegades és la millor opció. Convé provar-lo amb els comercials, sobretot al mòbil, i comprovar si cobreix ofertes, agents i postvenda.'],
          ['Què passa amb les dades que tenim en Excel?','Es poden migrar, però abans s’han de netejar: eliminar duplicats, unificar noms d’empresa i descartar contactes que ja no existeixen.']]
   }
+  ,
+  { lang:'es', file:'cuanto-cuesta-automatizar-whatsapp.html', alts:ART_WA_ALTS, crumb:'Guías', date:'2026-12-11', dateText:'11 de diciembre de 2026', how:howWaCost('es'), l_how:'De qué se compone el coste',
+    title:'Cuánto cuesta automatizar WhatsApp en una empresa (2026) | Polar Consulting Group',
+    desc:'Qué se paga al automatizar el WhatsApp de una empresa: tarifa de Meta por mensaje en España, consumo de IA, plataforma, puesta en marcha y mantenimiento. Con un ejemplo de cálculo.',
+    h1:['Cuánto cuesta automatizar WhatsApp','en una empresa.'],
+    lead:'Automatizar WhatsApp tiene dos tipos de coste: lo que se paga una vez para ponerlo en marcha y lo que se paga cada mes por usarlo. Esta guía desglosa los dos con la tarifa actual de Meta para España y un ejemplo de cálculo.',
+    l_faq:'Preguntas frecuentes',
+    body:
+'<h2>Las cuatro partidas</h2>'+
+'<p>Cuando una empresa pide precio para automatizar su WhatsApp suele recibir una cifra única que mezcla cosas muy distintas. Conviene separarlas, porque cada una depende de algo diferente:</p>'+
+'<ol><li><strong>Los mensajes.</strong> Meta cobra por cada mensaje que la empresa envía a través de la API oficial de WhatsApp Business. Depende del tipo de mensaje y del volumen.</li>'+
+'<li><strong>El consumo de IA.</strong> Si un asistente de IA responde por la empresa, el modelo de lenguaje se paga por uso. Depende de cuántas conversaciones atiende y de lo largas que son.</li>'+
+'<li><strong>La plataforma y el CRM.</strong> El software donde viven las conversaciones y los contactos. Depende del proveedor y del número de usuarios.</li>'+
+'<li><strong>La puesta en marcha y el mantenimiento.</strong> El trabajo de configurar, conectar, probar y después ajustar. Depende del alcance del proyecto.</li></ol>'+
+'<p>Las tres primeras son costes de terceros y deberían facturarse al coste, sin recargo escondido. La cuarta es el trabajo del equipo que lo implanta.</p>'+
+'<h2>Lo que cobra Meta: precio por mensaje</h2>'+
+'<p>Desde julio de 2025, Meta cobra por cada mensaje entregado, según su categoría y el país del destinatario. Los mensajes que escriben los clientes a la empresa no cuestan nada. Estas son las tarifas para números de España vigentes desde el 1 de octubre de 2026, en euros y sin IVA:</p>'+
+'<ul><li><strong>Marketing</strong> (campañas, ofertas, novedades): 0,0585 € por mensaje.</li>'+
+'<li><strong>Utilidad</strong> (confirmaciones, recordatorios de cita, avisos de pedido): 0,0166 € por mensaje.</li>'+
+'<li><strong>Autenticación</strong> (códigos de acceso): 0,0166 € por mensaje.</li>'+
+'<li><strong>Servicio</strong> (respuestas a lo que pregunta el cliente): los primeros 1.000 mensajes al mes de cada número son gratis; a partir de ahí, 0,0166 € por mensaje.</li></ul>'+
+'<p>Meta revisa las tarifas varias veces al año: en 2026 las cambió en enero, abril, julio y octubre. Antes de presupuestar, compruébalas en la <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing" target="_blank" rel="noopener">página de precios de Meta</a>.</p>'+
+'<h3>La ventana de 24 horas</h3>'+
+'<p>Cada vez que un cliente escribe, se abre una ventana de 24 horas en la que la empresa puede responder con mensajes libres, que cuentan como servicio. Pasadas esas 24 horas, solo se pueden enviar plantillas aprobadas por Meta, que se cobran como marketing, utilidad o autenticación. Por eso un asistente que responde al momento no solo atiende mejor: también gasta menos.</p>'+
+'<h3>Mensajes gratis desde anuncios</h3>'+
+'<p>Si el cliente llega desde un anuncio de Facebook o Instagram con botón de WhatsApp, durante 7 días todos los mensajes que le envíe la empresa son gratis, también los de marketing. Si ya inviertes en publicidad, es una forma de abaratar el seguimiento de esos contactos.</p>'+
+'<h2>Un ejemplo de cálculo</h2>'+
+'<p>Imagina una empresa con un solo número de WhatsApp que en un mes envía 2.500 respuestas a consultas de clientes, 800 recordatorios de cita y una campaña a 2.000 contactos. Es un ejemplo para entender el cálculo, no el caso de ningún cliente:</p>'+
+'<ul><li>Respuestas de servicio: 1.000 gratis y 1.500 × 0,0166 € = 24,90 €.</li>'+
+'<li>Recordatorios (utilidad): 800 × 0,0166 € = 13,28 €.</li>'+
+'<li>Campaña (marketing): 2.000 × 0,0585 € = 117,00 €.</li>'+
+'<li><strong>Total de Meta: 155,18 € al mes, sin IVA.</strong></li></ul>'+
+'<p>La lección es clara: atender a los clientes cuesta poco; lo que pesa en la factura son las campañas. Antes de enviar una campaña a toda la base de datos, merece la pena segmentarla.</p>'+
+'<h2>El consumo de IA</h2>'+
+'<p>El asistente que responde por la empresa usa un modelo de lenguaje que se paga por uso, según el texto que lee y escribe. Las conversaciones largas o con documentos cuestan más que las preguntas rápidas sobre horarios. Lo sensato es fijar un límite de gasto mensual, revisar el consumo las primeras semanas y ajustar las instrucciones del asistente para que vaya al grano.</p>'+
+'<p>Desde julio de 2026, Meta ofrece además su propio agente de IA dentro de WhatsApp, que cobra por consumo y que la propia Meta estima en unos 4 o 5 céntimos por mensaje. Puede servir para casos sencillos, pero conviene compararlo con un asistente conectado a tu CRM y a tus sistemas.</p>'+
+'<h2>La plataforma y el CRM</h2>'+
+'<p>Para usar la API hace falta una plataforma donde el equipo vea las conversaciones, las asigne y las cierre. Puede ser la API de Meta conectada directamente a tu CRM o un proveedor intermediario. Algunos proveedores cobran una cuota mensual por usuario y otros añaden un recargo a cada mensaje. Pide siempre que te separen la tarifa de Meta del margen del proveedor: es la forma de comparar ofertas.</p>'+
+'<p>Si además las conversaciones tienen que acabar en un CRM, cuenta también sus licencias. Si todavía no tienes uno, lee <a href="/crm-empresas-industriales.html">cómo elegir un CRM</a> antes de decidir.</p>'+
+'<h2>La puesta en marcha y el mantenimiento</h2>'+
+'<p>La puesta en marcha incluye el alta y la verificación del número en la API, el entrenamiento del asistente con la información de la empresa, las plantillas de recordatorio y seguimiento, la conexión con el CRM y la agenda, y las pruebas con el equipo antes de abrirlo a los clientes. Después hace falta mantenimiento: revisar conversaciones, ajustar respuestas, actualizar la información y vigilar los cambios de Meta.</p>'+
+'<p>En Polar lo planteamos como un proyecto cerrado, desde 5.000 €, en marcha en 3 o 4 semanas, seguido de una cuota mensual de mantenimiento. Los mensajes de Meta, el consumo de IA y las licencias se facturan aparte, al coste. Tienes el detalle en <a href="/automatizacion-whatsapp.html">automatización de WhatsApp para empresas</a>.</p>'+
+'<h2>¿Y la aplicación gratuita de WhatsApp Business?</h2>'+
+'<p>La aplicación del móvil es gratis y sirve a un equipo pequeño que responde a mano. No permite conectar un asistente de IA ni un CRM de forma fiable, y cuando varias personas atienden el mismo número se pierde el control de quién ha respondido qué. Cuando las consultas ocupan horas cada semana o llegan fuera de horario, la API sale a cuenta.</p>'+
+'<h2>Cinco formas de que la factura no se dispare</h2>'+
+'<ol><li>Responder dentro de las 24 horas, cuando los mensajes cuentan como servicio.</li>'+
+'<li>Segmentar las campañas en lugar de enviarlas a toda la base de datos.</li>'+
+'<li>Aprovechar los 7 días gratis de los contactos que llegan desde anuncios.</li>'+
+'<li>Usar plantillas de utilidad solo para avisos que el cliente espera, como la confirmación de una cita.</li>'+
+'<li>Revisar cada mes el informe de mensajes por categoría y el consumo de IA.</li></ol>'+
+'<p>Si tu empresa está en Mataró o el Maresme, mira también <a href="/consultoria-ia-mataro.html">cómo trabajamos con empresas del Maresme</a>.</p>',
+    faq:[['¿Cuánto cuesta al mes la API de WhatsApp para una empresa?','Depende del número de mensajes y de su tipo. Las respuestas a clientes son baratas (1.000 al mes gratis por número y después 0,0166 € cada una en España); las campañas de marketing cuestan 0,0585 € por mensaje. A eso se suman el consumo de IA y la plataforma.'],
+         ['¿Los mensajes que envían los clientes también se pagan?','No. Meta solo cobra los mensajes que envía la empresa. Los que escriben los clientes son gratis.'],
+         ['¿Cuánto se tarda en tener el WhatsApp automatizado?','Un proyecto de automatización de WhatsApp está en marcha en 3 o 4 semanas: verificación del número, configuración del asistente, conexión con el CRM y pruebas con el equipo.']]
+  },
+  { lang:'ca', file:'cuanto-cuesta-automatizar-whatsapp-ca.html', alts:ART_WA_ALTS, crumb:'Guies', date:'2026-12-11', dateText:'11 de desembre de 2026', how:howWaCost('ca'), l_how:'De què es compon el cost',
+    title:'Quant costa automatitzar WhatsApp en una empresa (2026) | Polar Consulting Group',
+    desc:'Què es paga en automatitzar el WhatsApp d’una empresa: tarifa de Meta per missatge a Espanya, consum d’IA, plataforma, posada en marxa i manteniment. Amb un exemple de càlcul.',
+    h1:['Quant costa automatitzar WhatsApp','en una empresa.'],
+    lead:'Automatitzar WhatsApp té dos tipus de cost: el que es paga una vegada per posar-lo en marxa i el que es paga cada mes per fer-lo servir. Aquesta guia desglossa tots dos amb la tarifa actual de Meta per a Espanya i un exemple de càlcul.',
+    l_faq:'Preguntes freqüents',
+    body:
+'<h2>Les quatre partides</h2>'+
+'<p>Quan una empresa demana preu per automatitzar el WhatsApp sol rebre una xifra única que barreja coses molt diferents. Convé separar-les, perquè cadascuna depèn d’una cosa diferent:</p>'+
+'<ol><li><strong>Els missatges.</strong> Meta cobra per cada missatge que l’empresa envia a través de l’API oficial de WhatsApp Business. Depèn del tipus de missatge i del volum.</li>'+
+'<li><strong>El consum d’IA.</strong> Si un assistent d’IA respon per l’empresa, el model de llenguatge es paga per ús. Depèn de quantes converses atén i de com són de llargues.</li>'+
+'<li><strong>La plataforma i el CRM.</strong> El programari on viuen les converses i els contactes. Depèn del proveïdor i del nombre d’usuaris.</li>'+
+'<li><strong>La posada en marxa i el manteniment.</strong> La feina de configurar, connectar, provar i després ajustar. Depèn de l’abast del projecte.</li></ol>'+
+'<p>Les tres primeres són costos de tercers i s’haurien de facturar al cost, sense recàrrec amagat. La quarta és la feina de l’equip que ho implanta.</p>'+
+'<h2>El que cobra Meta: preu per missatge</h2>'+
+'<p>Des del juliol de 2025, Meta cobra per cada missatge lliurat, segons la categoria i el país del destinatari. Els missatges que escriuen els clients a l’empresa no costen res. Aquestes són les tarifes per a números d’Espanya vigents des de l’1 d’octubre de 2026, en euros i sense IVA:</p>'+
+'<ul><li><strong>Màrqueting</strong> (campanyes, ofertes, novetats): 0,0585 € per missatge.</li>'+
+'<li><strong>Utilitat</strong> (confirmacions, recordatoris de cita, avisos de comanda): 0,0166 € per missatge.</li>'+
+'<li><strong>Autenticació</strong> (codis d’accés): 0,0166 € per missatge.</li>'+
+'<li><strong>Servei</strong> (respostes al que pregunta el client): els primers 1.000 missatges al mes de cada número són gratis; a partir d’aquí, 0,0166 € per missatge.</li></ul>'+
+'<p>Meta revisa les tarifes diverses vegades l’any: el 2026 les va canviar al gener, a l’abril, al juliol i a l’octubre. Abans de pressupostar, comprova-les a la <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing" target="_blank" rel="noopener">pàgina de preus de Meta</a>.</p>'+
+'<h3>La finestra de 24 hores</h3>'+
+'<p>Cada vegada que un client escriu, s’obre una finestra de 24 hores en què l’empresa pot respondre amb missatges lliures, que compten com a servei. Passades aquestes 24 hores, només es poden enviar plantilles aprovades per Meta, que es cobren com a màrqueting, utilitat o autenticació. Per això un assistent que respon al moment no només atén millor: també gasta menys.</p>'+
+'<h3>Missatges gratis des d’anuncis</h3>'+
+'<p>Si el client arriba des d’un anunci de Facebook o Instagram amb botó de WhatsApp, durant 7 dies tots els missatges que li enviï l’empresa són gratis, també els de màrqueting. Si ja inverteixes en publicitat, és una manera d’abaratir el seguiment d’aquests contactes.</p>'+
+'<h2>Un exemple de càlcul</h2>'+
+'<p>Imagina una empresa amb un sol número de WhatsApp que en un mes envia 2.500 respostes a consultes de clients, 800 recordatoris de cita i una campanya a 2.000 contactes. És un exemple per entendre el càlcul, no el cas de cap client:</p>'+
+'<ul><li>Respostes de servei: 1.000 gratis i 1.500 × 0,0166 € = 24,90 €.</li>'+
+'<li>Recordatoris (utilitat): 800 × 0,0166 € = 13,28 €.</li>'+
+'<li>Campanya (màrqueting): 2.000 × 0,0585 € = 117,00 €.</li>'+
+'<li><strong>Total de Meta: 155,18 € al mes, sense IVA.</strong></li></ul>'+
+'<p>La lliçó és clara: atendre els clients costa poc; el que pesa a la factura són les campanyes. Abans d’enviar una campanya a tota la base de dades, val la pena segmentar-la.</p>'+
+'<h2>El consum d’IA</h2>'+
+'<p>L’assistent que respon per l’empresa fa servir un model de llenguatge que es paga per ús, segons el text que llegeix i escriu. Les converses llargues o amb documents costen més que les preguntes ràpides sobre horaris. El més assenyat és fixar un límit de despesa mensual, revisar el consum les primeres setmanes i ajustar les instruccions de l’assistent perquè vagi al gra.</p>'+
+'<p>Des del juliol de 2026, Meta ofereix a més el seu propi agent d’IA dins de WhatsApp, que cobra per consum i que la mateixa Meta estima en uns 4 o 5 cèntims per missatge. Pot servir per a casos senzills, però convé comparar-lo amb un assistent connectat al teu CRM i als teus sistemes.</p>'+
+'<h2>La plataforma i el CRM</h2>'+
+'<p>Per fer servir l’API cal una plataforma on l’equip vegi les converses, les assigni i les tanqui. Pot ser l’API de Meta connectada directament al teu CRM o un proveïdor intermediari. Alguns proveïdors cobren una quota mensual per usuari i d’altres afegeixen un recàrrec a cada missatge. Demana sempre que et separin la tarifa de Meta del marge del proveïdor: és la manera de comparar ofertes.</p>'+
+'<p>Si, a més, les converses han d’acabar en un CRM, compta-hi també les llicències. Si encara no en tens cap, llegeix <a href="/crm-empresas-industriales-ca.html">com triar un CRM</a> abans de decidir.</p>'+
+'<h2>La posada en marxa i el manteniment</h2>'+
+'<p>La posada en marxa inclou l’alta i la verificació del número a l’API, l’entrenament de l’assistent amb la informació de l’empresa, les plantilles de recordatori i seguiment, la connexió amb el CRM i l’agenda, i les proves amb l’equip abans d’obrir-lo als clients. Després cal manteniment: revisar converses, ajustar respostes, actualitzar la informació i vigilar els canvis de Meta.</p>'+
+'<p>A Polar ho plantegem com un projecte tancat, des de 5.000 €, en marxa en 3 o 4 setmanes, seguit d’una quota mensual de manteniment. Els missatges de Meta, el consum d’IA i les llicències es facturen a part, al cost. Tens el detall a <a href="/automatizacion-whatsapp.html">automatització de WhatsApp per a empreses</a> (en castellà).</p>'+
+'<h2>I l’aplicació gratuïta de WhatsApp Business?</h2>'+
+'<p>L’aplicació del mòbil és gratis i serveix a un equip petit que respon a mà. No permet connectar un assistent d’IA ni un CRM de manera fiable, i quan diverses persones atenen el mateix número es perd el control de qui ha respost què. Quan les consultes ocupen hores cada setmana o arriben fora d’horari, l’API surt a compte.</p>'+
+'<h2>Cinc maneres que la factura no es dispari</h2>'+
+'<ol><li>Respondre dins de les 24 hores, quan els missatges compten com a servei.</li>'+
+'<li>Segmentar les campanyes en lloc d’enviar-les a tota la base de dades.</li>'+
+'<li>Aprofitar els 7 dies gratis dels contactes que arriben des d’anuncis.</li>'+
+'<li>Fer servir plantilles d’utilitat només per a avisos que el client espera, com la confirmació d’una cita.</li>'+
+'<li>Revisar cada mes l’informe de missatges per categoria i el consum d’IA.</li></ol>'+
+'<p>Si la teva empresa és a Mataró o al Maresme, mira també <a href="/consultoria-ia-mataro-ca.html">com treballem amb empreses del Maresme</a>.</p>',
+    faq:[['Quant costa al mes l’API de WhatsApp per a una empresa?','Depèn del nombre de missatges i del tipus. Les respostes a clients són barates (1.000 al mes gratis per número i després 0,0166 € cadascuna a Espanya); les campanyes de màrqueting costen 0,0585 € per missatge. A això s’hi sumen el consum d’IA i la plataforma.'],
+         ['Els missatges que envien els clients també es paguen?','No. Meta només cobra els missatges que envia l’empresa. Els que escriuen els clients són gratis.'],
+         ['Quant es triga a tenir el WhatsApp automatitzat?','Un projecte d’automatització de WhatsApp està en marxa en 3 o 4 setmanes: verificació del número, configuració de l’assistent, connexió amb el CRM i proves amb l’equip.']]
+  }
 ];
-const GUIDE_LINKS = { es:[['crm-empresas-industriales.html','CRM para empresas industriales: cómo elegir']], ca:[['crm-empresas-industriales-ca.html','CRM per a empreses industrials: com triar']] };
+const GUIDE_LINKS = { es:[['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp en una empresa'],['crm-empresas-industriales.html','CRM para empresas industriales: cómo elegir']], ca:[['cuanto-cuesta-automatizar-whatsapp-ca.html','Quant costa automatitzar WhatsApp en una empresa'],['crm-empresas-industriales-ca.html','CRM per a empreses industrials: com triar']] };
 function articlePage(A){
   const t = T[A.lang], pad = i => '0'+(i+1), home = A.lang==='ca' ? '/ca.html' : '/', local = LOCAL_LINK[A.lang];
   const body = '<header class="hero page-hero" id="top"><div class="wrap"><p class="label"><a href="'+home+'">Polar</a> / '+A.crumb+'</p>'+
     '<h1><b class="ln"><i>'+A.h1[0]+'</i></b> <b class="ln dim"><i>'+A.h1[1]+'</i></b></h1><p class="lead" data-in style="--d:.45s">'+A.lead+'</p>'+
     '<p class="label" data-in style="--d:.5s"><time datetime="'+A.date+'">'+A.dateText+'</time></p></div></header>\n'+
     '<main id="main">\n'+
+    (A.how ? '<section id="como-funciona"><div class="wrap"><h2 class="label" data-in>'+A.l_how+'</h2><div class="steps">'+A.how.map((h,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s">'+h[2]+'<span>'+pad(i)+'</span><h3>'+h[0]+'</h3><p>'+h[1]+'</p></div>').join('')+'</div></div></section>\n' : '')+
     '<section><div class="wrap"><article class="prose">'+A.body+'</article></div></section>\n'+
     '<section id="faq"><div class="wrap"><h2 class="label" data-in>'+A.l_faq+'</h2><div class="rows plain">'+A.faq.map((q,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+q[0]+'</h3><p>'+q[1]+'</p></article>').join('')+'</div></div></section>\n'+
     '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN[A.lang].contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons(A.lang)+'</div></div></section>\n'+
