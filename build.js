@@ -38,22 +38,22 @@ const TOWNS = ['Barcelona','Madrid','París','Berlín','Amsterdam','Milà','Lisb
 
 const META = {
   en: {
-    title: 'Technology Consulting across Europe | AI, Web, CRM & Marketing · Polar Consulting Group',
-    desc: 'Technology consulting across Europe. Expert in AI, web development, CRM, lead generation and marketing for businesses throughout Europe. Clear strategy, flawless execution and measurable results. Based in Barcelona, working remotely across the continent.',
-    socialTitle: 'Polar Consulting Group · Human ideas, smart systems',
-    socialDesc: 'AI, web, CRM and growth for ambitious businesses across Europe.'
+    title: 'Lead generation and sales growth for companies | Polar Consulting Group',
+    desc: 'We help companies win more customers and lose none: campaigns, instant WhatsApp replies and a CRM with automatic follow-up, all measured. Based in Barcelona.',
+    socialTitle: 'Polar Consulting Group · More customers, none slipping away',
+    socialDesc: 'Lead generation, response and sales follow-up, with every euro measured.'
   },
   es: {
-    title: 'IA y automatización para empresas en España | Polar Consulting Group',
-    desc: 'Consultoría de IA y automatización para empresas españolas que facturan más de 5 M€. Automatizamos captación, atención al cliente y administración. Calcula en un minuto cuántas horas puede recuperar tu empresa.',
-    socialTitle: 'Polar Consulting Group · IA y automatización para empresas',
-    socialDesc: 'Menos horas manuales, más ventas. Calcula cuánto puede recuperar tu empresa.'
+    title: 'Captación de clientes y crecimiento comercial para empresas | Polar Consulting Group',
+    desc: 'Ayudamos a empresas de más de 5 M€ a conseguir más clientes y a no perder ninguno: campañas, atención por WhatsApp al momento y CRM con seguimiento automático, todo medido. Barcelona y Maresme.',
+    socialTitle: 'Polar Consulting Group · Más clientes, y que no se pierda ninguno',
+    socialDesc: 'Captación, atención y seguimiento comercial para empresas, con cada euro medido.'
   },
   ca: {
-    title: 'IA i automatització per a empreses | Polar Consulting Group',
-    desc: 'Consultoria d’IA i automatització per a empreses que facturen més de 5 M€. Automatitzem captació, atenció al client i administració. Calcula en un minut quantes hores pot recuperar la teva empresa.',
-    socialTitle: 'Polar Consulting Group · IA i automatització per a empreses',
-    socialDesc: 'Menys hores manuals, més vendes. Calcula quant pot recuperar la teva empresa.'
+    title: 'Captació de clients i creixement comercial per a empreses | Polar Consulting Group',
+    desc: 'Ajudem empreses de més de 5 M€ a aconseguir més clients i a no perdre’n cap: campanyes, atenció per WhatsApp al moment i CRM amb seguiment automàtic, tot mesurat. Barcelona i Maresme.',
+    socialTitle: 'Polar Consulting Group · Més clients, i que no se’n perdi cap',
+    socialDesc: 'Captació, atenció i seguiment comercial per a empreses, amb cada euro mesurat.'
   }
 };
 
@@ -69,12 +69,10 @@ const T = {
     svc_h:'Tecnologia que treballa pel teu negoci.',
     svc_p:'Un únic punt de contacte per resoldre el tècnic de cap a peus — sense agències disperses ni peces soltes.',
     svc:[
-      ['Intel·ligència Artificial','Agents, automatitzacions i models a mida que executen tasques i t’alliberen temps real.'],
-      ['Desenvolupament Web','Webs ràpides, modernes i pensades per convertir. Disseny i codi de primer nivell.'],
-      ['CRM i Dades','La teva informació ordenada, connectada i treballant perquè venguis més i millor.'],
-      ['Captació','Sistemes de generació de leads que omplen el teu pipeline d’oportunitats reals.'],
-      ['Màrqueting','Campanyes amb criteri, mesura rigorosa i un retorn que pots defensar.'],
-      ['Automatització','Processos que s’executen sols, sense fricció i sense errors manuals.']
+      ['Atreure','Campanyes a Google i a les xarxes, pàgines que converteixen i el cost de cada client mesurat. Saps quin canal et porta vendes i quin no.'],
+      ['Atendre','Cada contacte rep resposta al moment per WhatsApp, també de nit i el cap de setmana, i arriba al teu equip a punt per tancar.'],
+      ['Convertir','Un CRM amb seguiment automàtic: cap pressupost queda sense resposta i cada comercial sap a qui ha de trucar avui.'],
+      ['Automatitzar','Darrere de tot, la tecnologia: agents d’IA, integracions entre els teus sistemes i desenvolupaments a mida que treuen feina manual a vendes, atenció i administració.']
     ],
     proc_h:'Un mètode clar,<br>de la idea al resultat.',
     proc_p:'Sense fum. Diagnòstic, pla prioritzat per impacte, execució ràpida i millora contínua.',
@@ -89,7 +87,7 @@ const T = {
     mar_more:'i tot Espanya',
     towns:['Barcelona','Madrid','València','Sevilla','Bilbao','Saragossa','Màlaga','la Corunya'],
     cta_h:'Llestos per marcar el <span class="gold">nord</span>?',
-    cta_p:'Explica’ns què vols aconseguir. En una trucada de 30 minuts et diem, sense rodeigs, com ho abordaríem.',
+    cta_p:'Explica’ns on creus que perds clients. En una trucada de 30 minuts et diem, sense embuts, com ho abordaríem.',
     cta_b1:'Reserva consultoria', wa:'Escriu-nos al WhatsApp',
     foot_tag:'Consulting Group', foot_note:'IA i automatització per a empreses · IA, web, CRM, captació i màrqueting.',
     foot_links:'Navegació', foot_contact:'Contacte'
@@ -105,12 +103,10 @@ const T = {
     svc_h:'Tecnología que trabaja por tu negocio.',
     svc_p:'Un único punto de contacto para resolver lo técnico de punta a punta — sin agencias dispersas ni piezas sueltas.',
     svc:[
-      ['Inteligencia Artificial','Agentes, automatizaciones y modelos a medida que ejecutan tareas y te liberan tiempo real.'],
-      ['Desarrollo Web','Webs rápidas, modernas y pensadas para convertir. Diseño y código de primer nivel.'],
-      ['CRM y Datos','Tu información ordenada, conectada y trabajando para que vendas más y mejor.'],
-      ['Captación','Sistemas de generación de leads que llenan tu pipeline de oportunidades reales.'],
-      ['Marketing','Campañas con criterio, medición rigurosa y un retorno que puedes defender.'],
-      ['Automatización','Procesos que se ejecutan solos, sin fricción y sin errores manuales.']
+      ['Atraer','Campañas en Google y redes, páginas que convierten y el coste de cada cliente medido. Sabes qué canal te trae ventas y cuál no.'],
+      ['Atender','Cada contacto recibe respuesta al momento por WhatsApp, también de noche y en fin de semana, y llega a tu equipo listo para cerrar.'],
+      ['Convertir','Un CRM con seguimiento automático: ningún presupuesto se queda sin respuesta y cada comercial sabe a quién llamar hoy.'],
+      ['Automatizar','Detrás de todo, la tecnología: agentes de IA, integraciones entre tus sistemas y desarrollos a medida que quitan trabajo manual a ventas, atención y administración.']
     ],
     proc_h:'Un método claro,<br>de la idea al resultado.',
     proc_p:'Sin humo. Diagnóstico, plan priorizado por impacto, ejecución rápida y mejora continua.',
@@ -125,7 +121,7 @@ const T = {
     mar_more:'y toda España',
     towns:['Barcelona','Madrid','Valencia','Sevilla','Bilbao','Zaragoza','Málaga','A Coruña'],
     cta_h:'¿Listos para marcar el <span class="gold">norte</span>?',
-    cta_p:'Cuéntanos qué quieres conseguir. En una llamada de 30 minutos te decimos, sin rodeos, cómo lo abordaríamos.',
+    cta_p:'Cuéntanos dónde crees que pierdes clientes. En una llamada de 30 minutos te decimos, sin rodeos, cómo lo abordaríamos.',
     cta_b1:'Reservar consultoría', wa:'Escríbenos por WhatsApp',
     foot_tag:'Consulting Group', foot_note:'IA y automatización para empresas en España · IA, web, CRM, captación y marketing.',
     foot_links:'Navegación', foot_contact:'Contacto'
@@ -141,12 +137,10 @@ const T = {
     svc_h:'Technology that works for your business.',
     svc_p:'A single point of contact for everything technical — no scattered agencies, no loose ends.',
     svc:[
-      ['Artificial Intelligence','Custom agents, automations and models that get work done and give you real time back.'],
-      ['Web Development','Fast, modern websites built to convert. Top-tier design and code.'],
-      ['CRM & Data','Your data organized, connected and working so you sell more and better.'],
-      ['Lead Generation','Lead engines that fill your pipeline with real opportunities.'],
-      ['Marketing','Campaigns with judgment, rigorous measurement and a return you can defend.'],
-      ['Automation','Processes that run themselves — no friction, no manual errors.']
+      ['Attract','Google and social campaigns, landing pages that convert and the cost of every customer measured. You know which channel brings sales and which doesn’t.'],
+      ['Respond','Every enquiry gets an instant WhatsApp reply, nights and weekends included, and reaches your team ready to close.'],
+      ['Convert','A CRM with automatic follow-up: no quote goes unanswered and every salesperson knows who to call today.'],
+      ['Automate','Behind it all, the technology: AI agents, integrations between your systems and custom builds that take manual work off sales, support and admin.']
     ],
     proc_h:'A clear method,<br>from idea to result.',
     proc_p:'No smoke. Diagnosis, an impact-first plan, fast execution and continuous improvement.',
@@ -161,7 +155,7 @@ const T = {
     mar_more:'and all of Europe',
     towns:['Barcelona','Madrid','Paris','Berlin','Amsterdam','Milan','Lisbon','Dublin','London','Zurich'],
     cta_h:'Ready to set your <span class="gold">true north</span>?',
-    cta_p:'Tell us what you want to achieve. In a 30-minute call we’ll tell you, no fluff, how we’d approach it.',
+    cta_p:'Tell us where you think you’re losing customers. In a 30-minute call we’ll tell you, no fluff, how we’d approach it.',
     cta_b1:'Book a consultation', wa:'Message us on WhatsApp',
     foot_tag:'Consulting Group', foot_note:'Technology consulting across Europe · AI, web, CRM, lead generation and marketing.',
     foot_links:'Navigation', foot_contact:'Contact'
@@ -172,27 +166,27 @@ const ICONS = ['◆','⬡','▦','◎','✦','⟳'];
 
 const EXPERIENCE = {
   en: { calc:'Estimate your savings', index:'BCN ↗ EUROPE', first:'Think', second:'forward.', summary:'AI, digital experiences and smarter systems. We turn your next big idea into your next big move.', twist:'Change perspective', pause:'Pause animation', play:'Resume animation', intro:'01 / A new direction', statement:'Less ordinary.<br><em>More possible.</em>', detail:'Technology should open doors. We connect strategy, design and intelligent systems to move your business forward.', image:'A conversation about technology strategy on a Barcelona terrace' },
-  es: { calc:'Calcula tu ahorro', index:'BCN ↗ ESPAÑA', first:'Más', second:'margen.', summary:'IA y automatización para empresas de más de 5 M€: menos horas manuales, más ventas y todo medido.', twist:'Cambia de perspectiva', pause:'Pausar animación', play:'Reanudar animación', intro:'01 / Una nueva dirección', statement:'Menos de lo mismo.<br><em>Más posibilidades.</em>', detail:'La tecnología debe abrir puertas. Conectamos estrategia, diseño y sistemas inteligentes para hacer avanzar tu negocio.', image:'Una conversación sobre estrategia tecnológica en una terraza de Barcelona' },
-  ca: { calc:'Calcula el teu estalvi', index:'BCN ↗ ESPANYA', first:'Més', second:'marge.', summary:'IA i automatització per a empreses de més de 5 M€: menys hores manuals, més vendes i tot mesurat.', twist:'Canvia de perspectiva', pause:'Pausa l’animació', play:'Reprèn l’animació', intro:'01 / Una nova direcció', statement:'Menys del mateix.<br><em>Més possibilitats.</em>', detail:'La tecnologia ha d’obrir portes. Connectem estratègia, disseny i sistemes intel·ligents per fer avançar el teu negoci.', image:'Una conversa sobre estratègia tecnològica en una terrassa de Barcelona' }
+  es: { calc:'Calcula tu ahorro', index:'BCN ↗ ESPAÑA', first:'Más', second:'margen.', summary:'Más clientes y ninguno perdido: captación, atención y seguimiento comercial para empresas de más de 5 M€, con cada euro medido.', twist:'Cambia de perspectiva', pause:'Pausar animación', play:'Reanudar animación', intro:'01 / Una nueva dirección', statement:'Menos de lo mismo.<br><em>Más posibilidades.</em>', detail:'La tecnología debe abrir puertas. Conectamos estrategia, diseño y sistemas inteligentes para hacer avanzar tu negocio.', image:'Una conversación sobre estrategia tecnológica en una terraza de Barcelona' },
+  ca: { calc:'Calcula el teu estalvi', index:'BCN ↗ ESPANYA', first:'Més', second:'marge.', summary:'Més clients i cap de perdut: captació, atenció i seguiment comercial per a empreses de més de 5 M€, amb cada euro mesurat.', twist:'Canvia de perspectiva', pause:'Pausa l’animació', play:'Reprèn l’animació', intro:'01 / Una nova direcció', statement:'Menys del mateix.<br><em>Més possibilitats.</em>', detail:'La tecnologia ha d’obrir portes. Connectem estratègia, disseny i sistemes intel·ligents per fer avançar el teu negoci.', image:'Una conversa sobre estratègia tecnològica en una terrassa de Barcelona' }
 };
 
 const MIN = {
-  es: { h1:'Más margen. <span>Menos trabajo manual.</span>', sub:'IA. Automatización. Captación.',
-    statement:'Polar es una consultoría de tecnología que ayuda a <em>empresas</em> a crecer con IA, automatización y captación medida. Trabajamos con <em>equipos directivos</em> que quieren menos trabajo manual, más ventas y <em>números que se puedan defender.</em>',
-    contact:'¿Hablamos <span>de tu empresa?</span>', nav:'Contacto' },
-  ca: { h1:'Més marge. <span>Menys feina manual.</span>', sub:'IA. Automatització. Captació.',
-    statement:'Polar és una consultoria de tecnologia que ajuda <em>empreses</em> a créixer amb IA, automatització i captació mesurada. Treballem amb <em>equips directius</em> que volen menys feina manual, més vendes i <em>números que es puguin defensar.</em>',
-    contact:'Parlem <span>de la teva empresa?</span>', nav:'Contacte' },
-  en: { h1:'More margin. <span>Less manual work.</span>', sub:'AI. Automation. Growth.',
-    statement:'Polar is a technology consultancy that helps <em>companies</em> grow with AI, automation and measured lead generation. We work with <em>leadership teams</em> who want less manual work, more sales and <em>numbers they can defend.</em>',
-    contact:'Shall we talk <span>about your company?</span>', nav:'Contact' }
+  es: { h1:'Más clientes. <span>Y que no se pierda ninguno.</span>', sub:'Marketing y ventas, con la tecnología por dentro: IA, CRM y automatización.',
+    statement:'Polar ayuda a <em>empresas</em> a conseguir más clientes y a no perder ninguno por el camino. Nos ocupamos de todo el recorrido comercial, del anuncio a la venta, con <em>tecnología que se nota en las ventas</em> y <em>números que se pueden defender.</em>',
+    contact:'¿Dónde se te escapan <span>los clientes?</span>', nav:'Contacto' },
+  ca: { h1:'Més clients. <span>I que no se’n perdi cap.</span>', sub:'Màrqueting i vendes, amb la tecnologia per dins: IA, CRM i automatització.',
+    statement:'Polar ajuda <em>empreses</em> a aconseguir més clients i a no perdre’n cap pel camí. Ens ocupem de tot el recorregut comercial, de l’anunci a la venda, amb <em>tecnologia que es nota a les vendes</em> i <em>números que es poden defensar.</em>',
+    contact:'On se t’escapen <span>els clients?</span>', nav:'Contacte' },
+  en: { h1:'More customers. <span>And none slipping away.</span>', sub:'Marketing and sales, with the technology built in: AI, CRM and automation.',
+    statement:'Polar helps <em>companies</em> win more customers and stop losing them along the way. We handle the whole sales journey, from the ad to the sale, with <em>technology you can see in your sales</em> and <em>numbers you can defend.</em>',
+    contact:'Where are customers <span>slipping away?</span>', nav:'Contact' }
 };
 
 function immersiveHero(lang) {
   const t=T[lang], x=EXPERIENCE[lang], n=MIN[lang];
   return '<header class="hero" id="top"><div class="wrap">'+
     '<h1>'+n.h1.replace('</span>','').split(' <span>').map((line,i)=>'<b class="ln'+(i?' dim':'')+'"><i>'+line+'</i></b>').join(' ')+'</h1><p class="hero-sub" data-in style="--d:.5s">'+n.sub+'</p>'+
-    '<div class="hero-cta" data-in style="--d:.62s"><a href="#diagnostico" class="btn btn-ink">'+x.calc+'</a><a href="https://wa.me/'+WA+'" class="btn btn-line">'+t.navcta+'</a></div>'+
+    '<div class="hero-cta" data-in style="--d:.62s"><a href="#serveis" class="btn btn-ink">'+({es:'Ver cómo lo hacemos',ca:'Veure com ho fem',en:'See how we do it'})[lang]+'</a><a href="https://wa.me/'+WA+'" class="btn btn-line">'+t.navcta+'</a></div>'+
   '</div><div class="media sculpture" aria-hidden="true"><canvas id="polar-sculpture"></canvas></div></header>';
 }
 
@@ -323,9 +317,9 @@ function caseSection(lang){
 const LEGAL = { es:['Legal','Aviso legal','Privacidad','Cookies'], ca:['Legal','Avís legal','Privacitat','Galetes'], en:['Legal','Legal notice','Privacy','Cookies'] };
 const TOP = { es:'Volver arriba', ca:'Torna a dalt', en:'Back to top' };
 const ABOUT = {
-  es: { label:'Quiénes somos', text:'Somos un <em>equipo</em> de marketing y tecnología. Venimos de liderar el crecimiento de un grupo de clínicas de 3 a más de 50 centros, y ahora hacemos lo mismo para otras empresas: <em>menos trabajo manual y más ventas.</em>' },
-  ca: { label:'Qui som', text:'Som un <em>equip</em> de màrqueting i tecnologia. Venim de liderar el creixement d’un grup de clíniques de 3 a més de 50 centres, i ara fem el mateix per a altres empreses: <em>menys feina manual i més vendes.</em>' },
-  en: { label:'Who we are', text:'We are a marketing and technology <em>team</em>. We come from leading the growth of a clinic group from 3 to more than 50 centres, and now we do the same for other companies: <em>less manual work and more sales.</em>' }
+  es: { label:'Quiénes somos', text:'Somos un <em>equipo</em> de marketing, ventas y tecnología. Venimos de liderar el crecimiento de un grupo de clínicas de 3 a más de 50 centros, y ahora hacemos lo mismo para otras empresas. Usamos la IA, el CRM y la automatización <em>para vender más, no para enseñarlos.</em>' },
+  ca: { label:'Qui som', text:'Som un <em>equip</em> de màrqueting, vendes i tecnologia. Venim de liderar el creixement d’un grup de clíniques de 3 a més de 50 centres, i ara fem el mateix per a altres empreses. Fem servir la IA, el CRM i l’automatització <em>per vendre més, no per ensenyar-los.</em>' },
+  en: { label:'Who we are', text:'We are a marketing, sales and technology <em>team</em>. We come from leading the growth of a clinic group from 3 to more than 50 centres, and now we do the same for other companies. We use AI, CRM and automation <em>to sell more, not to show them off.</em>' }
 };
 function aboutSection(lang){
   const a = ABOUT[lang];
@@ -550,7 +544,7 @@ const SVC_SHORT = {
   en:{'automatizacion-whatsapp.html':'WhatsApp automation','implantacion-crm.html':'CRM implementation','captacion-leads.html':'Lead generation','agentes-ia.html':'AI agents'}
 };
 const SERVICES = [
-  { file:'automatizacion-whatsapp.html', short:'Automatización de WhatsApp', row:5, how:HOW_WA,
+  { file:'automatizacion-whatsapp.html', short:'Automatización de WhatsApp', row:1, how:HOW_WA,
     guide:['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp en una empresa: tarifa de Meta por mensaje, consumo de IA, plataforma y un ejemplo de cálculo →'],
     title:'Automatización de WhatsApp para empresas | Polar Consulting Group',
     desc:'Automatizamos la atención y la captación por WhatsApp de tu empresa: respuesta inmediata a cada lead, cualificación, citas y seguimiento, conectado a tu CRM.',
@@ -568,7 +562,7 @@ const SERVICES = [
     guide:['crm-empresas-industriales.html','Cómo elegir un CRM para una empresa industrial: criterios, errores frecuentes y preguntas para el proveedor →'],
     faq:[["¿Qué CRM recomendáis?","Depende de cómo vende tu empresa, de los sistemas que ya usas y de quién lo va a usar cada día. Trabajamos con los CRM más extendidos y elegimos contigo el que encaja, sin compromiso con ningún fabricante. Si ya tienes uno, normalmente lo aprovechamos."],["¿Qué pasa con los datos que tenemos en Excel o en otro programa?","Se migran y se limpian: duplicados, contactos sin empresa, campos vacíos. Es una parte del proyecto que conviene hacer bien desde el principio, porque un CRM con datos sucios deja de usarse en pocas semanas."],["¿Cómo conseguís que el equipo lo use?","Reduciendo lo que hay que teclear a mano. Los leads de la web, WhatsApp y la publicidad entran solos, las tareas de seguimiento se crean automáticamente y cada comercial ve solo lo que necesita. Además formamos al equipo con sus propios casos."],["¿Cuánto dura la implantación?","La implantación está en marcha en 3 o 4 semanas para la mayoría de empresas. Si hay integración con el ERP o mucho histórico que migrar, lo planificamos por fases para que el equipo empiece a usarlo cuanto antes."]],
     includes:['Diagnóstico de los procesos comerciales','Configuración del embudo, los campos y los permisos','Migración y limpieza de datos','Integración con web, formularios, WhatsApp y publicidad','Automatizaciones de seguimiento y tareas','Cuadros de mando y formación al equipo'] },
-  { file:'captacion-leads.html', short:'Captación de leads', row:3, how:HOW_LEADS,
+  { file:'captacion-leads.html', short:'Captación de leads', row:0, how:HOW_LEADS,
     title:'Captación de leads para empresas | Polar Consulting Group',
     desc:'Diseñamos y gestionamos la captación de tu empresa: campañas de pago, páginas de aterrizaje, seguimiento de cada lead y medición del retorno.',
     h1:['Más leads.','Y mejor medidos.'],
@@ -576,7 +570,7 @@ const SERVICES = [
     problems:[['Inversión sin retorno claro','Se gasta en publicidad, pero nadie puede decir cuánto vuelve por cada euro.'],['Leads de poca calidad','Muchos formularios y pocas ventas: el problema suele estar en el mensaje, la segmentación o el seguimiento.'],['Crecer sin perder el control','Escalar la inversión sin una medición fiable multiplica también lo que se desperdicia.']],
     faq:[["¿En qué canales hacéis campañas?","Principalmente Google Ads y Meta (Facebook e Instagram), y LinkedIn cuando el cliente es otra empresa. Elegimos los canales según dónde busca tu cliente, no según una plantilla."],["¿La inversión en anuncios está incluida?","No. La inversión publicitaria se paga directamente a Google, Meta o LinkedIn y es tuya: tú decides el presupuesto y lo ves en tus propias cuentas. Nuestro trabajo es la estrategia, las campañas, las páginas de aterrizaje y la medición."],["¿Cómo medís si una campaña funciona?","Seguimos cada lead desde el anuncio hasta el CRM, de forma que se sabe cuánto cuesta cada contacto y cuántos acaban en venta. Con ese dato se decide dónde invertir más y qué campañas parar."],["¿Qué pasa con los leads cuando llegan?","Reciben respuesta automática al momento, quedan registrados en el CRM y el comercial recibe un aviso con los datos. Muchos presupuestos se pierden porque nadie vuelve a escribir: el seguimiento automático evita ese hueco."]],
     includes:['Estrategia de canales y presupuesto','Campañas de publicidad de pago','Páginas de aterrizaje pensadas para convertir','Medición de conversiones y atribución','Seguimiento automático de cada lead','Informe periódico con coste por lead y retorno'] },
-  { file:'agentes-ia.html', short:'Agentes de IA', row:0, how:HOW_IA,
+  { file:'agentes-ia.html', short:'Agentes de IA', row:3, how:HOW_IA,
     title:'Agentes de IA y automatización de procesos | Polar Consulting Group',
     desc:'Construimos agentes de IA y automatizaciones a medida que se encargan de las tareas repetitivas de tu empresa, con revisión humana donde hace falta.',
     h1:['Agentes de IA','que hacen el trabajo.'],
@@ -1061,7 +1055,7 @@ function langSwitch(lang){
 function page(lang){
   const t=T[lang], m=META[lang], n=MIN[lang];
   const pad = i => '0'+(i+1);
-  const more = i => { const sv = lang==='es' && SERVICES.find(x => x.row===i); return sv ? ' <a class="row-more" href="/'+sv.file+'">Ver más →</a>' : ''; };
+  const more = i => { const sv = SERVICES.find(x => x.row===i); return sv ? ' <a class="row-more" href="/'+sv.file+'"'+(lang==='es'?'':' hreflang="es"')+'>'+({es:'Ver más →',ca:'Veure’n més →',en:'Learn more →'})[lang]+'</a>' : ''; };
   const svc = t.svc.map((s,i) => '<article class="row" style="--i:'+i+'" data-n="'+pad(i)+'"><span class="row-n">'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+more(i)+'</p><span class="row-count" aria-hidden="true">'+pad(i)+' / '+pad(t.svc.length-1)+'</span></article>').join('');
   const procIl = procIllustrations(lang);
   const proc = t.proc.map((s,i) => '<div class="step" data-in style="--d:'+(i*.1)+'s">'+procIl[i]+'<span>'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>').join('');
@@ -1104,8 +1098,8 @@ function page(lang){
   caseSection(lang)+'\n'+
   aboutSection(lang)+'\n'+
   '<section id="serveis"><div class="wrap"><h2 class="label" data-in>'+t.nav[0]+'</h2><div class="rows">'+svc+'</div></div></section>\n'+
-  diagSection(lang)+'\n'+
   '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+proc+'</div></div></section>\n'+
+  diagSection(lang)+'\n'+
   placeSection(lang)+
   '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+n.contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons(lang)+'</div></div></section>\n'+
   '</main>\n'+
