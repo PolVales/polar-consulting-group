@@ -344,7 +344,7 @@ function siteFooter(lang, home){
     '<div class="foot-cols">'+
       '<div class="foot-col"><h5>'+t.foot_links+'</h5><a href="'+home+'#serveis">'+t.nav[0]+'</a><a href="'+home+'#diagnostico">'+EXPERIENCE[lang].calc+'</a><a href="'+home+'#proces">'+t.nav[1]+'</a></div>'+
       '<div class="foot-col"><h5>'+t.nav[0]+'</h5>'+SERVICES.map(s=>'<a href="/'+s.file+'"'+(lang==='es'?'':' hreflang="es"')+'>'+((SVC_SHORT[lang]||{})[s.file]||s.short)+'</a>').join('')+'</div>'+
-      '<div class="foot-col"><h5>'+t.foot_contact+'</h5><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:'+EMAIL+'">Email</a><span>Barcelona</span>'+(LOCAL_LINK[lang] ? '<a href="/'+LOCAL_LINK[lang][0]+'">'+LOCAL_LINK[lang][1]+'</a>' : '')+'</div>'+
+      '<div class="foot-col"><h5>'+t.foot_contact+'</h5><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:'+EMAIL+'">Email</a><a href="'+MAPS_URL+'" target="_blank" rel="noopener">C. de Mallorca, 312 · Barcelona</a>'+(LOCAL_LINK[lang] ? '<a href="/'+LOCAL_LINK[lang][0]+'">'+LOCAL_LINK[lang][1]+'</a>' : '')+'</div>'+
       '<div class="foot-col"><h5>'+l[0]+'</h5><a href="/legal.html">'+l[1]+'</a><a href="/legal.html#privacidad">'+l[2]+'</a><a href="/legal.html#cookies">'+l[3]+'</a></div>'+
     '</div></div>'+
     '<img src="/logo-white.svg" alt="Polar Consulting Group" class="foot-logo" width="835" height="125">'+
@@ -366,6 +366,35 @@ function ilPhone(head, inner){
     '<rect x="136" y="30" width="48" height="6" rx="3" fill="'+IL.ink+'"/>'+
     '<circle cx="108" cy="56" r="9" fill="'+IL.dim+'"/><text x="124" y="60" font-size="11" font-weight="700" fill="'+IL.ink+'">'+head+'</text>'+
     '<line x1="87" y1="74" x2="233" y2="74" stroke="'+IL.ink+'" stroke-opacity=".12"/>'+inner+'</g>';
+}
+// ---------- Dirección y «Dónde estamos» ----------
+const ADDR = { street:'Carrer de Mallorca, 312', postal:'08037', city:'Barcelona' };
+const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Polar+Consulting+Group+Carrer+de+Mallorca+312+08037+Barcelona';
+const PLACE_TXT = {
+  es:{ label:'Dónde estamos', p:'08037 Barcelona, en la Dreta de l’Eixample, en la esquina con la calle Girona. Te recibimos en la oficina y trabajamos con empresas de Barcelona, Mataró y todo el Maresme.', go:'Cómo llegar', aria:'Plano de la oficina de Polar en Carrer de Mallorca con Carrer de Girona, Barcelona' },
+  ca:{ label:'On som', p:'08037 Barcelona, a la Dreta de l’Eixample, a la cantonada amb el carrer de Girona. Et rebem a l’oficina i treballem amb empreses de Barcelona, Mataró i tot el Maresme.', go:'Com arribar-hi', aria:'Plànol de l’oficina de Polar al carrer de Mallorca amb el carrer de Girona, Barcelona' },
+  en:{ label:'Where we are', p:'08037 Barcelona, in the Dreta de l’Eixample, on the corner of Carrer de Girona. We meet clients at our office and work with companies across Barcelona, Mataró and the Maresme.', go:'Get directions', aria:'Map of the Polar office on Carrer de Mallorca at Carrer de Girona, Barcelona' }
+};
+function placeMap(lang){
+  const xs=[60,160,260], ys=[50,115,180], st=14, ch=12, ex=[-60].concat(xs,[380]), ey=[-60].concat(ys,[290]);
+  let g='';
+  for(let i=0;i<ex.length-1;i++) for(let j=0;j<ey.length-1;j++){
+    const x0=ex[i]+st/2, x1=ex[i+1]-st/2, y0=ey[j]+st/2, y1=ey[j+1]-st/2;
+    g+='<polygon points="'+[[x0+ch,y0],[x1-ch,y0],[x1,y0+ch],[x1,y1-ch],[x1-ch,y1],[x0+ch,y1],[x0,y1-ch],[x0,y0+ch]].map(p=>p.join(',')).join(' ')+'" fill="'+IL.paper+'" stroke="'+IL.ink+'" stroke-opacity=".12"/>';
+  }
+  g+='<rect x="0" y="'+(ys[1]-st/2)+'" width="320" height="'+st+'" fill="#e6e6e2"/><rect x="'+(xs[1]-st/2)+'" y="0" width="'+st+'" height="230" fill="#e6e6e2"/>';
+  g+='<text x="306" y="'+(ys[0]+3.5)+'" text-anchor="end" font-size="8" fill="'+IL.muted+'">Provença</text>'+
+     '<text x="306" y="'+(ys[1]+3.5)+'" text-anchor="end" font-size="8.5" font-weight="700" fill="'+IL.ink+'">Mallorca</text>'+
+     '<text x="306" y="'+(ys[2]+3.5)+'" text-anchor="end" font-size="8" fill="'+IL.muted+'">València</text>';
+  [['Bruc',xs[0],0],['Girona',xs[1],1],['Bailèn',xs[2],0]].forEach(c=>{ g+='<text transform="translate('+(c[1]+3)+',220) rotate(-90)" font-size="'+(c[2]?8.5:8)+'"'+(c[2]?' font-weight="700"':'')+' fill="'+(c[2]?IL.ink:IL.muted)+'">'+c[0]+'</text>'; });
+  g+='<circle cx="'+xs[1]+'" cy="'+ys[1]+'" r="17" fill="'+IL.y+'" fill-opacity=".3"/><circle cx="'+xs[1]+'" cy="'+ys[1]+'" r="7" fill="'+IL.ink+'"/><circle cx="'+xs[1]+'" cy="'+ys[1]+'" r="2.8" fill="'+IL.y+'"/>'+
+     '<rect x="'+(xs[1]+14)+'" y="'+(ys[1]-36)+'" width="94" height="20" rx="10" fill="'+IL.ink+'"/><text x="'+(xs[1]+61)+'" y="'+(ys[1]-22.5)+'" text-anchor="middle" font-size="9" font-weight="700" fill="'+IL.paper+'">Polar · Mallorca 312</text>';
+  return ilSvg(PLACE_TXT[lang].aria, g);
+}
+function placeSection(lang){
+  const T2 = PLACE_TXT[lang];
+  return '<section id="donde"><div class="wrap"><h2 class="label" data-in>'+T2.label+'</h2><div class="prose" data-in>'+placeMap(lang)+
+    '<h3>'+ADDR.street+'</h3><p>'+T2.p+'</p><p><a href="'+MAPS_URL+'" target="_blank" rel="noopener">'+T2.go+' ↗</a></p></div></div></section>\n';
 }
 function ilLines(x, y, lines, size, fill, lh){ return lines.map((l,i)=>'<text x="'+x+'" y="'+(y+i*lh)+'" font-size="'+size+'" fill="'+fill+'">'+l+'</text>').join(''); }
 const HOW_WA = [
@@ -635,11 +664,12 @@ function localPage(L){
     '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+t.proc.map((p,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s"><span>'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>').join('')+'</div></div></section>\n'+
     (GUIDE_LINKS[L.lang] ? '<section id="guias"><div class="wrap"><h2 class="label" data-in>'+(L.lang==='ca'?'Guies':'Guías')+'</h2><div class="prose"><ul>'+GUIDE_LINKS[L.lang].map(g=>'<li data-in><a href="/'+g[0]+'">'+g[1]+'</a></li>').join('')+'</ul></div></div></section>\n' : '')+
     '<section id="faq"><div class="wrap"><h2 class="label" data-in>'+L.l_faq+'</h2><div class="rows plain">'+L.faq.map((q,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+q[0]+'</h3><p>'+q[1]+'</p></article>').join('')+'</div></div></section>\n'+
+    placeSection(L.lang)+
     '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN[L.lang].contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons(L.lang)+'</div></div></section>\n'+
     '</main>';
   const ld = {"@context":"https://schema.org","@graph":[
     {"@type":"ProfessionalService","@id":BASE+'/#org',"name":"Polar Consulting Group","url":BASE+'/',"email":EMAIL,"telephone":"+"+WA,"image":BASE+'/'+OG_IMAGE,"logo":BASE+'/logo.png',"priceRange":"€€",
-     "address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressRegion":"Catalunya","addressCountry":"ES"},
+     "address":{"@type":"PostalAddress","streetAddress":ADDR.street,"postalCode":ADDR.postal,"addressLocality":"Barcelona","addressRegion":"Catalunya","addressCountry":"ES"},"hasMap":MAPS_URL,
      "areaServed":[{"@type":"AdministrativeArea","name":"Maresme"}].concat(MARESME_TOWNS.map(n=>({"@type":"City","name":n}))),
      "availableLanguage":["ca","es","en"]},
     {"@type":"WebPage","url":BASE+'/'+L.file,"name":L.title,"description":L.desc,"inLanguage":L.lang,"about":{"@id":BASE+'/#org'}},
@@ -1001,8 +1031,7 @@ function ld(lang){
     "email":EMAIL,"image":BASE+"/"+OG_IMAGE,"logo":BASE+"/logo.png","priceRange":"€€",
     "inLanguage":lang,
     "areaServed":[{"@type":"Country","name":"Spain"},{"@type":"Place","name":"Europe"},{"@type":"Country","name":"France"},{"@type":"Country","name":"Germany"},{"@type":"Country","name":"Netherlands"},{"@type":"Country","name":"Italy"},{"@type":"Country","name":"Portugal"},{"@type":"Country","name":"Ireland"},{"@type":"Country","name":"United Kingdom"},{"@type":"Country","name":"Switzerland"}],
-    "address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressRegion":"Catalunya","addressCountry":"ES"},
-    "geo":{"@type":"GeoCoordinates","latitude":41.3874,"longitude":2.1686},
+    "address":{"@type":"PostalAddress","streetAddress":ADDR.street,"postalCode":ADDR.postal,"addressLocality":"Barcelona","addressRegion":"Catalunya","addressCountry":"ES"},"hasMap":MAPS_URL,
     "availableLanguage":["ca","es","en"],
     "knowsAbout":["Intel·ligència Artificial","Desenvolupament web","CRM","Captació de clients","Màrqueting digital","Automatització"],
     "hasOfferCatalog":{"@type":"OfferCatalog","name":"Serveis","itemListElement":T[lang].svc.map(function(s){return {"@type":"Offer","itemOffered":{"@type":"Service","name":s[0],"description":s[1]}};})}
@@ -1073,6 +1102,7 @@ function page(lang){
   '<section id="serveis"><div class="wrap"><h2 class="label" data-in>'+t.nav[0]+'</h2><div class="rows">'+svc+'</div></div></section>\n'+
   diagSection(lang)+'\n'+
   '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+proc+'</div></div></section>\n'+
+  placeSection(lang)+
   '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+n.contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons(lang)+'</div></div></section>\n'+
   '</main>\n'+
   siteFooter(lang, '');
