@@ -371,9 +371,9 @@ function ilPhone(head, inner){
 const ADDR = { street:'Carrer de Mallorca, 312', postal:'08037', city:'Barcelona' };
 const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Polar+Consulting+Group+Carrer+de+Mallorca+312+08037+Barcelona';
 const PLACE_TXT = {
-  es:{ label:'Dónde estamos', p:'08037 Barcelona, en la Dreta de l’Eixample, en la esquina con la calle Girona. Te recibimos en la oficina y trabajamos con empresas de Barcelona, Mataró y todo el Maresme.', go:'Cómo llegar', aria:'Plano de la oficina de Polar en Carrer de Mallorca con Carrer de Girona, Barcelona' },
-  ca:{ label:'On som', p:'08037 Barcelona, a la Dreta de l’Eixample, a la cantonada amb el carrer de Girona. Et rebem a l’oficina i treballem amb empreses de Barcelona, Mataró i tot el Maresme.', go:'Com arribar-hi', aria:'Plànol de l’oficina de Polar al carrer de Mallorca amb el carrer de Girona, Barcelona' },
-  en:{ label:'Where we are', p:'08037 Barcelona, in the Dreta de l’Eixample, on the corner of Carrer de Girona. We meet clients at our office and work with companies across Barcelona, Mataró and the Maresme.', go:'Get directions', aria:'Map of the Polar office on Carrer de Mallorca at Carrer de Girona, Barcelona' }
+  es:{ label:'Dónde estamos', k:'Barcelona · Dreta de l’Eixample', p:'Nuestra oficina está en la esquina de Mallorca con Girona. Aquí recibimos a los clientes, y desde aquí trabajamos con empresas de Barcelona, Mataró y todo el Maresme.', go:'Cómo llegar', wa:'Quedamos por WhatsApp', f:[['Código postal','08037 Barcelona'],['Esquina','Carrer de Girona'],['Trabajamos en','Barcelona y Maresme']], alt:'Oficina de Polar Consulting Group en Carrer de Mallorca 312, Barcelona', aria:'Plano de la oficina de Polar en Carrer de Mallorca con Carrer de Girona, Barcelona' },
+  ca:{ label:'On som', k:'Barcelona · Dreta de l’Eixample', p:'La nostra oficina és a la cantonada de Mallorca amb Girona. Aquí rebem els clients, i des d’aquí treballem amb empreses de Barcelona, Mataró i tot el Maresme.', go:'Com arribar-hi', wa:'Quedem per WhatsApp', f:[['Codi postal','08037 Barcelona'],['Cantonada','Carrer de Girona'],['Treballem a','Barcelona i Maresme']], alt:'Oficina de Polar Consulting Group al carrer de Mallorca 312, Barcelona', aria:'Plànol de l’oficina de Polar al carrer de Mallorca amb el carrer de Girona, Barcelona' },
+  en:{ label:'Where we are', k:'Barcelona · Dreta de l’Eixample', p:'Our office sits on the corner of Mallorca and Girona. We meet clients here, and from here we work with companies across Barcelona, Mataró and the Maresme.', go:'Get directions', wa:'Meet us on WhatsApp', f:[['Postcode','08037 Barcelona'],['Corner of','Carrer de Girona'],['We work in','Barcelona & Maresme']], alt:'Polar Consulting Group office at Carrer de Mallorca 312, Barcelona', aria:'Map of the Polar office on Carrer de Mallorca at Carrer de Girona, Barcelona' }
 };
 function placeMap(lang){
   const xs=[60,160,260], ys=[50,115,180], st=14, ch=12, ex=[-60].concat(xs,[380]), ey=[-60].concat(ys,[290]);
@@ -393,8 +393,12 @@ function placeMap(lang){
 }
 function placeSection(lang){
   const T2 = PLACE_TXT[lang];
-  return '<section id="donde"><div class="wrap"><h2 class="label" data-in>'+T2.label+'</h2><div class="prose" data-in>'+placeMap(lang)+
-    '<h3>'+ADDR.street+'</h3><p>'+T2.p+'</p><p><a href="'+MAPS_URL+'" target="_blank" rel="noopener">'+T2.go+' ↗</a></p></div></div></section>\n';
+  return '<section id="donde" class="place"><div class="wrap"><h2 class="label" data-in>'+T2.label+'</h2><div class="place-grid">'+
+    '<div class="place-txt" data-in><p class="place-k">'+T2.k+'</p><h3 class="place-h">Carrer de<br>Mallorca, 312</h3><p class="place-p">'+T2.p+'</p>'+
+    '<dl class="place-facts">'+T2.f.map(f=>'<div><dt>'+f[0]+'</dt><dd>'+f[1]+'</dd></div>').join('')+'</dl>'+
+    '<div class="place-cta"><a href="'+MAPS_URL+'" class="btn btn-ink" target="_blank" rel="noopener">'+T2.go+' ↗</a><a href="https://wa.me/'+WA+'" class="btn btn-line" target="_blank" rel="noopener">'+WAICON+' '+T2.wa+'</a></div></div>'+
+    '<figure class="place-media" data-in style="--d:.1s"><img src="/oficina-mallorca-312.jpg" alt="'+T2.alt+'" width="1448" height="1086" loading="lazy" decoding="async"><div class="place-map">'+placeMap(lang)+'</div></figure>'+
+    '</div></div></section>\n';
 }
 function ilLines(x, y, lines, size, fill, lh){ return lines.map((l,i)=>'<text x="'+x+'" y="'+(y+i*lh)+'" font-size="'+size+'" fill="'+fill+'">'+l+'</text>').join(''); }
 const HOW_WA = [
