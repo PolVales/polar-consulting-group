@@ -563,6 +563,7 @@ const SERVICES = [
     faq:[["¿Qué CRM recomendáis?","Depende de cómo vende tu empresa, de los sistemas que ya usas y de quién lo va a usar cada día. Trabajamos con los CRM más extendidos y elegimos contigo el que encaja, sin compromiso con ningún fabricante. Si ya tienes uno, normalmente lo aprovechamos."],["¿Qué pasa con los datos que tenemos en Excel o en otro programa?","Se migran y se limpian: duplicados, contactos sin empresa, campos vacíos. Es una parte del proyecto que conviene hacer bien desde el principio, porque un CRM con datos sucios deja de usarse en pocas semanas."],["¿Cómo conseguís que el equipo lo use?","Reduciendo lo que hay que teclear a mano. Los leads de la web, WhatsApp y la publicidad entran solos, las tareas de seguimiento se crean automáticamente y cada comercial ve solo lo que necesita. Además formamos al equipo con sus propios casos."],["¿Cuánto dura la implantación?","La implantación está en marcha en 3 o 4 semanas para la mayoría de empresas. Si hay integración con el ERP o mucho histórico que migrar, lo planificamos por fases para que el equipo empiece a usarlo cuanto antes."]],
     includes:['Diagnóstico de los procesos comerciales','Configuración del embudo, los campos y los permisos','Migración y limpieza de datos','Integración con web, formularios, WhatsApp y publicidad','Automatizaciones de seguimiento y tareas','Cuadros de mando y formación al equipo'] },
   { file:'captacion-leads.html', short:'Captación de leads', row:0, how:HOW_LEADS,
+    guide:['por-que-se-pierden-los-leads.html','Por qué se pierden los leads que llegan por la web: los cinco sitios donde se escapa un cliente y cómo evitarlo →'],
     title:'Captación de leads para empresas | Polar Consulting Group',
     desc:'Diseñamos y gestionamos la captación de tu empresa: campañas de pago, páginas de aterrizaje, seguimiento de cada lead y medición del retorno.',
     h1:['Más leads.','Y mejor medidos.'],
@@ -975,7 +976,154 @@ const ARTICLES = [
          ['Quant es triga a tenir el WhatsApp automatitzat?','Un projecte d’automatització de WhatsApp està en marxa en 3 o 4 setmanes: verificació del número, configuració de l’assistent, connexió amb el CRM i proves amb l’equip.']]
   }
 ];
-const GUIDE_LINKS = { es:[['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp en una empresa'],['crm-empresas-industriales.html','CRM para empresas industriales: cómo elegir']], ca:[['cuanto-cuesta-automatizar-whatsapp-ca.html','Quant costa automatitzar WhatsApp en una empresa'],['crm-empresas-industriales-ca.html','CRM per a empreses industrials: com triar']] };
+// Ilustraciones de la guía «Por qué se pierden los leads que llegan por la web» (es + ca)
+function howLeadsLost(lang){
+  const ca = lang==='ca';
+  const L = ca ? {
+    t1:'Resposta al mateix minut', p1:'Cada consulta rep una resposta útil quan arriba, també a la nit i el cap de setmana.',
+    c1:'Safata d’entrada', r1:[['Formulari web','divendres 19:42'],['WhatsApp','dissabte 11:05'],['Correu','diumenge 22:18']], ok:'Resposta enviada',
+    a1:'Safata amb consultes del formulari, WhatsApp i correu, totes respostes al moment',
+    t2:'Cada contacte té responsable', p2:'La consulta arriba a la persona que toca, amb les dades, i ella rep l’avís al moment.',
+    c2:['Consulta nova',['Comercial zona','Exportació','Postvenda'],'Avís al moment'],
+    a2:'Una consulta nova s’assigna a un comercial, que rep un avís',
+    t3:'Seguiment que no depèn de la memòria', p3:'Després del pressupost, el sistema recorda, escriu i crea la tasca. Si el client respon, s’atura.',
+    c3:['Pressupost enviat',[['Dia 0','Pressupost enviat'],['Dia 3','Recordatori automàtic'],['Dia 7','Tasca: trucar']],'Si respon, s’atura'],
+    a3:'Línia de temps del seguiment: pressupost, recordatori automàtic i trucada',
+    t4:'Saber d’on ve cada venda', p4:'Cada contacte guarda el seu origen fins a la venda: saps quin canal paga i quin s’ha de parar.',
+    c4:['Origen de cada venda',['Google','Xarxes socials','WhatsApp','Recomanació'],'Mesurat'],
+    a4:'Quadre amb l’origen de cada venda per canal'
+  } : {
+    t1:'Respuesta en el mismo minuto', p1:'Cada consulta recibe una respuesta útil cuando llega, también de noche y en fin de semana.',
+    c1:'Bandeja de entrada', r1:[['Formulario web','viernes 19:42'],['WhatsApp','sábado 11:05'],['Email','domingo 22:18']], ok:'Respuesta enviada',
+    a1:'Bandeja con consultas del formulario, WhatsApp y email, todas respondidas al momento',
+    t2:'Cada contacto tiene responsable', p2:'La consulta llega a la persona que toca, con los datos, y ella recibe el aviso al momento.',
+    c2:['Consulta nueva',['Comercial zona','Exportación','Posventa'],'Aviso al momento'],
+    a2:'Una consulta nueva se asigna a un comercial, que recibe un aviso',
+    t3:'Seguimiento que no depende de la memoria', p3:'Tras el presupuesto, el sistema recuerda, escribe y crea la tarea. Si el cliente responde, se para.',
+    c3:['Presupuesto enviado',[['Día 0','Presupuesto enviado'],['Día 3','Recordatorio automático'],['Día 7','Tarea: llamar']],'Si responde, se para'],
+    a3:'Línea de tiempo del seguimiento: presupuesto, recordatorio automático y llamada',
+    t4:'Saber de dónde viene cada venta', p4:'Cada contacto guarda su origen hasta la venta: sabes qué canal paga y cuál hay que parar.',
+    c4:['Origen de cada venta',['Google','Redes sociales','WhatsApp','Recomendación'],'Medido'],
+    a4:'Cuadro con el origen de cada venta por canal'
+  };
+  return [
+    [L.t1, L.p1, ilSvg(L.a1,
+      ilCard(26,22,268,186,L.c1)+
+      L.r1.map((r,i)=>{const y=58+i*46;return '<rect x="40" y="'+y+'" width="240" height="36" rx="8" fill="'+IL.soft+'"/>'+
+        '<text x="52" y="'+(y+15)+'" font-size="10" font-weight="700" fill="'+IL.ink+'">'+r[0]+'</text>'+
+        '<text x="52" y="'+(y+28)+'" font-size="9" fill="'+IL.muted+'">'+r[1]+'</text>'+
+        ilCheck(164,y+18)+'<text x="176" y="'+(y+21)+'" font-size="9" font-weight="700" fill="'+IL.ink+'">'+L.ok+'</text>';}).join(''))],
+    [L.t2, L.p2, ilSvg(L.a2,
+      '<rect x="26" y="74" width="104" height="82" rx="12" fill="'+IL.paper+'" stroke="'+IL.ink+'" stroke-width="2"/>'+
+      '<text x="40" y="98" font-size="10" font-weight="700" fill="'+IL.ink+'">'+L.c2[0]+'</text>'+ilBar(40,110,74)+ilBar(40,124,56)+ilBar(40,138,66)+
+      L.c2[1].map((x,i)=>{const y=32+i*70, on=i===0;return '<path d="M130 115 C150 115 150 '+(y+17)+' 170 '+(y+17)+'" stroke="'+(on?IL.ink:IL.dim)+'" stroke-width="'+(on?2:1.5)+'" fill="none"'+(on?'':' stroke-dasharray="4 4"')+'/>'+
+        '<rect x="170" y="'+y+'" width="124" height="34" rx="10" fill="'+(on?IL.ink:IL.paper)+'"'+(on?'':' stroke="'+IL.ink+'" stroke-opacity=".25"')+'/>'+
+        '<circle cx="188" cy="'+(y+17)+'" r="7" fill="'+(on?IL.y:IL.dim)+'"/>'+
+        '<text x="202" y="'+(y+21)+'" font-size="10" font-weight="700" fill="'+(on?IL.paper:IL.muted)+'">'+x+'</text>';}).join('')+
+      ilPill(170,74,124,L.c2[2],IL.y,IL.ink))],
+    [L.t3, L.p3, ilSvg(L.a3,
+      ilCard(26,22,268,186,L.c3[0])+
+      '<path d="M54 64v100" stroke="'+IL.ink+'" stroke-opacity=".2" stroke-width="2"/>'+
+      L.c3[1].map((r,i)=>{const y=64+i*44, last=i===2;return (last?'<circle cx="54" cy="'+y+'" r="8" fill="'+IL.y+'" stroke="'+IL.ink+'" stroke-width="1.5"/>':ilCheck(54,y))+
+        '<text x="72" y="'+(y-2)+'" font-size="9" fill="'+IL.muted+'">'+r[0]+'</text>'+
+        '<text x="72" y="'+(y+11)+'" font-size="11" font-weight="700" fill="'+IL.ink+'">'+r[1]+'</text>';}).join('')+
+      '<rect x="72" y="178" width="140" height="20" rx="10" fill="'+IL.soft+'"/><text x="142" y="192" font-size="9" font-weight="700" text-anchor="middle" fill="'+IL.ink+'">'+L.c3[2]+'</text>')],
+    [L.t4, L.p4, ilSvg(L.a4,
+      ilCard(26,22,268,186,L.c4[0])+
+      L.c4[1].map((x,i)=>{const y=60+i*36;return '<text x="42" y="'+(y+10)+'" font-size="10" font-weight="600" fill="'+IL.ink+'">'+x+'</text>'+
+        ilBar(42,y+16,[150,110,130,80][i],i===0?IL.ink:IL.dim);}).join('')+
+      ilPill(214,34,64,L.c4[2],IL.y,IL.ink))]
+  ];
+}
+const ART_LEADS_ALTS = [['es','por-que-se-pierden-los-leads.html'],['ca','por-que-se-pierden-los-leads-ca.html']];
+const ARTICLE_LEADS = [
+  { lang:'es', file:'por-que-se-pierden-los-leads.html', alts:ART_LEADS_ALTS, crumb:'Guías', date:'2026-12-14', dateText:'14 de diciembre de 2026', how:howLeadsLost('es'), l_how:'Cómo evitarlo, en cuatro pasos',
+    title:'Por qué se pierden los leads que llegan por la web (y cómo evitarlo) | Polar Consulting Group',
+    desc:'Los cinco sitios donde una empresa pierde los contactos que ya le han escrito: el buzón compartido, la respuesta tardía, el formulario, el presupuesto sin seguimiento y la falta de medición. Y cómo arreglarlo.',
+    h1:['Por qué se pierden los leads','que llegan por la web.'],
+    lead:'Muchas empresas creen que necesitan más contactos cuando el problema está en los que ya tienen. Esta guía explica dónde se pierde un cliente que ya ha escrito, cómo comprobarlo en tu empresa en un cuarto de hora y qué cambiar para que no vuelva a pasar.',
+    l_faq:'Preguntas frecuentes',
+    body:
+'<h2>El cliente más barato es el que ya te ha escrito</h2>'+
+'<p>Conseguir que alguien rellene un formulario, escriba al WhatsApp o mande un email cuesta dinero: anuncios, ferias, la web, el trabajo de años en la marca. Cuando ese contacto no recibe respuesta a tiempo, o recibe una y nadie vuelve a escribirle, todo ese esfuerzo se pierde sin hacer ruido. No aparece en ningún informe, porque nadie apunta lo que no se cierra.</p>'+
+'<p>Por eso, antes de invertir más en captar, conviene mirar qué pasa con lo que ya entra. Casi siempre hay fugas en los mismos cinco sitios.</p>'+
+'<h2>Los cinco sitios donde se pierde un lead</h2>'+
+'<h3>1. El buzón que es de todos y de nadie</h3>'+
+'<p>El formulario de la web envía un email a info@ o a contacto@, que leen tres o cuatro personas. Cada una piensa que otra lo ha contestado. Los lunes se revisa con calma, el resto de la semana según el trabajo que haya. Cuando por fin alguien responde, no queda registrado quién lo hizo ni qué se dijo.</p>'+
+'<h3>2. La respuesta que llega al día siguiente</h3>'+
+'<p>Quien busca un proveedor, una residencia, un coche o una reparación no suele preguntar a una sola empresa: pregunta a varias el mismo día y avanza con la primera que le da una respuesta útil. Una consulta que llega un viernes a las siete de la tarde y se contesta el lunes a media mañana compite en desventaja. No hace falta que la respuesta sea el presupuesto final; basta con que sea útil y diga qué pasa a continuación.</p>'+
+'<h3>3. El formulario que no dice qué pasará</h3>'+
+'<p>“Un asesor contactará contigo lo antes posible” no dice cuándo ni cómo. El cliente no sabe si esperar una llamada, un email o nada, y sigue buscando. Un formulario genérico para todo (clientes, proveedores, currículums, distribuidores) además obliga a alguien a leer cada mensaje, decidir a quién va y reenviarlo a mano.</p>'+
+'<h3>4. El presupuesto enviado y olvidado</h3>'+
+'<p>Es la fuga más cara, porque llega al final, cuando el cliente ya ha mostrado interés. Se envía el presupuesto y se espera. Si el cliente no responde, el seguimiento depende de que el comercial se acuerde entre todo lo demás. Muchas veces el cliente no ha dicho que no: simplemente se le ha pasado y nadie se lo ha recordado.</p>'+
+'<h3>5. Nadie sabe cuántos entraron ni de dónde</h3>'+
+'<p>Si preguntas cuántos contactos llegaron por la web el mes pasado, cuántos se convirtieron en cliente y qué canal trajo a cada uno, la respuesta suele ser una estimación. Sin ese dato no se puede saber qué campaña paga y cuál hay que parar, ni detectar a tiempo que se está perdiendo una parte de los contactos.</p>'+
+'<h2>Una prueba de quince minutos</h2>'+
+'<p>No hace falta una auditoría para saber si tu empresa tiene estas fugas. Prueba esto:</p>'+
+'<ol><li>Rellena tu propio formulario de contacto un viernes por la tarde, con otro nombre, y anota cuándo y cómo te responden.</li>'+
+'<li>Escribe al WhatsApp de la empresa fuera del horario de oficina y mira qué recibe el cliente.</li>'+
+'<li>Pide la lista de presupuestos enviados el último mes sin respuesta y pregunta a quién le tocaba hacer el seguimiento.</li>'+
+'<li>Pregunta cuántos contactos entraron por la web ese mes y cuántos son hoy clientes.</li></ol>'+
+'<p>Si alguna respuesta es “depende”, “no lo sé” o “eso lo lleva cada uno”, ahí hay clientes que se están yendo.</p>'+
+'<h2>Cómo se arregla</h2>'+
+'<p>La solución no es contratar a más gente para vigilar el buzón. Es que el sistema haga lo repetitivo y deje a las personas lo que necesita criterio:</p>'+
+'<ul><li><strong>Respuesta inmediata en todos los canales.</strong> Formulario, WhatsApp y email reciben al momento una respuesta útil: qué ha recibido la empresa, qué pasa ahora y, si encaja, una propuesta de llamada o de cita. Con un asistente de IA bien entrenado se pueden resolver además las preguntas habituales (horarios, disponibilidad, plazos) sin esperar a nadie.</li>'+
+'<li><strong>Un responsable para cada contacto.</strong> Cada consulta se clasifica (cliente nuevo, distribuidor, posventa, exportación) y llega a la persona que toca, que recibe el aviso en el móvil. El resto deja de leer lo que no le corresponde.</li>'+
+'<li><strong>Seguimiento automático.</strong> Después de cada presupuesto se programan los recordatorios y la tarea de llamar. Si el cliente responde, la secuencia se para. Nadie tiene que acordarse.</li>'+
+'<li><strong>Todo en un CRM, con su origen.</strong> Cada contacto guarda de dónde vino y en qué punto está. Así se sabe cuánto cuesta cada cliente y qué canal funciona.</li></ul>'+
+'<h2>Lo que no hace falta</h2>'+
+'<p>No hace falta rehacer la web, cambiar de ERP ni implantar un CRM enorme. En la mayoría de empresas basta con conectar lo que ya existe (el formulario, el WhatsApp, el email y, si lo hay, el CRM) y añadir las reglas de respuesta, asignación y seguimiento. Si todavía no tenéis CRM, lee antes <a href="/crm-empresas-industriales.html">cómo elegir un CRM</a>; si la mayoría de consultas os llegan por WhatsApp, mira <a href="/cuanto-cuesta-automatizar-whatsapp.html">cuánto cuesta automatizar WhatsApp</a>.</p>'+
+'<h2>Cómo lo hacemos en Polar</h2>'+
+'<p>Somos un equipo de marketing, ventas y tecnología que viene de hacer crecer un grupo de clínicas de 3 a más de 50 centros, donde cada consulta sin respuesta era un paciente que se iba a otro sitio. Empezamos por mirar dónde se pierden hoy los contactos de tu empresa y arreglamos primero la fuga más cara. Lo planteamos como un proyecto cerrado, desde 5.000 €, en marcha en 3 o 4 semanas. Tienes el detalle en <a href="/captacion-leads.html">captación de leads</a>, <a href="/automatizacion-whatsapp.html">automatización de WhatsApp</a> e <a href="/implantacion-crm.html">implantación de CRM</a>. Si tu empresa está en Mataró o el Maresme, mira también <a href="/consultoria-ia-mataro.html">cómo trabajamos con empresas del Maresme</a>.</p>',
+    faq:[['¿Cuánto tiempo es razonable para responder a un lead de la web?','Lo antes posible y, como mínimo, el mismo día. Si el equipo no puede responder en ese plazo, una respuesta automática útil (qué se ha recibido, qué pasará y cuándo) evita que el cliente siga buscando mientras tanto.'],
+         ['¿Una respuesta automática no queda fría?','Depende de lo que diga. “Hemos recibido tu mensaje” no ayuda; una respuesta que resuelve la pregunta habitual o propone una hora para llamar, sí. Lo delicado siempre pasa a una persona.'],
+         ['¿Hace falta un CRM para no perder leads?','Para medir y hacer seguimiento de forma fiable, sí, aunque puede ser sencillo. Lo importante es que los contactos entren solos y que las tareas de seguimiento se creen sin que nadie tenga que teclearlas.']]
+  },
+  { lang:'ca', file:'por-que-se-pierden-los-leads-ca.html', alts:ART_LEADS_ALTS, crumb:'Guies', date:'2026-12-14', dateText:'14 de desembre de 2026', how:howLeadsLost('ca'), l_how:'Com evitar-ho, en quatre passos',
+    title:'Per què es perden els leads que arriben pel web (i com evitar-ho) | Polar Consulting Group',
+    desc:'Els cinc llocs on una empresa perd els contactes que ja li han escrit: la bústia compartida, la resposta tardana, el formulari, el pressupost sense seguiment i la manca de mesura. I com arreglar-ho.',
+    h1:['Per què es perden els leads','que arriben pel web.'],
+    lead:'Moltes empreses creuen que necessiten més contactes quan el problema és als que ja tenen. Aquesta guia explica on es perd un client que ja ha escrit, com comprovar-ho a la teva empresa en un quart d’hora i què canviar perquè no torni a passar.',
+    l_faq:'Preguntes freqüents',
+    body:
+'<h2>El client més barat és el que ja t’ha escrit</h2>'+
+'<p>Aconseguir que algú ompli un formulari, escrigui al WhatsApp o enviï un correu costa diners: anuncis, fires, el web, la feina d’anys en la marca. Quan aquest contacte no rep resposta a temps, o en rep una i ningú li torna a escriure, tot aquest esforç es perd sense fer soroll. No apareix en cap informe, perquè ningú apunta el que no es tanca.</p>'+
+'<p>Per això, abans d’invertir més a captar, convé mirar què passa amb el que ja entra. Gairebé sempre hi ha fuites als mateixos cinc llocs.</p>'+
+'<h2>Els cinc llocs on es perd un lead</h2>'+
+'<h3>1. La bústia que és de tothom i de ningú</h3>'+
+'<p>El formulari del web envia un correu a info@ o a contacte@, que llegeixen tres o quatre persones. Cadascuna pensa que una altra l’ha contestat. Els dilluns es revisa amb calma, la resta de la setmana segons la feina que hi hagi. Quan finalment algú respon, no queda registrat qui ho ha fet ni què s’ha dit.</p>'+
+'<h3>2. La resposta que arriba l’endemà</h3>'+
+'<p>Qui busca un proveïdor, una residència, un cotxe o una reparació no sol preguntar a una sola empresa: en pregunta a diverses el mateix dia i avança amb la primera que li dona una resposta útil. Una consulta que arriba un divendres a les set de la tarda i es contesta el dilluns a mig matí competeix en desavantatge. No cal que la resposta sigui el pressupost final; n’hi ha prou que sigui útil i que digui què passa a continuació.</p>'+
+'<h3>3. El formulari que no diu què passarà</h3>'+
+'<p>“Un assessor es posarà en contacte amb tu tan aviat com sigui possible” no diu quan ni com. El client no sap si ha d’esperar una trucada, un correu o res, i continua buscant. Un formulari genèric per a tot (clients, proveïdors, currículums, distribuïdors) a més obliga algú a llegir cada missatge, decidir a qui va i reenviar-lo a mà.</p>'+
+'<h3>4. El pressupost enviat i oblidat</h3>'+
+'<p>És la fuita més cara, perquè arriba al final, quan el client ja ha mostrat interès. S’envia el pressupost i s’espera. Si el client no respon, el seguiment depèn que el comercial se’n recordi enmig de tota la resta. Moltes vegades el client no ha dit que no: simplement se li ha passat i ningú li ho ha recordat.</p>'+
+'<h3>5. Ningú sap quants n’han entrat ni d’on</h3>'+
+'<p>Si preguntes quants contactes van arribar pel web el mes passat, quants s’han convertit en clients i quin canal va portar cadascun, la resposta sol ser una estimació. Sense aquesta dada no es pot saber quina campanya paga i quina s’ha d’aturar, ni detectar a temps que s’està perdent una part dels contactes.</p>'+
+'<h2>Una prova de quinze minuts</h2>'+
+'<p>No cal una auditoria per saber si la teva empresa té aquestes fuites. Prova això:</p>'+
+'<ol><li>Omple el teu propi formulari de contacte un divendres a la tarda, amb un altre nom, i apunta quan i com et responen.</li>'+
+'<li>Escriu al WhatsApp de l’empresa fora de l’horari d’oficina i mira què rep el client.</li>'+
+'<li>Demana la llista de pressupostos enviats l’últim mes sense resposta i pregunta a qui li tocava fer el seguiment.</li>'+
+'<li>Pregunta quants contactes van entrar pel web aquell mes i quants són avui clients.</li></ol>'+
+'<p>Si alguna resposta és “depèn”, “no ho sé” o “això ho porta cadascú”, aquí hi ha clients que se’n van.</p>'+
+'<h2>Com s’arregla</h2>'+
+'<p>La solució no és contractar més gent per vigilar la bústia. És que el sistema faci la feina repetitiva i deixi a les persones el que necessita criteri:</p>'+
+'<ul><li><strong>Resposta immediata a tots els canals.</strong> Formulari, WhatsApp i correu reben al moment una resposta útil: què ha rebut l’empresa, què passa ara i, si encaixa, una proposta de trucada o de cita. Amb un assistent d’IA ben entrenat també es poden resoldre les preguntes habituals (horaris, disponibilitat, terminis) sense esperar ningú.</li>'+
+'<li><strong>Un responsable per a cada contacte.</strong> Cada consulta es classifica (client nou, distribuïdor, postvenda, exportació) i arriba a la persona que toca, que rep l’avís al mòbil. La resta deixa de llegir el que no li correspon.</li>'+
+'<li><strong>Seguiment automàtic.</strong> Després de cada pressupost es programen els recordatoris i la tasca de trucar. Si el client respon, la seqüència s’atura. Ningú no se n’ha de recordar.</li>'+
+'<li><strong>Tot en un CRM, amb el seu origen.</strong> Cada contacte guarda d’on va venir i en quin punt és. Així se sap quant costa cada client i quin canal funciona.</li></ul>'+
+'<h2>El que no cal</h2>'+
+'<p>No cal refer el web, canviar d’ERP ni implantar un CRM enorme. A la majoria d’empreses n’hi ha prou de connectar el que ja existeix (el formulari, el WhatsApp, el correu i, si n’hi ha, el CRM) i afegir-hi les regles de resposta, assignació i seguiment. Si encara no teniu CRM, llegiu abans <a href="/crm-empresas-industriales-ca.html">com triar un CRM</a>; si la majoria de consultes us arriben per WhatsApp, mireu <a href="/cuanto-cuesta-automatizar-whatsapp-ca.html">quant costa automatitzar WhatsApp</a>.</p>'+
+'<h2>Com ho fem a Polar</h2>'+
+'<p>Som un equip de màrqueting, vendes i tecnologia que ve de fer créixer un grup de clíniques de 3 a més de 50 centres, on cada consulta sense resposta era un pacient que se n’anava a un altre lloc. Comencem per mirar on es perden avui els contactes de la teva empresa i arreglem primer la fuita més cara. Ho plantegem com un projecte tancat, des de 5.000 €, en marxa en 3 o 4 setmanes. Tens el detall a <a href="/captacion-leads.html">captació de leads</a>, <a href="/automatizacion-whatsapp.html">automatització de WhatsApp</a> i <a href="/implantacion-crm.html">implantació de CRM</a> (en castellà). Si la teva empresa és a Mataró o al Maresme, mira també <a href="/consultoria-ia-mataro-ca.html">com treballem amb empreses del Maresme</a>.</p>',
+    faq:[['Quant temps és raonable per respondre un lead del web?','Com més aviat millor i, com a mínim, el mateix dia. Si l’equip no pot respondre en aquest termini, una resposta automàtica útil (què s’ha rebut, què passarà i quan) evita que el client continuï buscant mentrestant.'],
+         ['Una resposta automàtica no queda freda?','Depèn del que digui. “Hem rebut el teu missatge” no ajuda; una resposta que resol la pregunta habitual o proposa una hora per trucar, sí. El que és delicat sempre passa a una persona.'],
+         ['Cal un CRM per no perdre leads?','Per mesurar i fer el seguiment de manera fiable, sí, encara que pot ser senzill. L’important és que els contactes entrin sols i que les tasques de seguiment es creïn sense que ningú les hagi de teclejar.']]
+  }
+];
+ARTICLES.push(...ARTICLE_LEADS);
+const GUIDE_LINKS = { es:[['por-que-se-pierden-los-leads.html','Por qué se pierden los leads que llegan por la web'],['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp en una empresa'],['crm-empresas-industriales.html','CRM para empresas industriales: cómo elegir']], ca:[['por-que-se-pierden-los-leads-ca.html','Per què es perden els leads que arriben pel web'],['cuanto-cuesta-automatizar-whatsapp-ca.html','Quant costa automatitzar WhatsApp en una empresa'],['crm-empresas-industriales-ca.html','CRM per a empreses industrials: com triar']] };
 function articlePage(A){
   const t = T[A.lang], pad = i => '0'+(i+1), home = A.lang==='ca' ? '/ca.html' : '/', local = LOCAL_LINK[A.lang];
   const body = '<header class="hero page-hero" id="top"><div class="wrap"><p class="label"><a href="'+home+'">Polar</a> / '+A.crumb+'</p>'+

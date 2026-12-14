@@ -93,4 +93,20 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://polarconsultinggroup.com/por-que-se-pierden-los-leads.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://polarconsultinggroup.com/por-que-se-pierden-los-leads.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://polarconsultinggroup.com/por-que-se-pierden-los-leads-ca.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://polarconsultinggroup.com/por-que-se-pierden-los-leads-ca.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://polarconsultinggroup.com/por-que-se-pierden-los-leads.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://polarconsultinggroup.com/por-que-se-pierden-los-leads-ca.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
