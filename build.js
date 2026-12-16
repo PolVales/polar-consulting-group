@@ -737,13 +737,72 @@ function howWaCost(lang){
         ilPill(214,y+2,64,last?L.c4[3]:L.c4[2],last?IL.y:IL.soft,IL.ink);}).join(''))]
   ];
 }
+// Ilustraciones de la guía «CRM industrial» (es + ca)
+function howCrmIndustrial(lang){
+  const ca = lang==='ca';
+  const L = ca ? {
+    t1:'L’ERP i el CRM parlen entre ells', p1:'Clients, tarifes, comandes i factures se sincronitzen sols. Ningú tecleja dues vegades.',
+    c1:['ERP',['Clients','Tarifes','Comandes','Factures'],'CRM',['Comptes','Ofertes','Visites','Avisos']], a1:'L’ERP i el CRM sincronitzen clients, tarifes, comandes i factures en tots dos sentits',
+    t2:'Cada oferta, amb el seu seguiment', p2:'Versions, preu especial i validesa en un sol lloc. Si una oferta s’encalla, el comercial rep l’avís.',
+    c2:'Oferta · v3', r2:[['Versió 1','enviada'],['Versió 2','preu especial'],['Versió 3','pendent de resposta']], w2:'Avís: 7 dies sense resposta',
+    a2:'Oferta amb tres versions i un avís al comercial quan fa dies que no té resposta',
+    t3:'Un compte, totes les persones', p3:'Compres, qualitat, enginyeria i direcció del mateix client, amb l’historial de cadascú en una vista.',
+    c3:['Client industrial',['Compres','Qualitat','Enginyeria','Direcció']], a3:'Un compte de client agrupa les persones de compres, qualitat, enginyeria i direcció',
+    t4:'Avís quan un client compra menys', p4:'El CRM creua les comandes de l’ERP i avisa abans que un client important se’n vagi.',
+    c4:['Freqüència de compra','Client en risc','Trucar aquesta setmana'], a4:'Gràfic de comandes d’un client que baixen i avís de client en risc'
+  } : {
+    t1:'El ERP y el CRM hablan entre sí', p1:'Clientes, tarifas, pedidos y facturas se sincronizan solos. Nadie teclea dos veces.',
+    c1:['ERP',['Clientes','Tarifas','Pedidos','Facturas'],'CRM',['Cuentas','Ofertas','Visitas','Avisos']], a1:'El ERP y el CRM sincronizan clientes, tarifas, pedidos y facturas en los dos sentidos',
+    t2:'Cada oferta, con su seguimiento', p2:'Versiones, precio especial y validez en un solo sitio. Si una oferta se atasca, el comercial recibe el aviso.',
+    c2:'Oferta · v3', r2:[['Versión 1','enviada'],['Versión 2','precio especial'],['Versión 3','pendiente de respuesta']], w2:'Aviso: 7 días sin respuesta',
+    a2:'Oferta con tres versiones y un aviso al comercial cuando lleva días sin respuesta',
+    t3:'Una cuenta, todas las personas', p3:'Compras, calidad, ingeniería y dirección del mismo cliente, con el historial de cada uno en una vista.',
+    c3:['Cliente industrial',['Compras','Calidad','Ingeniería','Dirección']], a3:'Una cuenta de cliente agrupa a las personas de compras, calidad, ingeniería y dirección',
+    t4:'Aviso cuando un cliente compra menos', p4:'El CRM cruza los pedidos del ERP y avisa antes de que un cliente importante se vaya.',
+    c4:['Frecuencia de compra','Cliente en riesgo','Llamar esta semana'], a4:'Gráfico de pedidos de un cliente que bajan y aviso de cliente en riesgo'
+  };
+  return [
+    [L.t1, L.p1, ilSvg(L.a1,
+      ilCard(20,26,108,178,L.c1[0])+L.c1[1].map((x,i)=>'<rect x="32" y="'+(66+i*32)+'" width="84" height="22" rx="6" fill="'+IL.soft+'"/><text x="42" y="'+(81+i*32)+'" font-size="9.5" font-weight="600" fill="'+IL.ink+'">'+x+'</text>').join('')+
+      ilCard(192,26,108,178,L.c1[2])+L.c1[3].map((x,i)=>'<rect x="204" y="'+(66+i*32)+'" width="84" height="22" rx="6" fill="'+(i===1?IL.y:IL.soft)+'"/><text x="214" y="'+(81+i*32)+'" font-size="9.5" font-weight="600" fill="'+IL.ink+'">'+x+'</text>').join('')+
+      '<path d="M134 100h50" stroke="'+IL.ink+'" stroke-width="2"/><path d="M178 94l7 6-7 6" stroke="'+IL.ink+'" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<path d="M186 132h-50" stroke="'+IL.ink+'" stroke-width="2"/><path d="M142 126l-7 6 7 6" stroke="'+IL.ink+'" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<circle cx="160" cy="116" r="10" fill="'+IL.paper+'" stroke="'+IL.ink+'" stroke-width="1.5"/><path d="M155 116a5 5 0 0 1 9-3M165 116a5 5 0 0 1-9 3" stroke="'+IL.ink+'" stroke-width="1.5" fill="none" stroke-linecap="round"/>')],
+    [L.t2, L.p2, ilSvg(L.a2,
+      ilCard(26,22,268,186,L.c2)+
+      L.r2.map((r,i)=>{const y=52+i*38, last=i===2;return '<rect x="40" y="'+y+'" width="240" height="30" rx="8" fill="'+(last?IL.paper:IL.soft)+'"'+(last?' stroke="'+IL.ink+'" stroke-width="1.5"':'')+'/>'+
+        (last?'<circle cx="56" cy="'+(y+15)+'" r="7" fill="'+IL.y+'" stroke="'+IL.ink+'" stroke-width="1.5"/>':ilCheck(56,y+15))+
+        '<text x="72" y="'+(y+19)+'" font-size="10" font-weight="700" fill="'+IL.ink+'">'+r[0]+'</text>'+
+        '<text x="268" y="'+(y+19)+'" font-size="9" text-anchor="end" fill="'+IL.muted+'">'+r[1]+'</text>';}).join('')+
+      '<rect x="40" y="168" width="240" height="28" rx="10" fill="'+IL.ink+'"/>'+
+      '<path d="M56 189c0-6 2.5-10 6.5-10s6.5 4 6.5 10l2 2.5H54z" fill="'+IL.y+'"/>'+
+      '<text x="80" y="186" font-size="10" font-weight="700" fill="'+IL.paper+'">'+L.w2+'</text>')],
+    [L.t3, L.p3, ilSvg(L.a3,
+      '<rect x="104" y="86" width="112" height="58" rx="12" fill="'+IL.ink+'"/>'+
+      '<rect x="120" y="100" width="22" height="30" rx="3" fill="'+IL.y+'"/><rect x="146" y="108" width="16" height="22" rx="3" fill="'+IL.paper+'" fill-opacity=".85"/>'+
+      '<text x="168" y="112" font-size="9" font-weight="700" fill="'+IL.paper+'">'+L.c3[0].split(' ')[0]+'</text><text x="168" y="125" font-size="9" fill="'+IL.paper+'" fill-opacity=".75">'+L.c3[0].split(' ').slice(1).join(' ')+'</text>'+
+      [[22,26],[198,26],[22,160],[198,160]].map((pos,i)=>{const cx=pos[0]+50, cy=pos[1]+22;
+        return '<path d="M'+cx+' '+(i<2?cy+22:cy-22)+'L'+(i%2?190:130)+' '+(i<2?86:144)+'" stroke="'+IL.ink+'" stroke-opacity=".3" stroke-width="1.5"/>'+
+        '<rect x="'+pos[0]+'" y="'+pos[1]+'" width="100" height="44" rx="10" fill="'+IL.paper+'" stroke="'+IL.ink+'" stroke-width="1.5"/>'+
+        '<circle cx="'+(pos[0]+20)+'" cy="'+(pos[1]+22)+'" r="9" fill="'+IL.dim+'"/>'+
+        '<text x="'+(pos[0]+36)+'" y="'+(pos[1]+19)+'" font-size="9.5" font-weight="700" fill="'+IL.ink+'">'+L.c3[1][i]+'</text>'+ilBar(pos[0]+36,pos[1]+26,50);}).join(''))],
+    [L.t4, L.p4, ilSvg(L.a4,
+      ilCard(26,22,268,186,L.c4[0])+
+      [70,64,72,60,48,38,26].map((h,i)=>{const x=46+i*26;return '<rect x="'+x+'" y="'+(140-h)+'" width="16" height="'+h+'" rx="3" fill="'+(i>3?IL.ink:IL.dim)+'"/>';}).join('')+
+      '<line x1="40" y1="141" x2="230" y2="141" stroke="'+IL.ink+'" stroke-opacity=".2"/>'+
+      '<path d="M230 66L214 108" stroke="'+IL.ink+'" stroke-width="1.5" stroke-dasharray="3 3"/>'+
+      '<rect x="196" y="40" width="86" height="24" rx="12" fill="'+IL.y+'"/><text x="239" y="56" font-size="9" font-weight="700" text-anchor="middle" fill="'+IL.ink+'">'+L.c4[1]+'</text>'+
+      '<rect x="40" y="158" width="240" height="34" rx="10" fill="'+IL.soft+'"/>'+ilCheck(58,175)+
+      '<text x="74" y="179" font-size="10" font-weight="700" fill="'+IL.ink+'">'+L.c4[2]+'</text>')]
+  ];
+}
 const ART_WA_ALTS = [['es','cuanto-cuesta-automatizar-whatsapp.html'],['ca','cuanto-cuesta-automatizar-whatsapp-ca.html']];
 const ART_CRM_ALTS = [['es','crm-empresas-industriales.html'],['ca','crm-empresas-industriales-ca.html']];
 const ARTICLES = [
-  { lang:'es', file:'crm-empresas-industriales.html', alts:ART_CRM_ALTS, crumb:'Guías', date:'2026-12-09', dateText:'9 de diciembre de 2026',
-    title:'CRM para empresas industriales: cómo elegir sin equivocarte | Polar Consulting Group',
-    desc:'Qué debe tener un CRM para una empresa industrial o de distribución: conexión con el ERP, ofertas, cuentas con varios contactos, agentes y postventa. Criterios y preguntas para el proveedor.',
-    h1:['CRM para empresas industriales:','cómo elegir sin equivocarte.'],
+  { lang:'es', file:'crm-empresas-industriales.html', alts:ART_CRM_ALTS, crumb:'Guías', date:'2026-12-09', updated:'2026-12-16', dateText:'9 de diciembre de 2026 · actualizada el 16 de diciembre de 2026', how:howCrmIndustrial('es'), l_how:'Cómo funciona un CRM industrial bien conectado',
+    title:'CRM industrial: cómo elegir el CRM para tu empresa industrial | Polar',
+    desc:'Qué debe tener un CRM industrial: conexión con el ERP, ofertas con versiones, cuentas con varios contactos, agentes y avisos de clientes en riesgo. 8 criterios y preguntas para el proveedor.',
+    h1:['CRM industrial:','cómo elegir sin equivocarte.'],
     lead:'Una empresa industrial no vende como una tienda online. Ciclos largos, ofertas técnicas, pocos clientes que pesan mucho y un ERP que ya manda. Esta guía explica qué pedirle a un CRM en ese contexto y cómo evitar que acabe abandonado.',
     l_faq:'Preguntas frecuentes', l_related:'Sigue leyendo',
     body:
@@ -798,15 +857,16 @@ const ARTICLES = [
 '<li>¿Cuál es el coste total a tres años con implantación, integración y formación incluidas?</li>'+
 '<li>¿Puedo hablar con una empresa industrial que ya lo use?</li></ol>'+
 '<h2>Cómo lo hacemos en Polar</h2>'+
-'<p>Empezamos por el proceso comercial y por el ERP, no por el programa. Con eso proponemos la opción que encaja, la configuramos, la conectamos con el ERP, la web y WhatsApp, migramos los datos limpios y formamos al equipo. Puedes ver el detalle en <a href="/implantacion-crm.html">implantación de CRM para empresas</a>. Si tu empresa está en Mataró o el Maresme, mira también <a href="/consultoria-ia-mataro.html">cómo trabajamos con empresas del Maresme</a>.</p>',
-    faq:[['¿Cuánto tiempo lleva implantar un CRM en una empresa industrial?','Depende sobre todo de la integración con el ERP y del estado de los datos. Lo recomendable es implantarlo por fases: primero cuentas, contactos y ofertas, y después automatizaciones e informes.'],
+'<p>Empezamos por el proceso comercial y por el ERP, no por el programa. Con eso proponemos la opción que encaja, la configuramos, la conectamos con el ERP, la web y WhatsApp, migramos los datos limpios y formamos al equipo. El objetivo no es tener un programa más, sino que ninguna oferta ni ningún cliente se pierda por falta de seguimiento. Lo planteamos como un proyecto cerrado, desde 5.000 €, en marcha en 3 o 4 semanas. Puedes ver el detalle en <a href="/implantacion-crm.html">implantación de CRM para empresas</a>, y si te preocupa lo que pasa antes del CRM, lee <a href="/por-que-se-pierden-los-leads.html">por qué se pierden los leads que llegan por la web</a>. Si tu empresa está en Mataró o el Maresme, mira también <a href="/consultoria-ia-mataro.html">cómo trabajamos con empresas del Maresme</a>.</p>',
+    faq:[['¿Qué es un CRM industrial?','Es un CRM configurado para cómo vende una empresa industrial o de distribución: ciclos largos, ofertas técnicas con varias versiones, clientes con varias plantas y contactos, agentes externos y un ERP que ya tiene clientes, tarifas y pedidos. Puede ser un CRM generalista bien adaptado, el módulo del ERP o un CRM vertical.'],
+         ['¿Cuánto tiempo lleva implantar un CRM en una empresa industrial?','Depende sobre todo de la integración con el ERP y del estado de los datos. Lo recomendable es implantarlo por fases: primero cuentas, contactos y ofertas, y después automatizaciones e informes.'],
          ['¿Puedo usar el módulo CRM de mi ERP en lugar de un CRM aparte?','Sí, y a veces es la mejor opción. Conviene probarlo con los comerciales, sobre todo en el móvil, y comprobar si cubre ofertas, agentes y postventa.'],
          ['¿Qué pasa con los datos que tenemos en Excel?','Se pueden migrar, pero antes hay que limpiarlos: eliminar duplicados, unificar nombres de empresa y descartar contactos que ya no existen.']]
   },
-  { lang:'ca', file:'crm-empresas-industriales-ca.html', alts:ART_CRM_ALTS, crumb:'Guies', date:'2026-12-09', dateText:'9 de desembre de 2026',
-    title:'CRM per a empreses industrials: com triar sense equivocar-se | Polar Consulting Group',
-    desc:'Què ha de tenir un CRM per a una empresa industrial o de distribució: connexió amb l’ERP, ofertes, comptes amb diversos contactes, agents i postvenda. Criteris i preguntes per al proveïdor.',
-    h1:['CRM per a empreses industrials:','com triar sense equivocar-se.'],
+  { lang:'ca', file:'crm-empresas-industriales-ca.html', alts:ART_CRM_ALTS, crumb:'Guies', date:'2026-12-09', updated:'2026-12-16', dateText:'9 de desembre de 2026 · actualitzada el 16 de desembre de 2026', how:howCrmIndustrial('ca'), l_how:'Com funciona un CRM industrial ben connectat',
+    title:'CRM industrial: com triar el CRM per a la teva empresa industrial | Polar',
+    desc:'Què ha de tenir un CRM industrial: connexió amb l’ERP, ofertes amb versions, comptes amb diversos contactes, agents i avisos de clients en risc. 8 criteris i preguntes per al proveïdor.',
+    h1:['CRM industrial:','com triar sense equivocar-se.'],
     lead:'Una empresa industrial no ven com una botiga en línia. Cicles llargs, ofertes tècniques, pocs clients que pesen molt i un ERP que ja mana. Aquesta guia explica què demanar a un CRM en aquest context i com evitar que acabi abandonat.',
     l_faq:'Preguntes freqüents', l_related:'Continua llegint',
     body:
@@ -861,8 +921,9 @@ const ARTICLES = [
 '<li>Quin és el cost total a tres anys amb implantació, integració i formació incloses?</li>'+
 '<li>Puc parlar amb una empresa industrial que ja el faci servir?</li></ol>'+
 '<h2>Com ho fem a Polar</h2>'+
-'<p>Comencem pel procés comercial i per l’ERP, no pel programa. A partir d’aquí proposem l’opció que encaixa, la configurem, la connectem amb l’ERP, el web i WhatsApp, migrem les dades netes i formem l’equip. Pots veure el detall a <a href="/implantacion-crm.html">implantació de CRM per a empreses</a> (en castellà). Si la teva empresa és a Mataró o al Maresme, mira també <a href="/consultoria-ia-mataro-ca.html">com treballem amb empreses del Maresme</a>.</p>',
-    faq:[['Quant de temps es triga a implantar un CRM en una empresa industrial?','Depèn sobretot de la integració amb l’ERP i de l’estat de les dades. El recomanable és implantar-lo per fases: primer comptes, contactes i ofertes, i després automatitzacions i informes.'],
+'<p>Comencem pel procés comercial i per l’ERP, no pel programa. A partir d’aquí proposem l’opció que encaixa, la configurem, la connectem amb l’ERP, el web i WhatsApp, migrem les dades netes i formem l’equip. L’objectiu no és tenir un programa més, sinó que cap oferta ni cap client es perdi per falta de seguiment. Ho plantegem com un projecte tancat, des de 5.000 €, en marxa en 3 o 4 setmanes. Pots veure el detall a <a href="/implantacion-crm.html">implantació de CRM per a empreses</a> (en castellà), i si et preocupa el que passa abans del CRM, llegeix <a href="/por-que-se-pierden-los-leads-ca.html">per què es perden els leads que arriben pel web</a>. Si la teva empresa és a Mataró o al Maresme, mira també <a href="/consultoria-ia-mataro-ca.html">com treballem amb empreses del Maresme</a>.</p>',
+    faq:[['Què és un CRM industrial?','És un CRM configurat per a com ven una empresa industrial o de distribució: cicles llargs, ofertes tècniques amb diverses versions, clients amb diverses plantes i contactes, agents externs i un ERP que ja té clients, tarifes i comandes. Pot ser un CRM generalista ben adaptat, el mòdul de l’ERP o un CRM vertical.'],
+         ['Quant de temps es triga a implantar un CRM en una empresa industrial?','Depèn sobretot de la integració amb l’ERP i de l’estat de les dades. El recomanable és implantar-lo per fases: primer comptes, contactes i ofertes, i després automatitzacions i informes.'],
          ['Puc fer servir el mòdul CRM del meu ERP en lloc d’un CRM a part?','Sí, i de vegades és la millor opció. Convé provar-lo amb els comercials, sobretot al mòbil, i comprovar si cobreix ofertes, agents i postvenda.'],
          ['Què passa amb les dades que tenim en Excel?','Es poden migrar, però abans s’han de netejar: eliminar duplicats, unificar noms d’empresa i descartar contactes que ja no existeixen.']]
   }
@@ -1137,7 +1198,7 @@ function articlePage(A){
     '</main>';
   const url = BASE+'/'+A.file;
   const ld = {"@context":"https://schema.org","@graph":[
-    {"@type":"Article","headline":A.h1.join(' '),"description":A.desc,"inLanguage":A.lang,"datePublished":A.date,"dateModified":A.date,"mainEntityOfPage":url,"image":BASE+'/'+OG_IMAGE,
+    {"@type":"Article","headline":A.h1.join(' '),"description":A.desc,"inLanguage":A.lang,"datePublished":A.date,"dateModified":A.updated||A.date,"mainEntityOfPage":url,"image":BASE+'/'+OG_IMAGE,
      "author":{"@type":"Organization","name":"Polar Consulting Group","url":BASE+'/'},"publisher":{"@type":"Organization","name":"Polar Consulting Group","logo":{"@type":"ImageObject","url":BASE+'/logo.png'}}},
     {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Polar Consulting Group","item":BASE+home},{"@type":"ListItem","position":2,"name":A.h1.join(' '),"item":url}]},
     {"@type":"FAQPage","mainEntity":A.faq.map(q=>({"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}}))}
@@ -1271,7 +1332,7 @@ const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.si
   }).join('\n')+'\n'+
   SERVICES.map(function(s){ return '  <url>\n    <loc>'+BASE+'/'+s.file+'</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>'; }).join('\n')+'\n'+
   LOCAL.map(function(L){ return '  <url>\n    <loc>'+BASE+'/'+L.file+'</loc>\n'+LOCAL_ALTS.map(function(a){return '    <xhtml:link rel="alternate" hreflang="'+a[0]+'" href="'+BASE+'/'+a[1]+'"/>';}).join('\n')+'\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>'; }).join('\n')+'\n'+
-  ARTICLES.map(function(A){ return '  <url>\n    <loc>'+BASE+'/'+A.file+'</loc>\n    <lastmod>'+A.date+'</lastmod>\n'+A.alts.map(function(a){return '    <xhtml:link rel="alternate" hreflang="'+a[0]+'" href="'+BASE+'/'+a[1]+'"/>';}).join('\n')+'\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>'; }).join('\n')+'\n</urlset>\n';
+  ARTICLES.map(function(A){ return '  <url>\n    <loc>'+BASE+'/'+A.file+'</loc>\n    <lastmod>'+(A.updated||A.date)+'</lastmod>\n'+A.alts.map(function(a){return '    <xhtml:link rel="alternate" hreflang="'+a[0]+'" href="'+BASE+'/'+a[1]+'"/>';}).join('\n')+'\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>'; }).join('\n')+'\n</urlset>\n';
 fs.writeFileSync('sitemap.xml', sm); console.log('wrote sitemap.xml');
 
 fs.writeFileSync('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: '+BASE+'/sitemap.xml\n'); console.log('wrote robots.txt');
