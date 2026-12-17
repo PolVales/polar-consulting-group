@@ -1184,7 +1184,160 @@ const ARTICLE_LEADS = [
   }
 ];
 ARTICLES.push(...ARTICLE_LEADS);
-const GUIDE_LINKS = { es:[['por-que-se-pierden-los-leads.html','Por qué se pierden los leads que llegan por la web'],['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp en una empresa'],['crm-empresas-industriales.html','CRM para empresas industriales: cómo elegir']], ca:[['por-que-se-pierden-los-leads-ca.html','Per què es perden els leads que arriben pel web'],['cuanto-cuesta-automatizar-whatsapp-ca.html','Quant costa automatitzar WhatsApp en una empresa'],['crm-empresas-industriales-ca.html','CRM per a empreses industrials: com triar']] };
+// ---------- Guía: leads en concesionarios (es + ca) ----------
+function howDealer(lang){
+  const ca = lang==='ca';
+  const L = ca ? {
+    t1:'Resposta encara que l’exposició estigui tancada', p1:'Qui pregunta per un model a migdia o diumenge rep resposta al moment i una proposta de visita.',
+    a1:'Un client pregunta per WhatsApp per un model diumenge i rep resposta al moment',
+    q:['Teniu el model en','híbrid per provar?'], qt:'diumenge 12:40', r:['Sí, a Mataró. Et va','bé dissabte a les','10:30 o a les 12:00?'], rt:'Resposta · 12:40',
+    t2:'Prova reservada i recordada', p2:'La prova queda a l’agenda del centre amb el model i el comercial, i el client rep el recordatori el dia abans.',
+    a2:'Prova de conducció reservada dissabte amb recordatori al client',
+    c2:'Agenda de proves', days:['Dj','Dv','Ds','Dg'], slot:'10:30', rem:['Recordatori enviat','divendres, 10:30'],
+    t3:'Cada lead al comercial que toca', p3:'Web, portals de vehicles d’ocasió i WhatsApp entren al mateix lloc i van al comercial de la marca i del centre.',
+    a3:'Leads de la web, dels portals i de WhatsApp assignats al comercial del centre',
+    src:['Web de la marca','Portals d’ocasió','WhatsApp'], to:['Comercial','Mataró · nous'], pill:'Avís al moment',
+    t4:'Oferta amb seguiment fins a la decisió', p4:'Després de l’oferta i la taxació, el sistema recorda, escriu i crea la trucada. Si el client respon, s’atura.',
+    a4:'Línia de temps del seguiment d’una oferta: oferta, missatge i trucada',
+    c4:'Oferta enviada', tl:[['Dia 0','Oferta i taxació'],['Dia 2','Missatge amb el dubte resolt'],['Dia 5','Tasca: trucar']], stop:'Si respon, s’atura'
+  } : {
+    t1:'Respuesta aunque la exposición esté cerrada', p1:'Quien pregunta por un modelo a mediodía o en domingo recibe respuesta al momento y una propuesta de visita.',
+    a1:'Un cliente pregunta por WhatsApp por un modelo en domingo y recibe respuesta al momento',
+    q:['¿Tenéis el modelo en','híbrido para probar?'], qt:'domingo 12:40', r:['Sí, en Mataró. ¿Te va','bien el sábado a las','10:30 o a las 12:00?'], rt:'Respuesta · 12:40',
+    t2:'Prueba reservada y recordada', p2:'La prueba queda en la agenda del centro con el modelo y el comercial, y el cliente recibe el recordatorio el día antes.',
+    a2:'Prueba de conducción reservada el sábado con recordatorio al cliente',
+    c2:'Agenda de pruebas', days:['J','V','S','D'], slot:'10:30', rem:['Recordatorio enviado','viernes, 10:30'],
+    t3:'Cada lead al comercial que toca', p3:'Web, portales de vehículos de ocasión y WhatsApp entran en el mismo sitio y van al comercial de la marca y del centro.',
+    a3:'Leads de la web, de los portales y de WhatsApp asignados al comercial del centro',
+    src:['Web de la marca','Portales de ocasión','WhatsApp'], to:['Comercial','Mataró · nuevos'], pill:'Aviso al momento',
+    t4:'Oferta con seguimiento hasta la decisión', p4:'Tras la oferta y la tasación, el sistema recuerda, escribe y crea la llamada. Si el cliente responde, se para.',
+    a4:'Línea de tiempo del seguimiento de una oferta: oferta, mensaje y llamada',
+    c4:'Oferta enviada', tl:[['Día 0','Oferta y tasación'],['Día 2','Mensaje con la duda resuelta'],['Día 5','Tarea: llamar']], stop:'Si responde, se para'
+  };
+  return [
+    [L.t1, L.p1, ilSvg(L.a1, ilPhone(ca?'Client':'Cliente',
+      '<rect x="98" y="86" width="118" height="44" rx="10" fill="'+IL.soft+'"/>'+ilLines(108,104,L.q,10,IL.ink,14)+
+      '<text x="206" y="142" font-size="8" fill="'+IL.muted+'" text-anchor="end">'+L.qt+'</text>'+
+      '<rect x="104" y="150" width="120" height="56" rx="10" fill="'+IL.ink+'"/>'+ilLines(114,167,L.r,10,IL.paper,14)+
+      '<circle cx="150" cy="218" r="4" fill="'+IL.y+'"/><text x="158" y="221" font-size="8" fill="'+IL.muted+'">'+L.rt+'</text>'))],
+    [L.t2, L.p2, ilSvg(L.a2,
+      ilCard(36,22,248,186,L.c2)+
+      L.days.map((d,i)=>{const x=54+i*54, on=i===2;return '<rect x="'+x+'" y="62" width="46" height="62" rx="8" fill="'+(on?IL.y:IL.soft)+'"/>'+
+        '<text x="'+(x+23)+'" y="82" font-size="11" font-weight="700" text-anchor="middle" fill="'+IL.ink+'">'+d+'</text>'+
+        (on?'<text x="'+(x+23)+'" y="108" font-size="10" font-weight="700" text-anchor="middle" fill="'+IL.ink+'">'+L.slot+'</text>':'<rect x="'+(x+10)+'" y="102" width="26" height="6" rx="3" fill="'+IL.dim+'"/>');}).join('')+
+      '<line x1="54" y1="140" x2="266" y2="140" stroke="'+IL.ink+'" stroke-opacity=".12"/>'+
+      '<path d="M62 174c0-9 4-15 10-15s10 6 10 15l3 4H59z" fill="'+IL.ink+'"/><circle cx="72" cy="182" r="3" fill="'+IL.ink+'"/>'+
+      ilLines(96,166,L.rem,11,IL.ink,16))],
+    [L.t3, L.p3, ilSvg(L.a3,
+      L.src.map((s,i)=>{const y=40+i*56;return '<rect x="22" y="'+y+'" width="118" height="38" rx="10" fill="'+IL.paper+'" stroke="'+IL.ink+'" stroke-width="2"/>'+
+        '<text x="36" y="'+(y+23)+'" font-size="10" font-weight="700" fill="'+IL.ink+'">'+s+'</text>'+
+        '<path d="M140 '+(y+19)+' C162 '+(y+19)+' 162 115 184 115" stroke="'+IL.ink+'" stroke-width="1.5" fill="none"/>';}).join('')+
+      '<rect x="184" y="86" width="116" height="58" rx="12" fill="'+IL.ink+'"/>'+
+      '<circle cx="204" cy="115" r="9" fill="'+IL.y+'"/>'+ilLines(220,111,L.to,10,IL.paper,14)+
+      ilPill(184,156,116,L.pill,IL.y,IL.ink))],
+    [L.t4, L.p4, ilSvg(L.a4,
+      ilCard(26,22,268,186,L.c4)+
+      '<path d="M54 64v100" stroke="'+IL.ink+'" stroke-opacity=".2" stroke-width="2"/>'+
+      L.tl.map((r,i)=>{const y=64+i*44, last=i===2;return (last?'<circle cx="54" cy="'+y+'" r="8" fill="'+IL.y+'" stroke="'+IL.ink+'" stroke-width="1.5"/>':ilCheck(54,y))+
+        '<text x="72" y="'+(y-2)+'" font-size="9" fill="'+IL.muted+'">'+r[0]+'</text>'+
+        '<text x="72" y="'+(y+11)+'" font-size="11" font-weight="700" fill="'+IL.ink+'">'+r[1]+'</text>';}).join('')+
+      '<rect x="72" y="178" width="140" height="20" rx="10" fill="'+IL.soft+'"/><text x="142" y="192" font-size="9" font-weight="700" text-anchor="middle" fill="'+IL.ink+'">'+L.stop+'</text>')]
+  ];
+}
+const ART_DEALER_ALTS = [['es','leads-concesionarios.html'],['ca','leads-concesionarios-ca.html']];
+ARTICLES.push(
+  { lang:'es', file:'leads-concesionarios.html', alts:ART_DEALER_ALTS, crumb:'Guías', date:'2026-12-17', dateText:'17 de diciembre de 2026', how:howDealer('es'), l_how:'Cómo funciona, en cuatro pasos',
+    title:'Leads en concesionarios: cómo no perder al cliente que pregunta por un coche | Polar Consulting Group',
+    desc:'Dónde pierde un concesionario al cliente que ya ha preguntado por un coche (formulario, mediodía, domingo, tasación, prueba y oferta sin seguimiento) y cómo evitarlo con respuesta al momento, cita y seguimiento.',
+    h1:['Leads en concesionarios:','que no se escape quien pregunta por un coche.'],
+    lead:'Un concesionario invierte en la marca, en los portales y en la exposición para que alguien pregunte por un coche. Esta guía explica en qué momentos se pierde ese cliente después de preguntar, cómo comprobarlo en un cuarto de hora y qué cambiar para que no vuelva a pasar.',
+    l_faq:'Preguntas frecuentes',
+    body:
+'<h2>El cliente ya ha elegido a quién preguntar</h2>'+
+'<p>Quien entra en la web de un concesionario o en un portal de vehículos de ocasión ya ha hecho buena parte de la búsqueda: sabe qué modelo le interesa, ha comparado precios y tiene una idea de lo que vale su coche actual. Cuando pregunta, normalmente no pregunta solo a un concesionario. Escribe a dos o tres el mismo día y sigue adelante con el que le da antes una respuesta útil y una hora para venir a verlo.</p>'+
+'<p>Por eso, en este sector la venta se decide muchas veces en las primeras horas después de la consulta, no en la exposición. Y casi todas las fugas se repiten en los mismos seis momentos.</p>'+
+'<h2>Los seis momentos donde se pierde un cliente</h2>'+
+'<h3>1. El formulario que promete una llamada</h3>'+
+'<p>“Un asesor contactará contigo lo antes posible” es el mensaje más habitual en las webs de concesionarios. El cliente no sabe si le llamarán en diez minutos o el lunes, ni a qué número, y mientras tanto sigue preguntando en otros sitios. Si además la llamada llega cuando está trabajando y no la coge, el contacto se enfría sin que nadie lo apunte.</p>'+
+'<h3>2. Mediodía, tarde y domingo</h3>'+
+'<p>Muchas exposiciones cierran a mediodía y los domingos, que es justo cuando mucha gente tiene tiempo para mirar coches desde el sofá. Una consulta que llega el domingo a las doce y se contesta el lunes a media mañana compite en desventaja con el concesionario que ha respondido en el momento.</p>'+
+'<h3>3. Un teléfono por centro y llamadas que nadie devuelve</h3>'+
+'<p>Cuando un grupo tiene varios centros o varias marcas, cada uno con su teléfono, el cliente llama al que encuentra primero. Si no es el centro que tiene el coche, le pasan, le dicen que le llamarán o le dan otro número. Las llamadas perdidas fuera de horario rara vez quedan registradas con el nombre de quien llamó y el coche que buscaba.</p>'+
+'<h3>4. La tasación del usado que tarda</h3>'+
+'<p>Para muchos compradores, cuánto le darán por su coche decide la compra tanto como el precio del nuevo. Si para tener una cifra orientativa hay que esperar a que un tasador mire las fotos o venir en persona, el cliente que solo quería una idea se va con quien se la da antes. No hace falta dar el precio final por mensaje; sí recoger los datos y las fotos al momento y decir cuándo llegará la valoración.</p>'+
+'<h3>5. La prueba sin confirmar</h3>'+
+'<p>Una prueba de conducción acordada por teléfono y sin recordatorio es una prueba que puede no pasar. El cliente se olvida, cambia de planes o se queda con otra opción, y el comercial descubre el hueco cuando ya no puede llenarlo.</p>'+
+'<h3>6. La oferta enviada y olvidada</h3>'+
+'<p>Es la fuga más cara, porque el cliente ya ha venido, ha probado el coche y tiene una oferta. Si no responde, el seguimiento depende de que el comercial se acuerde entre las ventas del día, las entregas y la posventa. Muchas veces el cliente no ha dicho que no: tenía una duda sobre la financiación o el plazo de entrega y nadie se la resolvió a tiempo.</p>'+
+'<h2>Una prueba de quince minutos</h2>'+
+'<p>Antes de cambiar nada, comprobad cómo lo vive el cliente:</p>'+
+'<ol><li>Rellenad el formulario de vuestra propia web un sábado por la tarde, con otro nombre, preguntando por un modelo concreto. Anotad cuándo y cómo os responden.</li>'+
+'<li>Escribid al WhatsApp o llamad al centro a mediodía o en domingo y mirad qué recibe el cliente.</li>'+
+'<li>Pedid la lista de ofertas entregadas el último mes que siguen sin respuesta y preguntad quién tenía que hacer el seguimiento.</li>'+
+'<li>Preguntad cuántos leads entraron el mes pasado desde la web, los portales y el teléfono, y cuántos acabaron en venta.</li></ol>'+
+'<p>Si alguna respuesta es “depende del comercial”, “no lo sabemos” o “eso lo mira cada centro”, ahí hay ventas que se están yendo a otro concesionario.</p>'+
+'<h2>Cómo se arregla</h2>'+
+'<p>No se trata de tener a alguien pegado al teléfono, sino de que el sistema haga lo repetitivo y deje al comercial lo que necesita criterio:</p>'+
+'<ul><li><strong>Respuesta al momento, a cualquier hora.</strong> Un WhatsApp con un asistente de IA entrenado con vuestro stock, horarios y condiciones responde lo habitual (si hay unidades, versiones, horarios, documentación), recoge los datos del usado y propone una hora para venir. Lo que necesita una persona, como el precio final o la financiación, pasa al comercial.</li>'+
+'<li><strong>Prueba reservada y recordada.</strong> La prueba se reserva en la agenda del centro con el modelo y el comercial, y el cliente recibe el recordatorio el día antes con la dirección.</li>'+
+'<li><strong>Un sitio para todos los leads.</strong> Web, portales, WhatsApp y llamadas perdidas entran en el mismo lugar y se asignan al comercial de la marca y del centro, que recibe el aviso al momento.</li>'+
+'<li><strong>Seguimiento de cada oferta.</strong> Tras la oferta se programan el mensaje y la llamada. Si el cliente responde, la secuencia se para. Así ninguna oferta se queda sin respuesta porque el comercial estaba con otra entrega.</li>'+
+'<li><strong>Origen de cada venta.</strong> Cada lead guarda de dónde vino, para saber qué portal o qué campaña trae ventas y cuál solo trae consultas.</li></ul>'+
+'<h2>Si la marca ya os da un CRM</h2>'+
+'<p>Muchos concesionarios trabajan con el sistema de gestión de leads que impone la marca y con su propio DMS. No hace falta sustituirlos. Lo que falta casi siempre es lo que pasa antes y después: la respuesta inmediata por WhatsApp, la reserva de la prueba, los leads de los portales de ocasión y el seguimiento de las ofertas. Se conecta con lo que ya tenéis para que el comercial no tenga que copiar datos de un sitio a otro.</p>'+
+'<h2>Cómo lo hacemos en Polar</h2>'+
+'<p>Somos un equipo de marketing, ventas y tecnología que viene de hacer crecer un grupo de clínicas de 3 a más de 50 centros, un negocio que, como un concesionario, vive de citas y de responder antes que la competencia. Empezamos por mirar dónde se pierden hoy los leads de vuestro concesionario y arreglamos primero la fuga más cara. Lo planteamos como un proyecto cerrado, desde 5.000 €, en marcha en 3 o 4 semanas. Tenéis el detalle en <a href="/automatizacion-whatsapp.html">automatización de WhatsApp</a> e <a href="/implantacion-crm.html">implantación de CRM</a>; para el coste de los mensajes, mirad <a href="/cuanto-cuesta-automatizar-whatsapp.html">cuánto cuesta automatizar WhatsApp</a>, y para el resto de sectores, <a href="/por-que-se-pierden-los-leads.html">por qué se pierden los leads que llegan por la web</a>. Si estáis en Mataró o el Maresme, mirad también <a href="/consultoria-ia-mataro.html">cómo trabajamos con empresas del Maresme</a>.</p>',
+    faq:[['¿Qué pasa si la marca ya nos obliga a usar su CRM de leads?','Se mantiene. Lo que añadimos es la respuesta inmediata, la reserva de la prueba y el seguimiento de las ofertas, conectados con ese sistema para que los datos no se copien a mano.'],
+         ['¿El asistente de WhatsApp da precios y financiación?','Puede dar la información pública que decidáis (versiones, disponibilidad, horarios, documentación). El precio final, la tasación definitiva y la financiación los da siempre el comercial, que recibe la conversación con todos los datos.'],
+         ['¿Cuánto cuesta ponerlo en marcha?','Lo planteamos como un proyecto cerrado, desde 5.000 €, en marcha en 3 o 4 semanas. Los mensajes de WhatsApp que cobra Meta van aparte; están explicados en nuestra guía de costes de WhatsApp.']]
+  },
+  { lang:'ca', file:'leads-concesionarios-ca.html', alts:ART_DEALER_ALTS, crumb:'Guies', date:'2026-12-17', dateText:'17 de desembre de 2026', how:howDealer('ca'), l_how:'Com funciona, en quatre passos',
+    title:'Leads en concessionaris: com no perdre el client que pregunta per un cotxe | Polar Consulting Group',
+    desc:'On perd un concessionari el client que ja ha preguntat per un cotxe (formulari, migdia, diumenge, taxació, prova i oferta sense seguiment) i com evitar-ho amb resposta al moment, cita i seguiment.',
+    h1:['Leads en concessionaris:','que no se n’escapi qui pregunta per un cotxe.'],
+    lead:'Un concessionari inverteix en la marca, en els portals i en l’exposició perquè algú pregunti per un cotxe. Aquesta guia explica en quins moments es perd aquest client després de preguntar, com comprovar-ho en un quart d’hora i què canviar perquè no torni a passar.',
+    l_faq:'Preguntes freqüents',
+    body:
+'<h2>El client ja ha triat a qui preguntar</h2>'+
+'<p>Qui entra al web d’un concessionari o a un portal de vehicles d’ocasió ja ha fet bona part de la recerca: sap quin model li interessa, ha comparat preus i té una idea del que val el seu cotxe actual. Quan pregunta, normalment no ho fa a un sol concessionari. N’escriu a dos o tres el mateix dia i tira endavant amb el que li dona abans una resposta útil i una hora per venir a veure’l.</p>'+
+'<p>Per això, en aquest sector la venda es decideix moltes vegades en les primeres hores després de la consulta, no a l’exposició. I gairebé totes les fuites es repeteixen en els mateixos sis moments.</p>'+
+'<h2>Els sis moments on es perd un client</h2>'+
+'<h3>1. El formulari que promet una trucada</h3>'+
+'<p>“Un assessor es posarà en contacte amb tu tan aviat com sigui possible” és el missatge més habitual als webs de concessionaris. El client no sap si el trucaran d’aquí a deu minuts o dilluns, ni des de quin número, i mentrestant continua preguntant en altres llocs. Si a més la trucada arriba quan és a la feina i no l’agafa, el contacte es refreda sense que ningú ho apunti.</p>'+
+'<h3>2. Migdia, tarda i diumenge</h3>'+
+'<p>Moltes exposicions tanquen al migdia i els diumenges, que és just quan molta gent té temps per mirar cotxes des del sofà. Una consulta que arriba diumenge a les dotze i es contesta dilluns a mig matí competeix en desavantatge amb el concessionari que ha respost al moment.</p>'+
+'<h3>3. Un telèfon per centre i trucades que ningú torna</h3>'+
+'<p>Quan un grup té diversos centres o diverses marques, cadascun amb el seu telèfon, el client truca al primer que troba. Si no és el centre que té el cotxe, el passen, li diuen que el trucaran o li donen un altre número. Les trucades perdudes fora d’horari poques vegades queden registrades amb el nom de qui ha trucat i el cotxe que buscava.</p>'+
+'<h3>4. La taxació del vehicle usat que triga</h3>'+
+'<p>Per a molts compradors, quant li donaran pel seu cotxe decideix la compra tant com el preu del nou. Si per tenir una xifra orientativa cal esperar que un taxador miri les fotos o venir en persona, el client que només volia una idea se’n va amb qui la hi dona abans. No cal donar el preu final per missatge; sí recollir les dades i les fotos al moment i dir quan arribarà la valoració.</p>'+
+'<h3>5. La prova sense confirmar</h3>'+
+'<p>Una prova de conducció acordada per telèfon i sense recordatori és una prova que pot no passar. El client se n’oblida, canvia de plans o es queda amb una altra opció, i el comercial descobreix el forat quan ja no el pot omplir.</p>'+
+'<h3>6. L’oferta enviada i oblidada</h3>'+
+'<p>És la fuita més cara, perquè el client ja ha vingut, ha provat el cotxe i té una oferta. Si no respon, el seguiment depèn que el comercial se’n recordi enmig de les vendes del dia, els lliuraments i la postvenda. Moltes vegades el client no ha dit que no: tenia un dubte sobre el finançament o el termini de lliurament i ningú no li va resoldre a temps.</p>'+
+'<h2>Una prova de quinze minuts</h2>'+
+'<p>Abans de canviar res, comproveu com ho viu el client:</p>'+
+'<ol><li>Ompliu el formulari del vostre propi web un dissabte a la tarda, amb un altre nom, preguntant per un model concret. Apunteu quan i com us responen.</li>'+
+'<li>Escriviu al WhatsApp o truqueu al centre al migdia o diumenge i mireu què rep el client.</li>'+
+'<li>Demaneu la llista d’ofertes lliurades l’últim mes que continuen sense resposta i pregunteu qui havia de fer el seguiment.</li>'+
+'<li>Pregunteu quants leads van entrar el mes passat des del web, els portals i el telèfon, i quants van acabar en venda.</li></ol>'+
+'<p>Si alguna resposta és “depèn del comercial”, “no ho sabem” o “això ho mira cada centre”, aquí hi ha vendes que se’n van a un altre concessionari.</p>'+
+'<h2>Com s’arregla</h2>'+
+'<p>No es tracta de tenir algú enganxat al telèfon, sinó que el sistema faci la feina repetitiva i deixi al comercial el que necessita criteri:</p>'+
+'<ul><li><strong>Resposta al moment, a qualsevol hora.</strong> Un WhatsApp amb un assistent d’IA entrenat amb el vostre estoc, horaris i condicions respon el que és habitual (si hi ha unitats, versions, horaris, documentació), recull les dades del vehicle usat i proposa una hora per venir. El que necessita una persona, com el preu final o el finançament, passa al comercial.</li>'+
+'<li><strong>Prova reservada i recordada.</strong> La prova es reserva a l’agenda del centre amb el model i el comercial, i el client rep el recordatori el dia abans amb l’adreça.</li>'+
+'<li><strong>Un lloc per a tots els leads.</strong> Web, portals, WhatsApp i trucades perdudes entren al mateix lloc i s’assignen al comercial de la marca i del centre, que rep l’avís al moment.</li>'+
+'<li><strong>Seguiment de cada oferta.</strong> Després de l’oferta es programen el missatge i la trucada. Si el client respon, la seqüència s’atura. Així cap oferta no es queda sense resposta perquè el comercial era amb un altre lliurament.</li>'+
+'<li><strong>Origen de cada venda.</strong> Cada lead guarda d’on va venir, per saber quin portal o quina campanya porta vendes i quin només porta consultes.</li></ul>'+
+'<h2>Si la marca ja us dona un CRM</h2>'+
+'<p>Molts concessionaris treballen amb el sistema de gestió de leads que imposa la marca i amb el seu propi DMS. No cal substituir-los. El que falta gairebé sempre és el que passa abans i després: la resposta immediata per WhatsApp, la reserva de la prova, els leads dels portals d’ocasió i el seguiment de les ofertes. Es connecta amb el que ja teniu perquè el comercial no hagi de copiar dades d’un lloc a un altre.</p>'+
+'<h2>Com ho fem a Polar</h2>'+
+'<p>Som un equip de màrqueting, vendes i tecnologia que ve de fer créixer un grup de clíniques de 3 a més de 50 centres, un negoci que, com un concessionari, viu de cites i de respondre abans que la competència. Comencem per mirar on es perden avui els leads del vostre concessionari i arreglem primer la fuita més cara. Ho plantegem com un projecte tancat, des de 5.000 €, en marxa en 3 o 4 setmanes. Teniu el detall a <a href="/automatizacion-whatsapp.html">automatització de WhatsApp</a> i <a href="/implantacion-crm.html">implantació de CRM</a> (en castellà); per al cost dels missatges, mireu <a href="/cuanto-cuesta-automatizar-whatsapp-ca.html">quant costa automatitzar WhatsApp</a>, i per a la resta de sectors, <a href="/por-que-se-pierden-los-leads-ca.html">per què es perden els leads que arriben pel web</a>. Si sou a Mataró o al Maresme, mireu també <a href="/consultoria-ia-mataro-ca.html">com treballem amb empreses del Maresme</a>.</p>',
+    faq:[['Què passa si la marca ja ens obliga a fer servir el seu CRM de leads?','Es manté. El que hi afegim és la resposta immediata, la reserva de la prova i el seguiment de les ofertes, connectats amb aquest sistema perquè les dades no es copiïn a mà.'],
+         ['L’assistent de WhatsApp dona preus i finançament?','Pot donar la informació pública que decidiu (versions, disponibilitat, horaris, documentació). El preu final, la taxació definitiva i el finançament els dona sempre el comercial, que rep la conversa amb totes les dades.'],
+         ['Quant costa posar-ho en marxa?','Ho plantegem com un projecte tancat, des de 5.000 €, en marxa en 3 o 4 setmanes. Els missatges de WhatsApp que cobra Meta van a part; estan explicats a la nostra guia de costos de WhatsApp.']]
+  }
+);
+const GUIDE_LINKS = { es:[['leads-concesionarios.html','Leads en concesionarios: cómo no perder al cliente que pregunta por un coche'],['por-que-se-pierden-los-leads.html','Por qué se pierden los leads que llegan por la web'],['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp en una empresa'],['crm-empresas-industriales.html','CRM para empresas industriales: cómo elegir']], ca:[['leads-concesionarios-ca.html','Leads en concessionaris: com no perdre el client que pregunta per un cotxe'],['por-que-se-pierden-los-leads-ca.html','Per què es perden els leads que arriben pel web'],['cuanto-cuesta-automatizar-whatsapp-ca.html','Quant costa automatitzar WhatsApp en una empresa'],['crm-empresas-industriales-ca.html','CRM per a empreses industrials: com triar']] };
 function articlePage(A){
   const t = T[A.lang], pad = i => '0'+(i+1), home = A.lang==='ca' ? '/ca.html' : '/', local = LOCAL_LINK[A.lang];
   const body = '<header class="hero page-hero" id="top"><div class="wrap"><p class="label"><a href="'+home+'">Polar</a> / '+A.crumb+'</p>'+
