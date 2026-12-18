@@ -330,6 +330,11 @@ function contactButtons(lang){
   return (BOOKING_URL ? '<a href="'+BOOKING_URL+'" class="btn btn-ink" target="_blank" rel="noopener" data-book>'+t.cta_b1+'</a>' : '')+
     '<a href="https://wa.me/'+WA+'" class="btn '+(BOOKING_URL?'btn-line':'btn-ink')+'" target="_blank" rel="noopener">'+WAICON+' '+t.wa+'</a><a href="mailto:'+EMAIL+'" class="btn btn-line">'+EMAIL+'</a>';
 }
+function heroCta(lang, topic){
+  const C = { es:{b:'¿Dónde se te escapan los clientes?', m:'Hola, queremos ver dónde se nos escapan los clientes'+(topic?' ('+topic+')':'')+'.', call:'Llamar'},
+              ca:{b:'On se t’escapen els clients?', m:'Hola, volem veure on se’ns escapen els clients'+(topic?' ('+topic+')':'')+'.', call:'Trucar'} }[lang];
+  return '<div class="hero-cta" data-in style="--d:.55s"><a href="https://wa.me/'+WA+'?text='+encodeURIComponent(C.m)+'" class="btn btn-ink" target="_blank" rel="noopener">'+WAICON+' '+C.b+'</a><a href="tel:+'+WA+'" class="btn btn-line">'+C.call+' '+WA_DISPLAY+'</a></div>';
+}
 function siteFooter(lang, home){
   const t = T[lang], l = LEGAL[lang];
   return '<a class="wa-float" href="https://wa.me/'+WA+'" aria-label="WhatsApp '+WA_DISPLAY+'" target="_blank" rel="noopener">'+WAICON+'</a>\n'+
@@ -602,7 +607,7 @@ function servicePage(s){
   const t = T.es, pad = i => '0'+(i+1);
   const body = '<header class="hero page-hero" id="top"><div class="wrap"><p class="label"><a href="/#serveis">'+t.nav[0]+'</a> / '+s.short+'</p>'+
     '<h1><b class="ln"><i>'+s.h1[0]+'</i></b> <b class="ln dim"><i>'+s.h1[1]+'</i></b></h1><p class="lead" data-in style="--d:.45s">'+s.lead+'</p>'+
-    '<div class="hero-cta" data-in style="--d:.55s"><a href="/#diagnostico" class="btn btn-ink">'+EXPERIENCE.es.calc+'</a><a href="https://wa.me/'+WA+'" class="btn btn-line" target="_blank" rel="noopener">'+t.navcta+'</a></div></div></header>\n'+
+    heroCta('es', s.short)+'</div></header>\n'+
     '<main id="main">\n'+
     '<section><div class="wrap"><h2 class="label" data-in>Qué resolvemos</h2><div class="rows plain">'+s.problems.map((p,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></article>').join('')+'</div></div></section>\n'+
     (s.how ? '<section id="como-funciona"><div class="wrap"><h2 class="label" data-in>Cómo funciona</h2><div class="steps">'+s.how.map((h,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s">'+h[2]+'<span>'+pad(i)+'</span><h3>'+h[0]+'</h3><p>'+h[1]+'</p></div>').join('')+'</div></div></section>\n' : '')+
@@ -714,7 +719,7 @@ function localPage(L){
   const towns = MARESME_TOWNS.slice(0,-1).join(', ')+(L.lang==='ca'?' i ':' y ')+MARESME_TOWNS[MARESME_TOWNS.length-1]+'.';
   const body = '<header class="hero page-hero" id="top"><div class="wrap"><p class="label"><a href="'+home+'#serveis">'+t.nav[0]+'</a> / '+L.crumb+'</p>'+
     '<h1><b class="ln"><i>'+L.h1[0]+'</i></b> <b class="ln dim"><i>'+L.h1[1]+'</i></b></h1><p class="lead" data-in style="--d:.45s">'+L.lead+'</p>'+
-    '<div class="hero-cta" data-in style="--d:.55s"><a href="'+home+'#diagnostico" class="btn btn-ink">'+EXPERIENCE[L.lang].calc+'</a><a href="https://wa.me/'+WA+'" class="btn btn-line" target="_blank" rel="noopener">'+t.navcta+'</a></div></div></header>\n'+
+    heroCta(L.lang, L.lang==='ca'?'web de Mataró':'web de Mataró')+'</div></header>\n'+
     '<main id="main">\n'+
     '<section><div class="wrap"><h2 class="label" data-in>'+L.l_prob+'</h2><div class="rows plain">'+L.problems.map((p,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></article>').join('')+'</div></div></section>\n'+
     '<section id="serveis"><div class="wrap"><h2 class="label" data-in>'+L.l_svc+'</h2><div class="steps">'+howLocal(L.lang).map((h,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s">'+h[2]+'<span>'+pad(i)+'</span><h3>'+h[0]+'</h3><p>'+h[1]+'</p></div>').join('')+'</div></div></section>\n'+
