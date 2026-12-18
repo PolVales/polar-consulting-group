@@ -623,32 +623,92 @@ const LOCAL_ALTS = [['es','consultoria-ia-mataro.html'],['ca','consultoria-ia-ma
 const LOCAL_LINK = { es:['consultoria-ia-mataro.html','Mataró y Maresme'], ca:['consultoria-ia-mataro-ca.html','Mataró i Maresme'] };
 const LOCAL = [
   { lang:'es', file:'consultoria-ia-mataro.html', crumb:'Mataró y Maresme',
-    title:'Consultoría de IA y automatización en Mataró y el Maresme | Polar Consulting Group',
-    desc:'IA, automatización de WhatsApp, CRM y captación de clientes para empresas de Mataró y el Maresme. Desde Barcelona, a media hora. Te atendemos en catalán o castellano.',
-    h1:['IA y automatización','para empresas del Maresme.'],
-    lead:'Ayudamos a empresas de Mataró y de toda la comarca a dedicar menos horas a tareas manuales y a convertir más consultas en clientes: WhatsApp que responde solo, un CRM que se usa y publicidad que se mide.',
-    l_prob:'Qué resolvemos', l_svc:'Qué hacemos', l_who:'Para quién', l_area:'Dónde trabajamos', l_faq:'Preguntas frecuentes', more:'Ver más →',
-    problems:[['Consultas que se quedan sin respuesta','WhatsApp, Instagram y formularios reciben mensajes por la noche y el fin de semana. Si nadie contesta, ese cliente acaba en otra empresa.'],['Demasiado trabajo administrativo','Presupuestos, facturas y seguimientos hechos a mano que quitan horas a vender y a atender.'],['Publicidad sin saber qué funciona','Se invierte en Google y en redes, pero nadie sabe cuántos clientes salen de cada euro.']],
-    svc:[['automatizacion-whatsapp.html','Automatización de WhatsApp','Respuesta inmediata a cada consulta, cualificación, citas y recordatorios, conectado a tu CRM.'],['implantacion-crm.html','Implantación de CRM','Cada lead, conversación y venta registrados sin trabajo manual, con cuadros de mando claros.'],['captacion-leads.html','Captación de clientes','Campañas en Google y redes, páginas que convierten y medición del retorno de cada euro.'],['agentes-ia.html','Agentes de IA','Automatizaciones a medida para atención, ventas y administración, con revisión humana donde hace falta.']],
-    who:['Comercio y tiendas','Hostelería y turismo de costa','Industria, textil y distribución','Clínicas y centros de salud','Servicios profesionales e inmobiliarias'],
+    title:'Más clientes para empresas de Mataró y el Maresme | Polar Consulting Group',
+    desc:'Captación, atención por WhatsApp y CRM con seguimiento para empresas de Mataró y el Maresme: más clientes y que no se pierda ninguno. Te atendemos en catalán o castellano.',
+    h1:['Más clientes en el Maresme.','Y que no se pierda ninguno.'],
+    lead:'Somos un equipo de marketing, ventas y tecnología que ayuda a empresas de Mataró y de toda la comarca a atraer clientes, responderles al momento y cerrar más ventas, con cada euro medido.',
+    l_prob:'Dónde se pierden los clientes', l_svc:'Cómo funciona', l_who:'Para quién', l_area:'Dónde trabajamos', l_faq:'Preguntas frecuentes',
+    problems:[['Contactos que esperan','En el Maresme mucha gente pregunta fuera de horario: el turista que reserva por la noche, quien mira coches el domingo o el cliente de fuera que pide una oferta. Si nadie contesta, compra a quien responde primero.'],['Presupuestos que se enfrían','Se envía la oferta y nadie vuelve a escribir. El seguimiento depende de quién se acuerde, y el cliente acaba decidiendo por otro.'],['Captación sin medir','Se invierte en Google, en redes o en ferias, pero nadie puede decir cuánto cuesta cada cliente ni qué canal hay que reforzar.']],
+    who:['Industria, textil y distribución que vende a otras empresas','Concesionarios y talleres','Clínicas y centros de salud','Hoteles, campings y restauración de la costa','Inmobiliarias y servicios profesionales'],
     area:'Trabajamos con empresas de todo el Maresme: ',
-    area2:'Nuestra oficina está en Barcelona, a una media hora de Mataró.',
-    faq:[['¿Tenéis oficina en Mataró?','Nuestra oficina está en Barcelona, a una media hora de Mataró. Trabajamos con empresas de todo el Maresme por videollamada, WhatsApp y correo.'],['¿Qué se puede automatizar en mi empresa?','Lo habitual es empezar por la atención por WhatsApp, las citas y recordatorios, los presupuestos, la lectura de facturas y los informes. Con la calculadora de la web ves en un minuto cuántas horas puede recuperar tu empresa.'],['¿Cuánto se tarda en ver resultados?','Priorizamos lo que más impacto tiene con menos esfuerzo, para que notes el primer cambio pronto y no tras meses de proyecto.'],['¿Atendéis en catalán?','Sí. Trabajamos en catalán, castellano e inglés.']]
+    area2:'Nuestra oficina está en Barcelona (Carrer de Mallorca, 312), a una media hora de Mataró. Vamos a veros cuando hace falta y el resto lo llevamos por videollamada y WhatsApp.',
+    faq:[['¿Por dónde empezáis?','Por mirar dónde se pierden hoy los contactos de tu empresa: cuánto se tarda en responder, qué pasa con los presupuestos enviados y de dónde vienen los clientes. Arreglamos primero la fuga más cara, antes de invertir más en atraer contactos.'],['¿Cuánto cuesta?','Lo planteamos como un proyecto cerrado, desde 5.000 €, en marcha en 3 o 4 semanas. El precio depende de los canales y de los sistemas que haya que conectar, y lo sabes antes de empezar.'],['¿Qué experiencia tenéis?','Venimos de hacer crecer un grupo de clínicas de 3 a más de 50 centros, donde cada consulta sin respuesta era un paciente que se iba a otro sitio. Aplicamos lo mismo a industria, distribución, automoción, salud y servicios.'],['¿Usáis inteligencia artificial?','Sí, donde ayuda a vender: para responder al momento por WhatsApp, clasificar contactos y conectar sistemas. La IA y el CRM son las herramientas; lo que medimos son clientes y ventas.'],['¿Tenéis oficina en Mataró?','Nuestra oficina está en Barcelona, a una media hora de Mataró. Trabajamos con empresas de todo el Maresme en persona cuando hace falta, y por videollamada, WhatsApp y correo.'],['¿Atendéis en catalán?','Sí. Trabajamos en catalán, castellano e inglés.']]
   },
   { lang:'ca', file:'consultoria-ia-mataro-ca.html', crumb:'Mataró i Maresme',
-    title:'Consultoria d’IA i automatització a Mataró i el Maresme | Polar Consulting Group',
-    desc:'IA, automatització de WhatsApp, CRM i captació de clients per a empreses de Mataró i el Maresme. Des de Barcelona, a mitja hora. T’atenem en català o castellà.',
-    h1:['IA i automatització','per a empreses del Maresme.'],
-    lead:'Ajudem empreses de Mataró i de tota la comarca a dedicar menys hores a feines manuals i a convertir més consultes en clients: WhatsApp que respon sol, un CRM que es fa servir i publicitat que es mesura.',
-    l_prob:'Què resolem', l_svc:'Què fem', l_who:'Per a qui', l_area:'On treballem', l_faq:'Preguntes freqüents', more:'Més informació →',
-    problems:[['Consultes que es queden sense resposta','WhatsApp, Instagram i formularis reben missatges de nit i el cap de setmana. Si ningú contesta, aquell client acaba en una altra empresa.'],['Massa feina administrativa','Pressupostos, factures i seguiments fets a mà que treuen hores de vendre i d’atendre.'],['Publicitat sense saber què funciona','S’inverteix a Google i a les xarxes, però ningú sap quants clients surten de cada euro.']],
-    svc:[['automatizacion-whatsapp.html','Automatització de WhatsApp','Resposta immediata a cada consulta, qualificació, cites i recordatoris, connectat al teu CRM.'],['implantacion-crm.html','Implantació de CRM','Cada lead, conversa i venda registrats sense feina manual, amb quadres de comandament clars.'],['captacion-leads.html','Captació de clients','Campanyes a Google i a les xarxes, pàgines que converteixen i mesura del retorn de cada euro.'],['agentes-ia.html','Agents d’IA','Automatitzacions a mida per a atenció, vendes i administració, amb revisió humana on cal.']],
-    who:['Comerç i botigues','Hostaleria i turisme de costa','Indústria, tèxtil i distribució','Clíniques i centres de salut','Serveis professionals i immobiliàries'],
+    title:'Més clients per a empreses de Mataró i el Maresme | Polar Consulting Group',
+    desc:'Captació, atenció per WhatsApp i CRM amb seguiment per a empreses de Mataró i el Maresme: més clients i que no se’n perdi cap. T’atenem en català o castellà.',
+    h1:['Més clients al Maresme.','I que no se’n perdi cap.'],
+    lead:'Som un equip de màrqueting, vendes i tecnologia que ajuda empreses de Mataró i de tota la comarca a atraure clients, respondre’ls al moment i tancar més vendes, amb cada euro mesurat.',
+    l_prob:'On es perden els clients', l_svc:'Com funciona', l_who:'Per a qui', l_area:'On treballem', l_faq:'Preguntes freqüents',
+    problems:[['Contactes que esperen','Al Maresme molta gent pregunta fora d’horari: el turista que reserva de nit, qui mira cotxes diumenge o el client de fora que demana una oferta. Si ningú contesta, compra a qui respon primer.'],['Pressupostos que es refreden','S’envia l’oferta i ningú torna a escriure. El seguiment depèn de qui se’n recordi, i el client acaba decidint per un altre.'],['Captació sense mesurar','S’inverteix a Google, a les xarxes o en fires, però ningú pot dir quant costa cada client ni quin canal cal reforçar.']],
+    who:['Indústria, tèxtil i distribució que ven a altres empreses','Concessionaris i tallers','Clíniques i centres de salut','Hotels, càmpings i restauració de la costa','Immobiliàries i serveis professionals'],
     area:'Treballem amb empreses de tot el Maresme: ',
-    area2:'La nostra oficina és a Barcelona, a una mitja hora de Mataró.',
-    faq:[['Teniu oficina a Mataró?','La nostra oficina és a Barcelona, a una mitja hora de Mataró. Treballem amb empreses de tot el Maresme per videotrucada, WhatsApp i correu.'],['Què es pot automatitzar a la meva empresa?','El més habitual és començar per l’atenció per WhatsApp, les cites i recordatoris, els pressupostos, la lectura de factures i els informes. Amb la calculadora del web veus en un minut quantes hores pot recuperar la teva empresa.'],['Quant es triga a veure resultats?','Prioritzem el que té més impacte amb menys esforç, perquè notis el primer canvi aviat i no després de mesos de projecte.'],['Atenem en català?','Sí. Treballem en català, castellà i anglès.']]
+    area2:'La nostra oficina és a Barcelona (carrer de Mallorca, 312), a una mitja hora de Mataró. Us venim a veure quan cal i la resta ho portem per videotrucada i WhatsApp.',
+    faq:[['Per on comenceu?','Per mirar on es perden avui els contactes de la teva empresa: quant es triga a respondre, què passa amb els pressupostos enviats i d’on vénen els clients. Arreglem primer la fuita més cara, abans d’invertir més a atraure contactes.'],['Quant costa?','Ho plantegem com un projecte tancat, des de 5.000 €, en marxa en 3 o 4 setmanes. El preu depèn dels canals i dels sistemes que calgui connectar, i el saps abans de començar.'],['Quina experiència teniu?','Venim de fer créixer un grup de clíniques de 3 a més de 50 centres, on cada consulta sense resposta era un pacient que se n’anava a un altre lloc. Apliquem el mateix a indústria, distribució, automoció, salut i serveis.'],['Feu servir intel·ligència artificial?','Sí, on ajuda a vendre: per respondre al moment per WhatsApp, classificar contactes i connectar sistemes. La IA i el CRM són les eines; el que mesurem són clients i vendes.'],['Teniu oficina a Mataró?','La nostra oficina és a Barcelona, a una mitja hora de Mataró. Treballem amb empreses de tot el Maresme en persona quan cal, i per videotrucada, WhatsApp i correu.'],['Atenem en català?','Sí. Treballem en català, castellà i anglès.']]
   }
 ];
+// Ilustraciones de la página de Mataró y el Maresme: los 4 pasos (es + ca)
+function howLocal(lang){
+  const ca = lang==='ca';
+  const L = ca ? {
+    t1:'Atraure', p1:'Campanyes a Google i a les xarxes per a qui ja busca el que vens al Maresme, i pàgines que converteixen. Cada client, amb el seu cost.',
+    a1:'Contactes de Google, Instagram i LinkedIn entren en un sol lloc amb el cost per client mesurat',
+    ch:['Google','Instagram','LinkedIn'], c1:'Contactes del mes', pill1:'Cost per client, mesurat',
+    t2:'Atendre', p2:'Qui escriu dissabte a la nit o a l’hora de dinar rep resposta al moment per WhatsApp, en català o en castellà.',
+    a2:'Un client escriu per WhatsApp dissabte a la nit i rep resposta al moment',
+    q:['Hola, feu enviaments','a Calella?'], qt:'dissabte 21:15', r:['Sí, en 24 h. Et passo','el pressupost per','aquí mateix?'], rt:'Resposta al moment',
+    t3:'Convertir', p3:'Cada pressupost té seguiment automàtic al CRM: recordatori al client i avís al comercial abans que es refredi.',
+    a3:'Seguiment d’un pressupost: enviat, recordatori automàtic i avís al comercial',
+    c3:'Pressupost · Calella', tl:[['Dia 0','Pressupost enviat'],['Dia 3','Recordatori automàtic'],['Dia 7','Avís al comercial']],
+    t4:'Automatitzar', p4:'Agents d’IA i integracions que connecten el web, WhatsApp, el CRM i l’ERP perquè ningú hagi de teclejar dues vegades.',
+    a4:'Un agent d’IA connecta el web, WhatsApp, el CRM i l’ERP',
+    nodes:['Web','WhatsApp','CRM','ERP'], hub:['Agent','d’IA'], pill4:'Sense teclejar dades',
+    more:'Més informació →'
+  } : {
+    t1:'Atraer', p1:'Campañas en Google y redes para quien ya busca lo que vendes en el Maresme, y páginas que convierten. Cada cliente, con su coste.',
+    a1:'Contactos de Google, Instagram y LinkedIn entran en un solo sitio con el coste por cliente medido',
+    ch:['Google','Instagram','LinkedIn'], c1:'Contactos del mes', pill1:'Coste por cliente, medido',
+    t2:'Atender', p2:'Quien escribe el sábado por la noche o a la hora de comer recibe respuesta al momento por WhatsApp, en catalán o en castellano.',
+    a2:'Un cliente escribe por WhatsApp el sábado por la noche y recibe respuesta al momento',
+    q:['Hola, ¿hacéis envíos','a Calella?'], qt:'sábado 21:15', r:['Sí, en 24 h. ¿Te paso','el presupuesto por','aquí mismo?'], rt:'Respuesta al momento',
+    t3:'Convertir', p3:'Cada presupuesto tiene seguimiento automático en el CRM: recordatorio al cliente y aviso al comercial antes de que se enfríe.',
+    a3:'Seguimiento de un presupuesto: enviado, recordatorio automático y aviso al comercial',
+    c3:'Presupuesto · Calella', tl:[['Día 0','Presupuesto enviado'],['Día 3','Recordatorio automático'],['Día 7','Aviso al comercial']],
+    t4:'Automatizar', p4:'Agentes de IA e integraciones que conectan la web, WhatsApp, el CRM y el ERP para que nadie teclee dos veces lo mismo.',
+    a4:'Un agente de IA conecta la web, WhatsApp, el CRM y el ERP',
+    nodes:['Web','WhatsApp','CRM','ERP'], hub:['Agente','de IA'], pill4:'Sin teclear datos',
+    more:'Ver más →'
+  };
+  const nodePos = [[22,34],[206,34],[22,154],[206,154]];
+  return [
+    [L.t1, L.p1, ilSvg(L.a1,
+      L.ch.map((c,i)=>{const y=36+i*56;return '<rect x="22" y="'+y+'" width="104" height="38" rx="10" fill="'+IL.paper+'" stroke="'+IL.ink+'" stroke-width="2"/>'+
+        '<text x="74" y="'+(y+23)+'" font-size="10" font-weight="700" text-anchor="middle" fill="'+IL.ink+'">'+c+'</text>'+
+        '<path d="M126 '+(y+19)+' C150 '+(y+19)+' 150 106 172 106" stroke="'+IL.ink+'" stroke-width="1.5" fill="none"/>';}).join('')+
+      ilCard(172,46,128,120,L.c1)+
+      '<circle cx="190" cy="92" r="6" fill="'+IL.y+'"/>'+ilBar(202,88,80)+'<circle cx="190" cy="114" r="6" fill="'+IL.dim+'"/>'+ilBar(202,110,62)+'<circle cx="190" cy="136" r="6" fill="'+IL.dim+'"/>'+ilBar(202,132,70)+
+      ilPill(150,182,150,L.pill1,IL.y,IL.ink)), 'captacion-leads.html'],
+    [L.t2, L.p2, ilSvg(L.a2, ilPhone(ca?'Client':'Cliente',
+      '<rect x="98" y="86" width="118" height="44" rx="10" fill="'+IL.soft+'"/>'+ilLines(108,104,L.q,10,IL.ink,14)+
+      '<text x="206" y="142" font-size="8" fill="'+IL.muted+'" text-anchor="end">'+L.qt+'</text>'+
+      '<rect x="104" y="150" width="120" height="56" rx="10" fill="'+IL.ink+'"/>'+ilLines(114,167,L.r,10,IL.paper,14)+
+      '<circle cx="134" cy="218" r="4" fill="'+IL.y+'"/><text x="142" y="221" font-size="8" fill="'+IL.muted+'">'+L.rt+'</text>')), 'automatizacion-whatsapp.html'],
+    [L.t3, L.p3, ilSvg(L.a3,
+      ilCard(26,22,268,186,L.c3)+
+      '<path d="M54 70v88" stroke="'+IL.ink+'" stroke-opacity=".2" stroke-width="2"/>'+
+      L.tl.map((r,i)=>{const y=70+i*44, last=i===2;return (last?'<circle cx="54" cy="'+y+'" r="8" fill="'+IL.y+'" stroke="'+IL.ink+'" stroke-width="1.5"/>':ilCheck(54,y))+
+        '<text x="72" y="'+(y-2)+'" font-size="9" fill="'+IL.muted+'">'+r[0]+'</text>'+
+        '<text x="72" y="'+(y+11)+'" font-size="11" font-weight="700" fill="'+IL.ink+'">'+r[1]+'</text>';}).join('')+
+      '<rect x="190" y="58" width="88" height="24" rx="8" fill="'+IL.ink+'"/><text x="234" y="74" font-size="9" font-weight="700" text-anchor="middle" fill="'+IL.paper+'">CRM</text>'), 'implantacion-crm.html'],
+    [L.t4, L.p4, ilSvg(L.a4,
+      nodePos.map((p,i)=>'<path d="M'+(p[0]+46)+' '+(p[1]+19)+' L160 115" stroke="'+IL.ink+'" stroke-width="1.5" stroke-dasharray="'+(i%2?'0':'4 3')+'" fill="none"/>').join('')+
+      nodePos.map((p,i)=>'<rect x="'+p[0]+'" y="'+p[1]+'" width="92" height="38" rx="10" fill="'+IL.paper+'" stroke="'+IL.ink+'" stroke-width="2"/>'+
+        '<text x="'+(p[0]+46)+'" y="'+(p[1]+23)+'" font-size="10" font-weight="700" text-anchor="middle" fill="'+IL.ink+'">'+L.nodes[i]+'</text>').join('')+
+      '<rect x="114" y="88" width="92" height="54" rx="12" fill="'+IL.ink+'"/><circle cx="130" cy="115" r="6" fill="'+IL.y+'"/>'+
+      ilLines(142,111,L.hub,10,IL.paper,14)+
+      ilPill(104,202,112,L.pill4,IL.y,IL.ink)), 'agentes-ia.html']
+  ].map(h=>[h[0], h[1]+' <a class="row-more" href="/'+h[3]+'">'+L.more+'</a>', h[2]]);
+}
 function localPage(L){
   const t = T[L.lang], pad = i => '0'+(i+1), home = L.lang==='ca' ? '/ca.html' : '/';
   const towns = MARESME_TOWNS.slice(0,-1).join(', ')+(L.lang==='ca'?' i ':' y ')+MARESME_TOWNS[MARESME_TOWNS.length-1]+'.';
@@ -657,7 +717,7 @@ function localPage(L){
     '<div class="hero-cta" data-in style="--d:.55s"><a href="'+home+'#diagnostico" class="btn btn-ink">'+EXPERIENCE[L.lang].calc+'</a><a href="https://wa.me/'+WA+'" class="btn btn-line" target="_blank" rel="noopener">'+t.navcta+'</a></div></div></header>\n'+
     '<main id="main">\n'+
     '<section><div class="wrap"><h2 class="label" data-in>'+L.l_prob+'</h2><div class="rows plain">'+L.problems.map((p,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></article>').join('')+'</div></div></section>\n'+
-    '<section id="serveis"><div class="wrap"><h2 class="label" data-in>'+L.l_svc+'</h2><div class="rows plain">'+L.svc.map((p,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+p[1]+'</h3><p>'+p[2]+' <a class="row-more" href="/'+p[0]+'">'+L.more+'</a></p></article>').join('')+'</div></div></section>\n'+
+    '<section id="serveis"><div class="wrap"><h2 class="label" data-in>'+L.l_svc+'</h2><div class="steps">'+howLocal(L.lang).map((h,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s">'+h[2]+'<span>'+pad(i)+'</span><h3>'+h[0]+'</h3><p>'+h[1]+'</p></div>').join('')+'</div></div></section>\n'+
     '<section><div class="wrap"><h2 class="label" data-in>'+L.l_who+'</h2><ul class="checks">'+L.who.map((x,i)=>'<li data-in style="--d:'+(i*.05)+'s">'+x+'</li>').join('')+'</ul></div></section>\n'+
     '<section id="maresme"><div class="wrap"><h2 class="label" data-in>'+L.l_area+'</h2><div class="prose"><p data-in>'+L.area+towns+'</p><p data-in>'+L.area2+'</p></div></div></section>\n'+
     '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+t.proc.map((p,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s"><span>'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>').join('')+'</div></div></section>\n'+
