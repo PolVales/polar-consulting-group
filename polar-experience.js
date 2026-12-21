@@ -439,9 +439,13 @@
   const reopen = document.getElementById('cookie-open');
   if (reopen) reopen.addEventListener('click', () => { banner.hidden = false; });
   document.addEventListener('click', event => {
-    const link = event.target.closest && event.target.closest('a[href*="wa.me"]');
+    const link = event.target.closest && event.target.closest('a[href*="wa.me"],a[href^="tel:"],a[href^="mailto:"]');
     if (!link) return;
-    if (link.id === 'dg-wa') window.polarTrack('generate_lead', 'Lead', {method: 'whatsapp'});
-    else window.polarTrack('contact_whatsapp', 'Contact');
+    const href = link.getAttribute('href') || '';
+    const params = {placement: link.getAttribute('data-cta') || 'otro', page_path: location.pathname};
+    if (link.id === 'dg-wa') window.polarTrack('generate_lead', 'Lead', {method: 'whatsapp', placement: 'diagnostico', page_path: location.pathname});
+    else if (href.indexOf('tel:') === 0) window.polarTrack('contact_phone', 'Contact', params);
+    else if (href.indexOf('mailto:') === 0) window.polarTrack('contact_email', 'Contact', params);
+    else window.polarTrack('contact_whatsapp', 'Contact', params);
   });
 })();

@@ -270,3 +270,13 @@ nav.away{transform:translateY(-102%)}
 @media(min-width:3000px){:root{--z:1.85}}
 @media(min-width:3700px){:root{--z:2.3}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.js [data-in],.js .row p{opacity:1;translate:none}.js .ln i{transform:none}}
+/* Bloque «Siguiente paso» al final de las guías */
+.guide-cta-wrap{padding-top:0}
+.guide-cta{border:1px solid var(--line);border-radius:14px;padding:28px 22px;display:grid;gap:26px;align-items:center;max-width:1120px}
+.guide-cta-k::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yellow);margin-right:8px;vertical-align:1px}
+.guide-cta h2{font-weight:700;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.045em;line-height:1.05;margin:10px 0 14px}
+.guide-cta-txt p:not(.label){color:#3d3d3d;line-height:1.6;max-width:620px}
+.guide-cta .hero-cta{justify-content:flex-start;margin-top:22px}
+.guide-cta-ill svg{max-width:380px;margin:0 auto!important}
+@media(min-width:900px){.guide-cta{grid-template-columns:1.4fr 1fr;padding:44px 48px;gap:48px}}
+@media(max-width:700px){.guide-cta .hero-cta{flex-direction:column}.guide-cta .hero-cta .btn{flex:none;width:100%}}

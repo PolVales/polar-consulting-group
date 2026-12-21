@@ -325,19 +325,49 @@ function aboutSection(lang){
   const a = ABOUT[lang];
   return '<section class="about" id="equipo"><div class="wrap"><h2 class="label" data-in>'+a.label+'</h2><p class="about-text" data-in>'+a.text+'</p></div></section>';
 }
-function contactButtons(lang){
+function contactButtons(lang, topic, place){
   const t = T[lang];
+  if (topic) return ctaButtons(lang, topic, place||'contacto', true);
   return (BOOKING_URL ? '<a href="'+BOOKING_URL+'" class="btn btn-ink" target="_blank" rel="noopener" data-book>'+t.cta_b1+'</a>' : '')+
-    '<a href="https://wa.me/'+WA+'" class="btn '+(BOOKING_URL?'btn-line':'btn-ink')+'" target="_blank" rel="noopener">'+WAICON+' '+t.wa+'</a><a href="mailto:'+EMAIL+'" class="btn btn-line">'+EMAIL+'</a>';
+    '<a href="https://wa.me/'+WA+'" class="btn '+(BOOKING_URL?'btn-line':'btn-ink')+'" target="_blank" rel="noopener" data-cta="contacto">'+WAICON+' '+t.wa+'</a><a href="mailto:'+EMAIL+'" class="btn btn-line" data-cta="contacto">'+EMAIL+'</a>';
+}
+// Botones de contacto con WhatsApp prellenado (dice desde qué página viene), teléfono y, si se pide, email.
+function ctaButtons(lang, topic, place, mail){
+  const C = { es:{b:'Escríbenos por WhatsApp', m:'Hola, venimos de la página sobre '+topic+' y queremos ver dónde se nos escapan los clientes.', call:'Llamar', subj:'Consulta desde la web: '+topic},
+              ca:{b:'Escriu-nos per WhatsApp', m:'Hola, venim de la pàgina sobre '+topic+' i volem veure on se’ns escapen els clients.', call:'Trucar', subj:'Consulta des del web: '+topic} }[lang];
+  return '<a href="https://wa.me/'+WA+'?text='+encodeURIComponent(C.m)+'" class="btn btn-ink" target="_blank" rel="noopener" data-cta="'+place+'">'+WAICON+' '+C.b+'</a>'+
+    '<a href="tel:+'+WA+'" class="btn btn-line" data-cta="'+place+'">'+C.call+' '+WA_DISPLAY+'</a>'+
+    (mail ? '<a href="mailto:'+EMAIL+'?subject='+encodeURIComponent(C.subj)+'" class="btn btn-line" data-cta="'+place+'">'+EMAIL+'</a>' : '');
+}
+// Bloque «Siguiente paso» después de cada guía: llamada de 20 minutos, WhatsApp prellenado, teléfono y email.
+const GUIDE_CTA = {
+  es:{ k:'Siguiente paso', h:'¿Te suena lo que acabas de leer?',
+       p:'Escríbenos y cuéntanos cómo lo hacéis hoy. En una llamada de 20 minutos te decimos dónde se están perdiendo clientes y por dónde empezaríamos. Si encaja, lo montamos como un proyecto cerrado, desde 5.000 €, en marcha en 3 o 4 semanas.',
+       a:'Conversación por WhatsApp: la empresa escribe desde la guía y acuerda una llamada de 20 minutos',
+       head:'Polar', q:['Hola, venimos de','la guía. ¿Lo vemos?'], r:['Claro. ¿Os va bien','una llamada de','20 minutos?'], ok:'Llamada · 20 min' },
+  ca:{ k:'Següent pas', h:'Et sona el que acabes de llegir?',
+       p:'Escriu-nos i explica’ns com ho feu avui. En una trucada de 20 minuts et diem on s’estan perdent clients i per on començaríem. Si encaixa, ho muntem com un projecte tancat, des de 5.000 €, en marxa en 3 o 4 setmanes.',
+       a:'Conversa per WhatsApp: l’empresa escriu des de la guia i acorda una trucada de 20 minuts',
+       head:'Polar', q:['Hola, venim de','la guia. Ho mirem?'], r:['És clar. Us va bé','una trucada de','20 minuts?'], ok:'Trucada · 20 min' }
+};
+function guideCta(lang, topic){
+  const G = GUIDE_CTA[lang];
+  const ill = ilSvg(G.a, ilPhone(G.head,
+    '<rect x="98" y="86" width="104" height="40" rx="10" fill="'+IL.soft+'"/>'+ilLines(108,103,G.q,10,IL.ink,14)+
+    '<rect x="112" y="136" width="112" height="56" rx="10" fill="'+IL.ink+'"/>'+ilLines(122,154,G.r,10,IL.paper,14)+
+    ilPill(122,202,96,G.ok,IL.y,IL.ink)));
+  return '<section class="guide-cta-wrap"><div class="wrap"><div class="guide-cta" data-in>'+
+    '<div class="guide-cta-txt"><p class="label guide-cta-k">'+G.k+'</p><h2>'+G.h+'</h2><p>'+G.p+'</p><div class="hero-cta">'+ctaButtons(lang, topic, 'guia', true)+'</div></div>'+
+    '<div class="guide-cta-ill">'+ill+'</div></div></div></section>\n';
 }
 function heroCta(lang, topic){
   const C = { es:{b:'¿Dónde se te escapan los clientes?', m:'Hola, queremos ver dónde se nos escapan los clientes'+(topic?' ('+topic+')':'')+'.', call:'Llamar'},
               ca:{b:'On se t’escapen els clients?', m:'Hola, volem veure on se’ns escapen els clients'+(topic?' ('+topic+')':'')+'.', call:'Trucar'} }[lang];
-  return '<div class="hero-cta" data-in style="--d:.55s"><a href="https://wa.me/'+WA+'?text='+encodeURIComponent(C.m)+'" class="btn btn-ink" target="_blank" rel="noopener">'+WAICON+' '+C.b+'</a><a href="tel:+'+WA+'" class="btn btn-line">'+C.call+' '+WA_DISPLAY+'</a></div>';
+  return '<div class="hero-cta" data-in style="--d:.55s"><a href="https://wa.me/'+WA+'?text='+encodeURIComponent(C.m)+'" class="btn btn-ink" target="_blank" rel="noopener" data-cta="cabecera">'+WAICON+' '+C.b+'</a><a href="tel:+'+WA+'" class="btn btn-line" data-cta="cabecera">'+C.call+' '+WA_DISPLAY+'</a></div>';
 }
 function siteFooter(lang, home){
   const t = T[lang], l = LEGAL[lang];
-  return '<a class="wa-float" href="https://wa.me/'+WA+'" aria-label="WhatsApp '+WA_DISPLAY+'" target="_blank" rel="noopener">'+WAICON+'</a>\n'+
+  return '<a class="wa-float" data-cta="flotante" href="https://wa.me/'+WA+'" aria-label="WhatsApp '+WA_DISPLAY+'" target="_blank" rel="noopener">'+WAICON+'</a>\n'+
   '<footer><div class="wrap">'+
     '<div class="foot-top"><div class="foot-lead"><p class="foot-kicker">'+MIN[lang].sub+'</p><a class="foot-mail" href="mailto:'+EMAIL+'">'+EMAIL+'</a></div>'+
     '<div class="foot-cols">'+
@@ -549,7 +579,7 @@ const SVC_SHORT = {
   en:{'automatizacion-whatsapp.html':'WhatsApp automation','implantacion-crm.html':'CRM implementation','captacion-leads.html':'Lead generation','agentes-ia.html':'AI agents'}
 };
 const SERVICES = [
-  { file:'automatizacion-whatsapp.html', short:'Automatización de WhatsApp', row:1, how:HOW_WA,
+  { file:'automatizacion-whatsapp.html', topic:'automatización de WhatsApp', short:'Automatización de WhatsApp', row:1, how:HOW_WA,
     guide:['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp en una empresa: tarifa de Meta por mensaje, consumo de IA, plataforma y un ejemplo de cálculo →'],
     title:'Automatización de WhatsApp para empresas | Polar Consulting Group',
     desc:'Automatizamos la atención y la captación por WhatsApp de tu empresa: respuesta inmediata a cada lead, cualificación, citas y seguimiento, conectado a tu CRM.',
@@ -558,7 +588,7 @@ const SERVICES = [
     problems:[['Leads que se enfrían','Cuando la primera respuesta tarda horas, muchas consultas ya han escrito a otro.'],['Un equipo que repite lo mismo','Horarios, precios, disponibilidad: las mismas preguntas ocupan horas cada semana.'],['Conversaciones sin seguimiento','Sin registro en el CRM, nadie sabe qué se prometió ni a quién hay que volver a escribir.']],
     faq:[["¿Qué se puede automatizar en el WhatsApp de una empresa?","Lo más habitual es la primera respuesta a cada consulta, las preguntas repetidas (horarios, disponibilidad, plazos, documentación), la cualificación del contacto, la reserva de citas, los recordatorios y el seguimiento de presupuestos sin respuesta. Lo que necesita criterio humano pasa a una persona del equipo con todo el contexto de la conversación."],["¿Hace falta la API oficial de WhatsApp Business?","Para automatizar con garantías, sí. La aplicación de WhatsApp Business del móvil sirve para un equipo pequeño que responde a mano; la API permite conectar el número a un asistente de IA, al CRM y a varias personas a la vez. Te ayudamos con el alta y la verificación del número."],["¿El asistente responde cosas que no debe?","El asistente se entrena solo con la información que valida tu empresa y tiene límites claros: si no sabe algo o la consulta es delicada, lo deriva a una persona. Revisamos las conversaciones las primeras semanas para ajustar respuestas."],["¿Cuánto se tarda en ponerlo en marcha?","Un proyecto de automatización de WhatsApp está en marcha en 3 o 4 semanas: diagnóstico, configuración del asistente, integración con el CRM y pruebas con el equipo antes de abrirlo a los clientes. Los costes de la API de Meta y del consumo de IA van aparte, al coste."]],
     includes:['Asistente de IA entrenado con la información de tu negocio','Cualificación de leads y aviso al comercial','Reserva de citas y recordatorios automáticos','Seguimiento de presupuestos y leads sin respuesta','Integración con tu CRM y tus formularios','Panel con volumen, tiempos de respuesta y conversión'] },
-  { file:'implantacion-crm.html', short:'Implantación de CRM', row:2, how:HOW_CRM,
+  { file:'implantacion-crm.html', topic:'implantación de CRM', short:'Implantación de CRM', row:2, how:HOW_CRM,
     title:'Implantación de CRM para empresas | Polar Consulting Group',
     desc:'Implantamos y conectamos tu CRM con la web, WhatsApp y la publicidad para que cada lead y cada venta queden registrados sin trabajo manual.',
     h1:['Un CRM que tu equipo','usa de verdad.'],
@@ -567,7 +597,7 @@ const SERVICES = [
     guide:['crm-empresas-industriales.html','Cómo elegir un CRM para una empresa industrial: criterios, errores frecuentes y preguntas para el proveedor →'],
     faq:[["¿Qué CRM recomendáis?","Depende de cómo vende tu empresa, de los sistemas que ya usas y de quién lo va a usar cada día. Trabajamos con los CRM más extendidos y elegimos contigo el que encaja, sin compromiso con ningún fabricante. Si ya tienes uno, normalmente lo aprovechamos."],["¿Qué pasa con los datos que tenemos en Excel o en otro programa?","Se migran y se limpian: duplicados, contactos sin empresa, campos vacíos. Es una parte del proyecto que conviene hacer bien desde el principio, porque un CRM con datos sucios deja de usarse en pocas semanas."],["¿Cómo conseguís que el equipo lo use?","Reduciendo lo que hay que teclear a mano. Los leads de la web, WhatsApp y la publicidad entran solos, las tareas de seguimiento se crean automáticamente y cada comercial ve solo lo que necesita. Además formamos al equipo con sus propios casos."],["¿Cuánto dura la implantación?","La implantación está en marcha en 3 o 4 semanas para la mayoría de empresas. Si hay integración con el ERP o mucho histórico que migrar, lo planificamos por fases para que el equipo empiece a usarlo cuanto antes."]],
     includes:['Diagnóstico de los procesos comerciales','Configuración del embudo, los campos y los permisos','Migración y limpieza de datos','Integración con web, formularios, WhatsApp y publicidad','Automatizaciones de seguimiento y tareas','Cuadros de mando y formación al equipo'] },
-  { file:'captacion-leads.html', short:'Captación de leads', row:0, how:HOW_LEADS,
+  { file:'captacion-leads.html', topic:'captación de clientes', short:'Captación de leads', row:0, how:HOW_LEADS,
     guide:['por-que-se-pierden-los-leads.html','Por qué se pierden los leads que llegan por la web: los cinco sitios donde se escapa un cliente y cómo evitarlo →'],
     title:'Captación de clientes y leads para empresas | Polar Consulting Group',
     desc:'Más clientes para tu empresa: campañas en Google y redes, páginas que convierten, respuesta al momento a cada lead y el coste por cliente medido.',
@@ -576,7 +606,7 @@ const SERVICES = [
     problems:[['Entran pocos clientes nuevos','El negocio vive del boca a boca y de los clientes de siempre, y no hay un canal que traiga contactos nuevos cada semana.'],['No se sabe cuánto cuesta cada cliente','Se invierte en publicidad, pero nadie puede decir qué campaña acaba en venta y cuál hay que parar.'],['Leads que se pierden por el camino','Muchas veces no hace falta atraer más: los formularios que ya llegan se quedan sin respuesta a tiempo o sin seguimiento.']],
     faq:[["¿Por dónde empezáis?","Por mirar de dónde vienen hoy tus clientes, cuánto cuesta cada uno y dónde se pierden los contactos que ya llegan. Si el agujero está en la respuesta o en el seguimiento, lo arreglamos antes de invertir más en anuncios: atraer más contactos para perderlos igual no hace crecer la empresa."],["¿Qué experiencia tenéis en captación de clientes?","Somos un equipo de marketing, ventas y tecnología que viene de hacer crecer un grupo de clínicas de 3 a más de 50 centros, donde cada consulta sin respuesta era un paciente que se iba a otro sitio. Aplicamos lo mismo a empresas de industria, distribución, salud, automoción y servicios."],["¿Cuánto cuesta?","Lo planteamos como un proyecto cerrado, desde 5.000 €, en marcha en 3 o 4 semanas: estrategia, campañas, páginas de aterrizaje, medición y seguimiento de cada lead. La inversión en anuncios va aparte y se paga directamente a Google, Meta o LinkedIn."],["¿En qué canales hacéis campañas?","Principalmente Google Ads y Meta (Facebook e Instagram), y LinkedIn cuando el cliente es otra empresa. Elegimos los canales según dónde busca tu cliente, no según una plantilla."],["¿La inversión en anuncios está incluida?","No. La inversión publicitaria se paga directamente a Google, Meta o LinkedIn y es tuya: tú decides el presupuesto y lo ves en tus propias cuentas. Nuestro trabajo es la estrategia, las campañas, las páginas de aterrizaje y la medición."],["¿Cómo medís si una campaña funciona?","Seguimos cada lead desde el anuncio hasta el CRM, de forma que se sabe cuánto cuesta cada contacto y cuántos acaban en venta. Con ese dato se decide dónde invertir más y qué campañas parar."],["¿Qué pasa con los leads cuando llegan?","Reciben respuesta automática al momento, quedan registrados en el CRM y el comercial recibe un aviso con los datos. Muchos presupuestos se pierden porque nadie vuelve a escribir: el seguimiento automático evita ese hueco."]],
     includes:['Diagnóstico: de dónde vienen hoy tus clientes y cuánto cuestan','Estrategia de canales y presupuesto','Campañas en Google, Meta y LinkedIn','Páginas de aterrizaje pensadas para convertir','Respuesta al momento y seguimiento automático de cada lead','Coste por cliente medido, del clic a la venta'] },
-  { file:'agentes-ia.html', short:'Agentes de IA', row:3, how:HOW_IA,
+  { file:'agentes-ia.html', topic:'agentes de IA', short:'Agentes de IA', row:3, how:HOW_IA,
     title:'Agentes de IA y automatización de procesos | Polar Consulting Group',
     desc:'Construimos agentes de IA y automatizaciones a medida que se encargan de las tareas repetitivas de tu empresa, con revisión humana donde hace falta.',
     h1:['Agentes de IA','que hacen el trabajo.'],
@@ -615,7 +645,7 @@ function servicePage(s){
     (s.guide ? '<section><div class="wrap"><h2 class="label" data-in>Guía</h2><div class="prose"><p data-in><a href="/'+s.guide[0]+'">'+s.guide[1]+'</a></p></div></div></section>\n' : '')+
     '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+t.proc.map((p,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s"><span>'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>').join('')+'</div></div></section>\n'+
     (s.faq ? '<section id="faq"><div class="wrap"><h2 class="label" data-in>Preguntas frecuentes</h2><div class="rows plain">'+s.faq.map((q,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+q[0]+'</h3><p>'+q[1]+'</p></article>').join('')+'</div></div></section>\n' : '')+
-    '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN.es.contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons('es')+'</div></div></section>\n'+
+    '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN.es.contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons('es', s.topic, 'contacto-servicio')+'</div></div></section>\n'+
     '</main>';
   const svc = {"@type":"Service","name":s.short,"description":s.desc,"url":BASE+'/'+s.file,"areaServed":{"@type":"Country","name":"Spain"},"provider":{"@type":"ProfessionalService","name":"Polar Consulting Group","url":BASE+'/'}};
   const ld = s.faq ? {"@context":"https://schema.org","@graph":[svc,{"@type":"FAQPage","mainEntity":s.faq.map(q=>({"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}}))}]} : Object.assign({"@context":"https://schema.org"},svc);
@@ -729,7 +759,7 @@ function localPage(L){
     (GUIDE_LINKS[L.lang] ? '<section id="guias"><div class="wrap"><h2 class="label" data-in>'+(L.lang==='ca'?'Guies':'Guías')+'</h2><div class="prose"><ul>'+GUIDE_LINKS[L.lang].map(g=>'<li data-in><a href="/'+g[0]+'">'+g[1]+'</a></li>').join('')+'</ul></div></div></section>\n' : '')+
     '<section id="faq"><div class="wrap"><h2 class="label" data-in>'+L.l_faq+'</h2><div class="rows plain">'+L.faq.map((q,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+q[0]+'</h3><p>'+q[1]+'</p></article>').join('')+'</div></div></section>\n'+
     placeSection(L.lang)+
-    '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN[L.lang].contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons(L.lang)+'</div></div></section>\n'+
+    '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN[L.lang].contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons(L.lang, L.lang==='ca'?'empreses de Mataró i el Maresme':'empresas de Mataró y el Maresme', 'contacto-local')+'</div></div></section>\n'+
     '</main>';
   const ld = {"@context":"https://schema.org","@graph":[
     {"@type":"ProfessionalService","@id":BASE+'/#org',"name":"Polar Consulting Group","url":BASE+'/',"email":EMAIL,"telephone":"+"+WA,"image":BASE+'/'+OG_IMAGE,"logo":BASE+'/logo.png',"priceRange":"€€",
@@ -864,7 +894,7 @@ function howCrmIndustrial(lang){
 const ART_WA_ALTS = [['es','cuanto-cuesta-automatizar-whatsapp.html'],['ca','cuanto-cuesta-automatizar-whatsapp-ca.html']];
 const ART_CRM_ALTS = [['es','crm-empresas-industriales.html'],['ca','crm-empresas-industriales-ca.html']];
 const ARTICLES = [
-  { lang:'es', file:'crm-empresas-industriales.html', alts:ART_CRM_ALTS, crumb:'Guías', date:'2026-12-09', updated:'2026-12-16', dateText:'9 de diciembre de 2026 · actualizada el 16 de diciembre de 2026', how:howCrmIndustrial('es'), l_how:'Cómo funciona un CRM industrial bien conectado',
+  { lang:'es', file:'crm-empresas-industriales.html', topic:'el CRM industrial', alts:ART_CRM_ALTS, crumb:'Guías', date:'2026-12-09', updated:'2026-12-16', dateText:'9 de diciembre de 2026 · actualizada el 16 de diciembre de 2026', how:howCrmIndustrial('es'), l_how:'Cómo funciona un CRM industrial bien conectado',
     title:'CRM industrial: cómo elegir el CRM para tu empresa industrial | Polar',
     desc:'Qué debe tener un CRM industrial: conexión con el ERP, ofertas con versiones, cuentas con varios contactos, agentes y avisos de clientes en riesgo. 8 criterios y preguntas para el proveedor.',
     h1:['CRM industrial:','cómo elegir sin equivocarte.'],
@@ -928,7 +958,7 @@ const ARTICLES = [
          ['¿Puedo usar el módulo CRM de mi ERP en lugar de un CRM aparte?','Sí, y a veces es la mejor opción. Conviene probarlo con los comerciales, sobre todo en el móvil, y comprobar si cubre ofertas, agentes y postventa.'],
          ['¿Qué pasa con los datos que tenemos en Excel?','Se pueden migrar, pero antes hay que limpiarlos: eliminar duplicados, unificar nombres de empresa y descartar contactos que ya no existen.']]
   },
-  { lang:'ca', file:'crm-empresas-industriales-ca.html', alts:ART_CRM_ALTS, crumb:'Guies', date:'2026-12-09', updated:'2026-12-16', dateText:'9 de desembre de 2026 · actualitzada el 16 de desembre de 2026', how:howCrmIndustrial('ca'), l_how:'Com funciona un CRM industrial ben connectat',
+  { lang:'ca', file:'crm-empresas-industriales-ca.html', topic:'el CRM industrial', alts:ART_CRM_ALTS, crumb:'Guies', date:'2026-12-09', updated:'2026-12-16', dateText:'9 de desembre de 2026 · actualitzada el 16 de desembre de 2026', how:howCrmIndustrial('ca'), l_how:'Com funciona un CRM industrial ben connectat',
     title:'CRM industrial: com triar el CRM per a la teva empresa industrial | Polar',
     desc:'Què ha de tenir un CRM industrial: connexió amb l’ERP, ofertes amb versions, comptes amb diversos contactes, agents i avisos de clients en risc. 8 criteris i preguntes per al proveïdor.',
     h1:['CRM industrial:','com triar sense equivocar-se.'],
@@ -993,7 +1023,7 @@ const ARTICLES = [
          ['Què passa amb les dades que tenim en Excel?','Es poden migrar, però abans s’han de netejar: eliminar duplicats, unificar noms d’empresa i descartar contactes que ja no existeixen.']]
   }
   ,
-  { lang:'es', file:'cuanto-cuesta-automatizar-whatsapp.html', alts:ART_WA_ALTS, crumb:'Guías', date:'2026-12-11', dateText:'11 de diciembre de 2026', how:howWaCost('es'), l_how:'De qué se compone el coste',
+  { lang:'es', file:'cuanto-cuesta-automatizar-whatsapp.html', topic:'cuánto cuesta automatizar WhatsApp', alts:ART_WA_ALTS, crumb:'Guías', date:'2026-12-11', dateText:'11 de diciembre de 2026', how:howWaCost('es'), l_how:'De qué se compone el coste',
     title:'Cuánto cuesta automatizar WhatsApp en una empresa (2026) | Polar Consulting Group',
     desc:'Qué se paga al automatizar el WhatsApp de una empresa: tarifa de Meta por mensaje en España, consumo de IA, plataforma, puesta en marcha y mantenimiento. Con un ejemplo de cálculo.',
     h1:['Cuánto cuesta automatizar WhatsApp','en una empresa.'],
@@ -1047,7 +1077,7 @@ const ARTICLES = [
          ['¿Los mensajes que envían los clientes también se pagan?','No. Meta solo cobra los mensajes que envía la empresa. Los que escriben los clientes son gratis.'],
          ['¿Cuánto se tarda en tener el WhatsApp automatizado?','Un proyecto de automatización de WhatsApp está en marcha en 3 o 4 semanas: verificación del número, configuración del asistente, conexión con el CRM y pruebas con el equipo.']]
   },
-  { lang:'ca', file:'cuanto-cuesta-automatizar-whatsapp-ca.html', alts:ART_WA_ALTS, crumb:'Guies', date:'2026-12-11', dateText:'11 de desembre de 2026', how:howWaCost('ca'), l_how:'De què es compon el cost',
+  { lang:'ca', file:'cuanto-cuesta-automatizar-whatsapp-ca.html', topic:'quant costa automatitzar WhatsApp', alts:ART_WA_ALTS, crumb:'Guies', date:'2026-12-11', dateText:'11 de desembre de 2026', how:howWaCost('ca'), l_how:'De què es compon el cost',
     title:'Quant costa automatitzar WhatsApp en una empresa (2026) | Polar Consulting Group',
     desc:'Què es paga en automatitzar el WhatsApp d’una empresa: tarifa de Meta per missatge a Espanya, consum d’IA, plataforma, posada en marxa i manteniment. Amb un exemple de càlcul.',
     h1:['Quant costa automatitzar WhatsApp','en una empresa.'],
@@ -1163,7 +1193,7 @@ function howLeadsLost(lang){
 }
 const ART_LEADS_ALTS = [['es','por-que-se-pierden-los-leads.html'],['ca','por-que-se-pierden-los-leads-ca.html']];
 const ARTICLE_LEADS = [
-  { lang:'es', file:'por-que-se-pierden-los-leads.html', alts:ART_LEADS_ALTS, crumb:'Guías', date:'2026-12-14', dateText:'14 de diciembre de 2026', how:howLeadsLost('es'), l_how:'Cómo evitarlo, en cuatro pasos',
+  { lang:'es', file:'por-que-se-pierden-los-leads.html', topic:'los leads que se pierden en la web', alts:ART_LEADS_ALTS, crumb:'Guías', date:'2026-12-14', dateText:'14 de diciembre de 2026', how:howLeadsLost('es'), l_how:'Cómo evitarlo, en cuatro pasos',
     title:'Por qué se pierden los leads que llegan por la web (y cómo evitarlo) | Polar Consulting Group',
     desc:'Los cinco sitios donde una empresa pierde los contactos que ya le han escrito: el buzón compartido, la respuesta tardía, el formulario, el presupuesto sin seguimiento y la falta de medición. Y cómo arreglarlo.',
     h1:['Por qué se pierden los leads','que llegan por la web.'],
@@ -1205,7 +1235,7 @@ const ARTICLE_LEADS = [
          ['¿Una respuesta automática no queda fría?','Depende de lo que diga. “Hemos recibido tu mensaje” no ayuda; una respuesta que resuelve la pregunta habitual o propone una hora para llamar, sí. Lo delicado siempre pasa a una persona.'],
          ['¿Hace falta un CRM para no perder leads?','Para medir y hacer seguimiento de forma fiable, sí, aunque puede ser sencillo. Lo importante es que los contactos entren solos y que las tareas de seguimiento se creen sin que nadie tenga que teclearlas.']]
   },
-  { lang:'ca', file:'por-que-se-pierden-los-leads-ca.html', alts:ART_LEADS_ALTS, crumb:'Guies', date:'2026-12-14', dateText:'14 de desembre de 2026', how:howLeadsLost('ca'), l_how:'Com evitar-ho, en quatre passos',
+  { lang:'ca', file:'por-que-se-pierden-los-leads-ca.html', topic:'els leads que es perden al web', alts:ART_LEADS_ALTS, crumb:'Guies', date:'2026-12-14', dateText:'14 de desembre de 2026', how:howLeadsLost('ca'), l_how:'Com evitar-ho, en quatre passos',
     title:'Per què es perden els leads que arriben pel web (i com evitar-ho) | Polar Consulting Group',
     desc:'Els cinc llocs on una empresa perd els contactes que ja li han escrit: la bústia compartida, la resposta tardana, el formulari, el pressupost sense seguiment i la manca de mesura. I com arreglar-ho.',
     h1:['Per què es perden els leads','que arriben pel web.'],
@@ -1311,7 +1341,7 @@ function howDealer(lang){
 }
 const ART_DEALER_ALTS = [['es','leads-concesionarios.html'],['ca','leads-concesionarios-ca.html']];
 ARTICLES.push(
-  { lang:'es', file:'leads-concesionarios.html', alts:ART_DEALER_ALTS, crumb:'Guías', date:'2026-12-17', dateText:'17 de diciembre de 2026', how:howDealer('es'), l_how:'Cómo funciona, en cuatro pasos',
+  { lang:'es', file:'leads-concesionarios.html', topic:'leads en concesionarios', alts:ART_DEALER_ALTS, crumb:'Guías', date:'2026-12-17', dateText:'17 de diciembre de 2026', how:howDealer('es'), l_how:'Cómo funciona, en cuatro pasos',
     title:'Leads en concesionarios: cómo no perder al cliente que pregunta por un coche | Polar Consulting Group',
     desc:'Dónde pierde un concesionario al cliente que ya ha preguntado por un coche (formulario, mediodía, domingo, tasación, prueba y oferta sin seguimiento) y cómo evitarlo con respuesta al momento, cita y seguimiento.',
     h1:['Leads en concesionarios:','que no se escape quien pregunta por un coche.'],
@@ -1356,7 +1386,7 @@ ARTICLES.push(
          ['¿El asistente de WhatsApp da precios y financiación?','Puede dar la información pública que decidáis (versiones, disponibilidad, horarios, documentación). El precio final, la tasación definitiva y la financiación los da siempre el comercial, que recibe la conversación con todos los datos.'],
          ['¿Cuánto cuesta ponerlo en marcha?','Lo planteamos como un proyecto cerrado, desde 5.000 €, en marcha en 3 o 4 semanas. Los mensajes de WhatsApp que cobra Meta van aparte; están explicados en nuestra guía de costes de WhatsApp.']]
   },
-  { lang:'ca', file:'leads-concesionarios-ca.html', alts:ART_DEALER_ALTS, crumb:'Guies', date:'2026-12-17', dateText:'17 de desembre de 2026', how:howDealer('ca'), l_how:'Com funciona, en quatre passos',
+  { lang:'ca', file:'leads-concesionarios-ca.html', topic:'leads en concessionaris', alts:ART_DEALER_ALTS, crumb:'Guies', date:'2026-12-17', dateText:'17 de desembre de 2026', how:howDealer('ca'), l_how:'Com funciona, en quatre passos',
     title:'Leads en concessionaris: com no perdre el client que pregunta per un cotxe | Polar Consulting Group',
     desc:'On perd un concessionari el client que ja ha preguntat per un cotxe (formulari, migdia, diumenge, taxació, prova i oferta sense seguiment) i com evitar-ho amb resposta al moment, cita i seguiment.',
     h1:['Leads en concessionaris:','que no se n’escapi qui pregunta per un cotxe.'],
@@ -1411,8 +1441,9 @@ function articlePage(A){
     '<main id="main">\n'+
     (A.how ? '<section id="como-funciona"><div class="wrap"><h2 class="label" data-in>'+A.l_how+'</h2><div class="steps">'+A.how.map((h,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s">'+h[2]+'<span>'+pad(i)+'</span><h3>'+h[0]+'</h3><p>'+h[1]+'</p></div>').join('')+'</div></div></section>\n' : '')+
     '<section><div class="wrap"><article class="prose">'+A.body+'</article></div></section>\n'+
+    guideCta(A.lang, A.topic)+
     '<section id="faq"><div class="wrap"><h2 class="label" data-in>'+A.l_faq+'</h2><div class="rows plain">'+A.faq.map((q,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+q[0]+'</h3><p>'+q[1]+'</p></article>').join('')+'</div></div></section>\n'+
-    '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN[A.lang].contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons(A.lang)+'</div></div></section>\n'+
+    '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN[A.lang].contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons(A.lang, A.topic, 'contacto-guia')+'</div></div></section>\n'+
     '</main>';
   const url = BASE+'/'+A.file;
   const ld = {"@context":"https://schema.org","@graph":[
