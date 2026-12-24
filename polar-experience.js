@@ -400,6 +400,46 @@
   update();
 })();
 
+// Autodiagnóstico «¿Cuántos clientes pierdes?»: se calcula en el navegador; solo sale algo si el visitante abre WhatsApp.
+(() => {
+  'use strict';
+  const source = document.getElementById('lq-data'), form = document.getElementById('lq-form');
+  if (!source || !form) return;
+  const D = JSON.parse(source.textContent);
+  const $ = id => document.getElementById(id);
+  const fill = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => values[k]);
+  function update() {
+    let answered = 0, leaks = 0; const bad = [], good = [], lines = [];
+    D.q.forEach(q => {
+      const el = form.querySelector('input[name="lq-' + q.k + '"]:checked');
+      if (!el) return;
+      const o = q.o[+el.value]; answered++;
+      lines.push('· ' + q.s + ': ' + o[0]);
+      if (o[1]) { leaks++; bad.push(q.k); } else good.push(q.s);
+    });
+    const ch = [...form.querySelectorAll('input[name="lq-ch"]:checked')].map(i => D.ch[+i.value]);
+    const done = answered === D.q.length;
+    $('lq-n').textContent = done ? leaks : '–';
+    $('lq-sub').textContent = done ? D.r.lv[leaks === 0 ? 0 : leaks <= 2 ? 1 : 2] : (answered ? fill(D.r.partial, {n: answered}) : D.r.none);
+    const list = $('lq-actions'); list.textContent = '';
+    bad.forEach(k => {
+      const li = document.createElement('li'), b = document.createElement('b'), a = document.createElement('a');
+      a.href = '/' + D.fix[k][2]; a.textContent = D.fix[k][0]; b.append(a); li.append(b, D.fix[k][1]); list.append(li);
+    });
+    $('lq-start').hidden = !bad.length;
+    $('lq-okwrap').hidden = !good.length; $('lq-ok').textContent = good.join(' · ');
+    const msg = [D.m.hi];
+    if (done) msg.push(fill(D.m.res, {n: leaks}));
+    if (lines.length) msg.push('', ...lines);
+    if (ch.length) msg.push('· ' + D.m.ch + ': ' + ch.join(', '));
+    msg.push('', D.m.ask);
+    $('lq-wa').href = 'https://wa.me/' + D.wa + '?text=' + encodeURIComponent(msg.join('\n'));
+  }
+  form.addEventListener('change', () => { if (window.polarTrack) window.polarTrack('autodiagnostico_inicio', null, null, true); }, {once: true});
+  form.addEventListener('change', update);
+  update();
+})();
+
 // Analytics with consent: GA4 and the Meta pixel load only after the visitor accepts.
 (() => {
   'use strict';
@@ -444,6 +484,7 @@
     const href = link.getAttribute('href') || '';
     const params = {placement: link.getAttribute('data-cta') || 'otro', page_path: location.pathname};
     if (link.id === 'dg-wa') window.polarTrack('generate_lead', 'Lead', {method: 'whatsapp', placement: 'diagnostico', page_path: location.pathname});
+    else if (link.id === 'lq-wa') window.polarTrack('generate_lead', 'Lead', {method: 'whatsapp', placement: 'autodiagnostico', page_path: location.pathname});
     else if (href.indexOf('tel:') === 0) window.polarTrack('contact_phone', 'Contact', params);
     else if (href.indexOf('mailto:') === 0) window.polarTrack('contact_email', 'Contact', params);
     else window.polarTrack('contact_whatsapp', 'Contact', params);

@@ -357,7 +357,8 @@ function guideCta(lang, topic){
     '<rect x="112" y="136" width="112" height="56" rx="10" fill="'+IL.ink+'"/>'+ilLines(122,154,G.r,10,IL.paper,14)+
     ilPill(122,202,96,G.ok,IL.y,IL.ink)));
   return '<section class="guide-cta-wrap"><div class="wrap"><div class="guide-cta" data-in>'+
-    '<div class="guide-cta-txt"><p class="label guide-cta-k">'+G.k+'</p><h2>'+G.h+'</h2><p>'+G.p+'</p><div class="hero-cta">'+ctaButtons(lang, topic, 'guia', true)+'</div></div>'+
+    '<div class="guide-cta-txt"><p class="label guide-cta-k">'+G.k+'</p><h2>'+G.h+'</h2><p>'+G.p+'</p><div class="hero-cta">'+ctaButtons(lang, topic, 'guia', true)+'</div>'+
+    (topic !== QUIZ[lang].topic ? '<p class="guide-cta-quiz"><a href="/'+QUIZ_LINK[lang][0]+'">'+(lang==='ca'?'Prefereixes veure-ho abans? Fes l’autodiagnòstic «Quants clients perds?» en 2 minuts →':'¿Prefieres verlo antes? Haz el autodiagnóstico «¿Cuántos clientes pierdes?» en 2 minutos →')+'</a></p>' : '')+'</div>'+
     '<div class="guide-cta-ill">'+ill+'</div></div></div></section>\n';
 }
 function heroCta(lang, topic){
@@ -371,7 +372,7 @@ function siteFooter(lang, home){
   '<footer><div class="wrap">'+
     '<div class="foot-top"><div class="foot-lead"><p class="foot-kicker">'+MIN[lang].sub+'</p><a class="foot-mail" href="mailto:'+EMAIL+'">'+EMAIL+'</a></div>'+
     '<div class="foot-cols">'+
-      '<div class="foot-col"><h5>'+t.foot_links+'</h5><a href="'+home+'#serveis">'+t.nav[0]+'</a><a href="'+home+'#diagnostico">'+EXPERIENCE[lang].calc+'</a><a href="'+home+'#proces">'+t.nav[1]+'</a></div>'+
+      '<div class="foot-col"><h5>'+t.foot_links+'</h5><a href="'+home+'#serveis">'+t.nav[0]+'</a><a href="/'+(QUIZ_LINK[lang]||QUIZ_LINK.es)[0]+'"'+(QUIZ_LINK[lang]?'':' hreflang="es"')+'>'+({es:'¿Cuántos clientes pierdes?',ca:'Quants clients perds?',en:'How many clients do you lose? (ES)'})[lang]+'</a><a href="'+home+'#diagnostico">'+EXPERIENCE[lang].calc+'</a><a href="'+home+'#proces">'+t.nav[1]+'</a></div>'+
       '<div class="foot-col"><h5>'+t.nav[0]+'</h5>'+SERVICES.map(s=>'<a href="/'+s.file+'"'+(lang==='es'?'':' hreflang="es"')+'>'+((SVC_SHORT[lang]||{})[s.file]||s.short)+'</a>').join('')+'</div>'+
       '<div class="foot-col"><h5>'+t.foot_contact+'</h5><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:'+EMAIL+'">Email</a><a href="'+MAPS_URL+'" target="_blank" rel="noopener">C. de Mallorca, 312 · Barcelona</a>'+(LOCAL_LINK[lang] ? '<a href="/'+LOCAL_LINK[lang][0]+'">'+LOCAL_LINK[lang][1]+'</a>' : '')+'</div>'+
       '<div class="foot-col"><h5>'+l[0]+'</h5><a href="/legal.html">'+l[1]+'</a><a href="/legal.html#privacidad">'+l[2]+'</a><a href="/legal.html#cookies">'+l[3]+'</a></div>'+
@@ -1455,6 +1456,151 @@ function articlePage(A){
   return docPage({lang:A.lang, file:A.file, title:A.title, desc:A.desc, body, ld, alts:A.alts});
 }
 
+// ---------- Autodiagnóstico «¿Cuántos clientes pierdes?» (es + ca) ----------
+// 6 preguntas; el resultado se calcula en el navegador y no se envía nada salvo que el visitante abra WhatsApp.
+const QUIZ_ALTS = [['es','cuantos-clientes-pierdes.html'],['ca','cuantos-clientes-pierdes-ca.html']];
+const QUIZ_LINK = { es:['cuantos-clientes-pierdes.html','¿Cuántos clientes pierdes? Autodiagnóstico'], ca:['cuantos-clientes-pierdes-ca.html','Quants clients perds? Autodiagnòstic'] };
+const QUIZ = {
+  es:{ file:'cuantos-clientes-pierdes.html', crumb:'Autodiagnóstico', topic:'el autodiagnóstico',
+    title:'¿Cuántos clientes pierdes? Autodiagnóstico en 2 minutos | Polar Consulting Group',
+    desc:'Seis preguntas para ver en qué puntos se escapan los clientes de tu empresa: tiempo de respuesta, consultas fuera de horario, registro, seguimiento de presupuestos y coste por cliente.',
+    h1:['¿Cuántos clientes pierdes?','Compruébalo en 2 minutos.'],
+    lead:'Seis preguntas sobre qué pasa hoy con cada contacto que llega a tu empresa. Al final ves en qué puntos se escapan clientes y por dónde empezaríamos. Se calcula en tu navegador: no guardamos ni enviamos nada.',
+    l_quiz:'Autodiagnóstico', l_how:'Cómo funciona', l_points:'Los cinco puntos de fuga', l_faq:'Preguntas frecuentes',
+    q:[
+      {k:'resp', t:'¿Cuánto tardáis en responder a una consulta nueva?', s:'Primera respuesta', o:[['Menos de 5 minutos',0],['Menos de 1 hora',1],['El mismo día',1],['Más de un día',1]]},
+      {k:'night', t:'¿Qué pasa con las consultas que llegan de noche o en fin de semana?', s:'Fuera de horario', o:[['Se responden al momento',0],['Se responden al día siguiente',1],['Depende de quién las vea',1]]},
+      {k:'crm', t:'¿Dónde queda registrado cada contacto?', s:'Registro', o:[['En un CRM, automáticamente',0],['En un CRM, a mano',1],['En Excel, el correo o el móvil',1],['No se registra',1]]},
+      {k:'follow', t:'Enviáis un presupuesto y el cliente no contesta. ¿Qué pasa?', s:'Presupuestos sin respuesta', o:[['Hay un seguimiento automático',0],['El comercial insiste cuando puede',1],['No se le vuelve a escribir',1]]},
+      {k:'cost', t:'¿Sabéis cuánto os cuesta conseguir un cliente en cada canal?', s:'Coste por cliente', o:[['Sí, por canal',0],['Más o menos',1],['No',1]]}
+    ],
+    ch:{t:'¿Por dónde os llegan las consultas?', h:'Puedes marcar varias', o:['WhatsApp','Formulario de la web','Teléfono','Email','Anuncios','Recomendación']},
+    r:{kicker:'Tu resultado', of:'de 5', unit:'puntos de fuga', none:'Responde las cinco primeras preguntas para ver tu resultado.', partial:'Llevas {n} de 5 respuestas.',
+       lv:['Pocos puntos de fuga. Aun así, en 20 minutos revisamos si se puede atraer más con el mismo presupuesto.','Hay puntos concretos donde se escapan clientes. Suelen ser los más rápidos de arreglar.','Se están escapando clientes en varios puntos del camino. Antes de invertir más en atraer, conviene tapar estas fugas.'],
+       start:'Por dónde empezaríamos', ok:'Lo que ya tenéis bien',
+       wa:'Enviarnos el resultado por WhatsApp', call:'Llamar', note:'Orientativo, a partir de tus respuestas. No guardamos ni enviamos nada: el mensaje solo sale si abres WhatsApp y lo envías tú.'},
+    fix:{resp:['Respuesta al momento','Un asistente contesta cada consulta en el primer minuto, pregunta lo necesario y avisa al comercial.','automatizacion-whatsapp.html'],
+         night:['Atención también de noche y en fin de semana','Las consultas fuera de horario reciben respuesta y, si hace falta, cita para el primer hueco del lunes.','automatizacion-whatsapp.html'],
+         crm:['Cada contacto, en el CRM sin teclear','Web, WhatsApp, teléfono y anuncios entran solos en el CRM con su origen.','implantacion-crm.html'],
+         follow:['Seguimiento automático de presupuestos','Recordatorios y mensajes programados para que ningún presupuesto se quede sin respuesta.','implantacion-crm.html'],
+         cost:['Coste por cliente medido','Cada lead se sigue del anuncio a la venta para saber qué canal trae clientes y cuál hay que parar.','captacion-leads.html']},
+    m:{hi:'Hola, hemos hecho el autodiagnóstico «¿Cuántos clientes pierdes?» en polarconsultinggroup.com.', res:'Resultado: {n} de 5 puntos de fuga.', ch:'Nos llegan consultas por', ask:'¿Lo vemos en una llamada de 20 minutos?'},
+    how:[['Respondes seis preguntas','Sobre lo que pasa hoy con cada contacto: cuánto tardáis, qué pasa de noche, dónde se apunta, quién sigue los presupuestos y qué sabéis del coste por cliente.'],
+         ['Ves dónde se escapan','El resultado marca cada punto donde se pierde un cliente y lo que ya tenéis bien. Se calcula en tu navegador.'],
+         ['Nos lo envías por WhatsApp','Si quieres, el resultado sale en un mensaje ya escrito. Lo envías tú; sin formularios ni registros.'],
+         ['Llamada de 20 minutos','Revisamos contigo el resultado y te decimos por dónde empezaríamos. Si encaja, proyecto cerrado desde 5.000 €.']],
+    il:{a1:'Una pregunta del autodiagnóstico con varias respuestas', q1:'¿Cuánto tardáis', q1b:'en responder?', a2:'Recorrido de un contacto con los puntos donde se escapa marcados', steps:['Respuesta','Fuera de horario','Registro','Seguimiento','Coste'], leak:'Fuga', a3:'El resultado del autodiagnóstico enviado por WhatsApp', head:'Polar', msg:['Hemos hecho el','autodiagnóstico.','¿Lo vemos?'], rep:['Claro. ¿Os va','bien mañana?'], a4:'Llamada de 20 minutos para revisar el resultado', c4:'Llamada · 20 min', l4:['Dónde se escapan','Por dónde empezar','Qué cuesta'] },
+    points:'<h2>Los cinco puntos de fuga</h2>'+
+      '<p>Casi todas las empresas que facturan varios millones invierten en que les llegue gente: comerciales, ferias, web, anuncios, catálogo. Lo que pasa después de que alguien pregunta suele estar menos cuidado. Este autodiagnóstico mira solo eso: el camino entre la primera consulta y la venta, y los cinco puntos donde más a menudo se pierde un cliente que ya había levantado la mano.</p>'+
+      '<h3>1. La primera respuesta</h3><p>Quien pide un presupuesto rara vez pregunta a una sola empresa. Si escribe a las 10:15 y la respuesta llega a las 13:00, lo normal es que ya esté hablando con otro. No hace falta que la primera respuesta cierre nada: basta con que llegue en el primer minuto, confirme que se ha recibido, pregunte lo que el comercial necesitará saber y diga cuándo le llamarán.</p>'+
+      '<h3>2. Las consultas fuera de horario</h3><p>Muchas consultas llegan cuando el equipo no está: a última hora de la tarde, el sábado por la mañana, en agosto. El gerente que mira proveedores el domingo por la noche escribe a dos o tres empresas. La que le contesta esa misma noche con una cita para el lunes a las 9:30 parte con ventaja.</p>'+
+      '<h3>3. Dónde se apunta cada contacto</h3><p>Si los contactos viven en el correo de cada comercial, en el WhatsApp de su móvil y en un Excel que se actualiza los viernes, no hay forma de saber cuántos llegaron, cuántos se atendieron y cuántos se quedaron por el camino. Un CRM solo funciona si los contactos entran solos, con su origen, sin que nadie tenga que copiarlos.</p>'+
+      '<h3>4. Los presupuestos sin respuesta</h3><p>Es la fuga más cara, porque el cliente ya estaba interesado y el trabajo de preparar la oferta ya está hecho. Cuando el cliente no contesta, la mayoría de equipos insiste una vez, como mucho, y cuando se acuerda. Un seguimiento programado (un recordatorio al comercial a los tres días, un mensaje a la semana) recupera presupuestos que se daban por perdidos.</p>'+
+      '<h3>5. El coste de cada cliente</h3><p>Sin saber cuánto cuesta un cliente en cada canal, el presupuesto de marketing se reparte por costumbre. Medirlo exige seguir cada contacto desde el anuncio o la página por la que entró hasta la factura. Con ese dato se decide dónde poner el siguiente euro y qué hay que parar.</p>'+
+      '<p>Venimos de hacer crecer un grupo de clínicas de 3 a más de 50 centros, donde cada consulta sin respuesta era un paciente que se iba a otro sitio. Revisamos estos cinco puntos en cada empresa con la que empezamos a trabajar, porque suelen ser los más rápidos de arreglar. Si quieres profundizar, lee <a href="/por-que-se-pierden-los-leads.html">por qué se pierden los leads que llegan por la web</a>.</p>',
+    faq:[['¿Qué hacéis con mis respuestas?','Nada: el resultado se calcula en tu navegador y no se guarda ni se envía a ningún sitio. Solo nos llega si pulsas el botón de WhatsApp y envías tú el mensaje ya escrito.'],
+         ['¿Qué quiere decir un punto de fuga?','Un momento del camino entre la primera consulta y la venta en el que, por cómo se trabaja hoy, es fácil que un cliente interesado se vaya a otra empresa. No es una cifra de clientes perdidos: para calcularla hacen falta los datos de tu empresa, y eso es lo que miramos en la llamada.'],
+         ['¿Qué pasa en la llamada de 20 minutos?','Repasamos tu resultado, te preguntamos cómo llegan hoy los clientes y te decimos por dónde empezaríamos. Si encaja, te proponemos un proyecto cerrado, desde 5.000 €, en marcha en 3 o 4 semanas. Si no encaja, te lo decimos.'],
+         ['¿Para qué empresas tiene sentido?','Para empresas que ya reciben consultas cada semana (por web, WhatsApp, teléfono o comerciales) y facturan varios millones: industria, distribución, salud, automoción, inmobiliaria y servicios, en Mataró, el Maresme y Barcelona.']] },
+  ca:{ file:'cuantos-clientes-pierdes-ca.html', crumb:'Autodiagnòstic', topic:'l’autodiagnòstic',
+    title:'Quants clients perds? Autodiagnòstic en 2 minuts | Polar Consulting Group',
+    desc:'Sis preguntes per veure en quins punts s’escapen els clients de la teva empresa: temps de resposta, consultes fora d’horari, registre, seguiment de pressupostos i cost per client.',
+    h1:['Quants clients perds?','Comprova-ho en 2 minuts.'],
+    lead:'Sis preguntes sobre què passa avui amb cada contacte que arriba a la teva empresa. Al final veus en quins punts s’escapen clients i per on començaríem. Es calcula al teu navegador: no desem ni enviem res.',
+    l_quiz:'Autodiagnòstic', l_how:'Com funciona', l_points:'Els cinc punts de fuga', l_faq:'Preguntes freqüents',
+    q:[
+      {k:'resp', t:'Quant trigueu a respondre una consulta nova?', s:'Primera resposta', o:[['Menys de 5 minuts',0],['Menys d’1 hora',1],['El mateix dia',1],['Més d’un dia',1]]},
+      {k:'night', t:'Què passa amb les consultes que arriben de nit o el cap de setmana?', s:'Fora d’horari', o:[['Es responen al moment',0],['Es responen l’endemà',1],['Depèn de qui les vegi',1]]},
+      {k:'crm', t:'On queda registrat cada contacte?', s:'Registre', o:[['En un CRM, automàticament',0],['En un CRM, a mà',1],['En un Excel, el correu o el mòbil',1],['No es registra',1]]},
+      {k:'follow', t:'Envieu un pressupost i el client no contesta. Què passa?', s:'Pressupostos sense resposta', o:[['Hi ha un seguiment automàtic',0],['El comercial insisteix quan pot',1],['No se li torna a escriure',1]]},
+      {k:'cost', t:'Sabeu quant us costa aconseguir un client a cada canal?', s:'Cost per client', o:[['Sí, per canal',0],['Més o menys',1],['No',1]]}
+    ],
+    ch:{t:'Per on us arriben les consultes?', h:'Pots marcar-ne diverses', o:['WhatsApp','Formulari del web','Telèfon','Email','Anuncis','Recomanació']},
+    r:{kicker:'El teu resultat', of:'de 5', unit:'punts de fuga', none:'Respon les cinc primeres preguntes per veure el teu resultat.', partial:'Portes {n} de 5 respostes.',
+       lv:['Pocs punts de fuga. Tot i així, en 20 minuts revisem si es pot atreure més amb el mateix pressupost.','Hi ha punts concrets on s’escapen clients. Solen ser els més ràpids d’arreglar.','S’estan escapant clients en diversos punts del camí. Abans d’invertir més a atreure, convé tapar aquestes fugues.'],
+       start:'Per on començaríem', ok:'El que ja teniu bé',
+       wa:'Envia’ns el resultat per WhatsApp', call:'Trucar', note:'Orientatiu, a partir de les teves respostes. No desem ni enviem res: el missatge només surt si obres WhatsApp i l’envies tu.'},
+    fix:{resp:['Resposta al moment','Un assistent contesta cada consulta el primer minut, pregunta el necessari i avisa el comercial.','automatizacion-whatsapp.html'],
+         night:['Atenció també de nit i el cap de setmana','Les consultes fora d’horari reben resposta i, si cal, cita per al primer forat del dilluns.','automatizacion-whatsapp.html'],
+         crm:['Cada contacte, al CRM sense teclejar','Web, WhatsApp, telèfon i anuncis entren sols al CRM amb el seu origen.','implantacion-crm.html'],
+         follow:['Seguiment automàtic de pressupostos','Recordatoris i missatges programats perquè cap pressupost quedi sense resposta.','implantacion-crm.html'],
+         cost:['Cost per client mesurat','Cada lead se segueix de l’anunci a la venda per saber quin canal porta clients i quin cal aturar.','captacion-leads.html']},
+    m:{hi:'Hola, hem fet l’autodiagnòstic «Quants clients perds?» a polarconsultinggroup.com.', res:'Resultat: {n} de 5 punts de fuga.', ch:'Ens arriben consultes per', ask:'Ho mirem en una trucada de 20 minuts?'},
+    how:[['Respons sis preguntes','Sobre què passa avui amb cada contacte: quant trigueu, què passa de nit, on s’apunta, qui segueix els pressupostos i què sabeu del cost per client.'],
+         ['Veus on s’escapen','El resultat marca cada punt on es perd un client i el que ja teniu bé. Es calcula al teu navegador.'],
+         ['Ens l’envies per WhatsApp','Si vols, el resultat surt en un missatge ja escrit. L’envies tu; sense formularis ni registres.'],
+         ['Trucada de 20 minuts','Revisem amb tu el resultat i et diem per on començaríem. Si encaixa, projecte tancat des de 5.000 €.']],
+    il:{a1:'Una pregunta de l’autodiagnòstic amb diverses respostes', q1:'Quant trigueu', q1b:'a respondre?', a2:'Recorregut d’un contacte amb els punts on s’escapa marcats', steps:['Resposta','Fora d’horari','Registre','Seguiment','Cost'], leak:'Fuga', a3:'El resultat de l’autodiagnòstic enviat per WhatsApp', head:'Polar', msg:['Hem fet','l’autodiagnòstic.','Ho mirem?'], rep:['És clar. Us va','bé demà?'], a4:'Trucada de 20 minuts per revisar el resultat', c4:'Trucada · 20 min', l4:['On s’escapen','Per on començar','Què costa'] },
+    points:'<h2>Els cinc punts de fuga</h2>'+
+      '<p>Gairebé totes les empreses que facturen diversos milions inverteixen perquè els arribi gent: comercials, fires, web, anuncis, catàleg. El que passa després que algú pregunta sol estar menys cuidat. Aquest autodiagnòstic mira només això: el camí entre la primera consulta i la venda, i els cinc punts on més sovint es perd un client que ja havia aixecat la mà.</p>'+
+      '<h3>1. La primera resposta</h3><p>Qui demana un pressupost poques vegades pregunta a una sola empresa. Si escriu a les 10:15 i la resposta arriba a les 13:00, el normal és que ja estigui parlant amb un altre. No cal que la primera resposta tanqui res: n’hi ha prou que arribi el primer minut, confirmi que s’ha rebut, pregunti el que el comercial necessitarà saber i digui quan el trucaran.</p>'+
+      '<h3>2. Les consultes fora d’horari</h3><p>Moltes consultes arriben quan l’equip no hi és: a última hora de la tarda, el dissabte al matí, a l’agost. El gerent que mira proveïdors diumenge a la nit escriu a dues o tres empreses. La que li contesta aquella mateixa nit amb una cita per al dilluns a les 9:30 surt amb avantatge.</p>'+
+      '<h3>3. On s’apunta cada contacte</h3><p>Si els contactes viuen al correu de cada comercial, al WhatsApp del seu mòbil i en un Excel que s’actualitza els divendres, no hi ha manera de saber quants en van arribar, quants es van atendre i quants es van quedar pel camí. Un CRM només funciona si els contactes hi entren sols, amb el seu origen, sense que ningú els hagi de copiar.</p>'+
+      '<h3>4. Els pressupostos sense resposta</h3><p>És la fuga més cara, perquè el client ja estava interessat i la feina de preparar l’oferta ja està feta. Quan el client no contesta, la majoria d’equips insisteixen una vegada, com a molt, i quan se’n recorden. Un seguiment programat (un recordatori al comercial al cap de tres dies, un missatge a la setmana) recupera pressupostos que es donaven per perduts.</p>'+
+      '<h3>5. El cost de cada client</h3><p>Sense saber quant costa un client a cada canal, el pressupost de màrqueting es reparteix per costum. Mesurar-ho exigeix seguir cada contacte des de l’anunci o la pàgina per on va entrar fins a la factura. Amb aquesta dada es decideix on posar el següent euro i què cal aturar.</p>'+
+      '<p>Venim de fer créixer un grup de clíniques de 3 a més de 50 centres, on cada consulta sense resposta era un pacient que se n’anava a un altre lloc. Revisem aquests cinc punts a cada empresa amb què comencem a treballar, perquè solen ser els més ràpids d’arreglar. Si vols aprofundir-hi, llegeix <a href="/por-que-se-pierden-los-leads-ca.html">per què es perden els leads que arriben pel web</a>.</p>',
+    faq:[['Què feu amb les meves respostes?','Res: el resultat es calcula al teu navegador i no es desa ni s’envia enlloc. Només ens arriba si prems el botó de WhatsApp i envies tu el missatge ja escrit.'],
+         ['Què vol dir un punt de fuga?','Un moment del camí entre la primera consulta i la venda en què, per com es treballa avui, és fàcil que un client interessat se’n vagi a una altra empresa. No és una xifra de clients perduts: per calcular-la calen les dades de la teva empresa, i això és el que mirem a la trucada.'],
+         ['Què passa a la trucada de 20 minuts?','Repassem el teu resultat, et preguntem com arriben avui els clients i et diem per on començaríem. Si encaixa, et proposem un projecte tancat, des de 5.000 €, en marxa en 3 o 4 setmanes. Si no encaixa, t’ho diem.'],
+         ['Per a quines empreses té sentit?','Per a empreses que ja reben consultes cada setmana (pel web, WhatsApp, telèfon o comercials) i facturen diversos milions: indústria, distribució, salut, automoció, immobiliària i serveis, a Mataró, el Maresme i Barcelona.']] }
+};
+function howQuiz(lang){
+  const Q = QUIZ[lang], L = Q.il, opts = Q.q[0].o;
+  return [
+    [Q.how[0][0], Q.how[0][1], ilSvg(L.a1,
+      ilCard(26,22,268,186,'')+'<text x="44" y="52" font-size="14" font-weight="700" fill="'+IL.ink+'">'+L.q1+'</text><text x="44" y="70" font-size="14" font-weight="700" fill="'+IL.ink+'">'+L.q1b+'</text>'+
+      opts.map((o,i)=>{const y=88+i*28;return (i===2?ilPill(44,y,150,o[0],IL.ink,IL.paper):ilPill(44,y,150,o[0],IL.paper,IL.ink)+'<rect x="44" y="'+y+'" width="150" height="20" rx="10" fill="none" stroke="'+IL.ink+'" stroke-opacity=".25"/>');}).join('')+
+      '<circle cx="246" cy="62" r="18" fill="'+IL.y+'"/><text x="246" y="67" font-size="13" font-weight="700" text-anchor="middle" fill="'+IL.ink+'">1/6</text>')],
+    [Q.how[1][0], Q.how[1][1], ilSvg(L.a2,
+      ilCard(26,22,268,186,'')+'<line x1="52" y1="52" x2="52" y2="180" stroke="'+IL.ink+'" stroke-opacity=".18" stroke-width="2"/>'+
+      L.steps.map((s,i)=>{const y=52+i*32, bad=(i===0||i===3);return (bad?'<circle cx="52" cy="'+y+'" r="8" fill="'+IL.y+'" stroke="'+IL.ink+'" stroke-width="1.5"/>':ilCheck(52,y))+
+        '<text x="70" y="'+(y+4)+'" font-size="11" font-weight="'+(bad?'700':'500')+'" fill="'+IL.ink+'">'+s+'</text>'+(bad?ilPill(214,y-10,60,L.leak,IL.ink,IL.paper):'');}).join(''))],
+    [Q.how[2][0], Q.how[2][1], ilSvg(L.a3, ilPhone(L.head,
+      '<rect x="112" y="84" width="112" height="56" rx="10" fill="'+IL.ink+'"/>'+ilLines(122,102,L.msg,10,IL.paper,14)+
+      '<rect x="98" y="150" width="104" height="40" rx="10" fill="'+IL.soft+'"/>'+ilLines(108,167,L.rep,10,IL.ink,14)+
+      '<rect x="112" y="200" width="112" height="20" rx="10" fill="'+IL.y+'"/>'+ilBar(124,206,60,IL.ink)))],
+    [Q.how[3][0], Q.how[3][1], ilSvg(L.a4,
+      ilCard(36,22,248,186,'')+ilPill(56,40,120,L.c4,IL.y,IL.ink)+
+      L.l4.map((x,i)=>{const y=92+i*34;return '<rect x="52" y="'+(y-14)+'" width="216" height="28" rx="7" fill="'+IL.soft+'"/>'+ilCheck(70,y)+'<text x="86" y="'+(y+4)+'" font-size="11" fill="'+IL.ink+'">'+x+'</text>';}).join(''))]
+  ];
+}
+function quizPage(lang){
+  const Q = QUIZ[lang], t = T[lang], pad = i => '0'+(i+1), home = lang==='ca' ? '/ca.html' : '/';
+  const radios = (q,qi) => '<fieldset class="fld"><legend><span>'+pad(qi)+' · '+q.t+'</span></legend><div class="chips">'+q.o.map((o,i)=>'<label class="chip"><input type="radio" name="lq-'+q.k+'" value="'+i+'"><span>'+o[0]+'</span></label>').join('')+'</div></fieldset>';
+  const data = {wa:WA, q:Q.q.map(q=>({k:q.k, s:q.s, o:q.o})), ch:Q.ch.o, r:Q.r, fix:Q.fix, m:Q.m};
+  const body = '<header class="hero page-hero" id="top"><div class="wrap"><p class="label"><a href="'+home+'">Polar</a> / '+Q.crumb+'</p>'+
+    '<h1><b class="ln"><i>'+Q.h1[0]+'</i></b> <b class="ln dim"><i>'+Q.h1[1]+'</i></b></h1><p class="lead" data-in style="--d:.45s">'+Q.lead+'</p>'+
+    '<div class="hero-cta" data-in style="--d:.55s"><a href="#autodiagnostico" class="btn btn-ink">'+(lang==='ca'?'Començar':'Empezar')+' ↓</a></div></div></header>\n'+
+    '<main id="main">\n'+
+    '<section class="diag" id="autodiagnostico"><div class="wrap"><p class="section-label" data-in>'+Q.l_quiz+'</p>'+
+    '<div class="diag-grid" data-in style="--d:.1s"><form class="diag-form" id="lq-form" novalidate onsubmit="return false">'+
+      Q.q.map(radios).join('')+
+      '<fieldset class="fld"><legend><span>06 · '+Q.ch.t+'</span><output>'+Q.ch.h+'</output></legend><div class="chips">'+Q.ch.o.map((o,i)=>'<label class="chip"><input type="checkbox" name="lq-ch" value="'+i+'"><span>'+o+'</span></label>').join('')+'</div></fieldset>'+
+    '</form>'+
+    '<aside class="diag-result" id="lq-result" aria-live="polite"><p class="diag-kicker">'+Q.r.kicker+'</p>'+
+      '<p class="diag-big"><span id="lq-n">–</span><small>'+Q.r.of+' '+Q.r.unit+'</small></p>'+
+      '<p class="diag-sub" id="lq-sub">'+Q.r.none+'</p>'+
+      '<div id="lq-start" hidden><p class="diag-kicker diag-kicker-2">'+Q.r.start+'</p><ol class="diag-actions" id="lq-actions"></ol></div>'+
+      '<div id="lq-okwrap" hidden><p class="diag-kicker diag-kicker-2">'+Q.r.ok+'</p><p class="diag-sub" id="lq-ok"></p></div>'+
+      '<div class="diag-cta"><a id="lq-wa" href="https://wa.me/'+WA+'?text='+encodeURIComponent(Q.m.hi+' '+Q.m.ask)+'" class="btn btn-wa" target="_blank" rel="noopener" data-cta="autodiagnostico">'+WAICON+' '+Q.r.wa+'</a>'+
+      '<a href="tel:+'+WA+'" class="btn btn-line" data-cta="autodiagnostico">'+Q.r.call+' '+WA_DISPLAY+'</a></div>'+
+      '<p class="diag-note">'+Q.r.note+'</p>'+
+    '</aside></div></div>'+
+    '<script type="application/json" id="lq-data">'+JSON.stringify(data).replace(/</g,'\\u003c')+'</'+'script></section>\n'+
+    '<section id="como-funciona"><div class="wrap"><h2 class="label" data-in>'+Q.l_how+'</h2><div class="steps">'+howQuiz(lang).map((h,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s">'+h[2]+'<span>'+pad(i)+'</span><h3>'+h[0]+'</h3><p>'+h[1]+'</p></div>').join('')+'</div></div></section>\n'+
+    '<section><div class="wrap"><article class="prose">'+Q.points+'</article></div></section>\n'+
+    guideCta(lang, Q.topic)+
+    '<section id="faq"><div class="wrap"><h2 class="label" data-in>'+Q.l_faq+'</h2><div class="rows plain">'+Q.faq.map((q,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+q[0]+'</h3><p>'+q[1]+'</p></article>').join('')+'</div></div></section>\n'+
+    '</main>';
+  const url = BASE+'/'+Q.file;
+  const ld = {"@context":"https://schema.org","@graph":[
+    {"@type":"WebPage","url":url,"name":Q.title,"description":Q.desc,"inLanguage":lang,"publisher":{"@type":"Organization","name":"Polar Consulting Group","url":BASE+'/'}},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Polar Consulting Group","item":BASE+home},{"@type":"ListItem","position":2,"name":Q.h1[0],"item":url}]},
+    {"@type":"FAQPage","mainEntity":Q.faq.map(q=>({"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}}))}
+  ]};
+  return docPage({lang, file:Q.file, title:Q.title, desc:Q.desc, body, ld, alts:QUIZ_ALTS});
+}
+
 // ---------- Legal page (Spanish). Draft: have it reviewed before relying on it. ----------
 function legalPage(){
   const owner = 'POLAR CONSULTING GROUP 33 SL', addr = 'Carrer Mallorca 312, 2-1, 08037 Barcelona';
@@ -1573,6 +1719,7 @@ SERVICES.forEach(function(s){ fs.writeFileSync(s.file, servicePage(s)); console.
 fs.writeFileSync('legal.html', legalPage()); console.log('wrote legal.html');
 LOCAL.forEach(function(L){ fs.writeFileSync(L.file, localPage(L)); console.log('wrote', L.file); });
 ARTICLES.forEach(function(A){ fs.writeFileSync(A.file, articlePage(A)); console.log('wrote', A.file); });
+['es','ca'].forEach(function(l){ fs.writeFileSync(QUIZ[l].file, quizPage(l)); console.log('wrote', QUIZ[l].file); });
 
 const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+
   ['es','ca','en'].map(function(l){
@@ -1581,6 +1728,7 @@ const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.si
   }).join('\n')+'\n'+
   SERVICES.map(function(s){ return '  <url>\n    <loc>'+BASE+'/'+s.file+'</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>'; }).join('\n')+'\n'+
   LOCAL.map(function(L){ return '  <url>\n    <loc>'+BASE+'/'+L.file+'</loc>\n'+LOCAL_ALTS.map(function(a){return '    <xhtml:link rel="alternate" hreflang="'+a[0]+'" href="'+BASE+'/'+a[1]+'"/>';}).join('\n')+'\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>'; }).join('\n')+'\n'+
+  ['es','ca'].map(function(l){ return '  <url>\n    <loc>'+BASE+'/'+QUIZ[l].file+'</loc>\n'+QUIZ_ALTS.map(function(a){return '    <xhtml:link rel="alternate" hreflang="'+a[0]+'" href="'+BASE+'/'+a[1]+'"/>';}).join('\n')+'\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>'; }).join('\n')+'\n'+
   ARTICLES.map(function(A){ return '  <url>\n    <loc>'+BASE+'/'+A.file+'</loc>\n    <lastmod>'+(A.updated||A.date)+'</lastmod>\n'+A.alts.map(function(a){return '    <xhtml:link rel="alternate" hreflang="'+a[0]+'" href="'+BASE+'/'+a[1]+'"/>';}).join('\n')+'\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>'; }).join('\n')+'\n</urlset>\n';
 fs.writeFileSync('sitemap.xml', sm); console.log('wrote sitemap.xml');
 

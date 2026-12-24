@@ -280,3 +280,5 @@ nav.away{transform:translateY(-102%)}
 .guide-cta-ill svg{max-width:380px;margin:0 auto!important}
 @media(min-width:900px){.guide-cta{grid-template-columns:1.4fr 1fr;padding:44px 48px;gap:48px}}
 @media(max-width:700px){.guide-cta .hero-cta{flex-direction:column}.guide-cta .hero-cta .btn{flex:none;width:100%}}
+.guide-cta-quiz{margin-top:18px;font-size:15px}.guide-cta-quiz a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.diag-actions a{color:inherit;text-underline-offset:3px}
