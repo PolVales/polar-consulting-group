@@ -3,7 +3,7 @@
    Single template + i18n dictionary. Mobile-first, SEO-optimized for Catalonia. */
 const fs = require('fs');
 const crypto = require('crypto');
-const assetVersion = crypto.createHash('sha256').update(fs.readFileSync('polar-experience.css')).update(fs.readFileSync('polar-experience.js')).digest('hex').slice(0,10);
+const assetVersion = crypto.createHash('sha256').update(fs.readFileSync('polar-experience.css')).update(fs.readFileSync('polar-experience.js')).update(fs.readFileSync('everest.css')).update(fs.readFileSync('everest.js')).update(fs.readFileSync('polar-menu.js')).digest('hex').slice(0,10);
 
 const BASE = 'https://polarconsultinggroup.com';
 const EMAIL = 'info@polarconsultinggroup.com';
@@ -31,6 +31,62 @@ const FORM_KEY = 'c070d5d3-1854-4e62-8bfb-cd42bbfa4aaf';
 const WA_DISPLAY = '647 06 98 50';
 const WAICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-4px"><path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.69 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>';
 const FILES = { es: 'index.html', ca: 'ca.html', en: 'en.html' };
+
+// ───────── Portada Everest (solo home) y menú del sitio (todas las páginas) ─────────
+const EV = {
+  es:{ camps:['Campo base · 5.364 m','Campo 1 · 6.065 m','Campo 2 · 6.400 m','Campo 3 · 7.200 m','Cima · 8.849 m'],
+    h:['Cada empresa tiene su <em>Everest</em>.','Nadie sube sin <em>conocer</em> la montaña.','Cuando no se ve nada, manda <em>la ruta</em>.','¿En quién confiarías para subir <em>a tu lado</em>?','Del plan a la <em>cima</em>.'],
+    p:['Para subirlo, la pregunta es siempre la misma: ¿a quién te llevarías de equipo?','Marketing, captación y ventas. Antes de dar un paso estudiamos tu mercado, tus números y tu equipo comercial.','Habrá semanas de niebla. Un plan con etapas y números te dice dónde pisar.','Por encima de las nubes se sube en cordada: campañas, web, CRM y ventas, atados contigo.','Y desde arriba ya se ve el siguiente pico.'],
+    end:'Para subir el Everest, ¿a quién te llevarías de equipo?', cta:'Hablemos de tu Everest', skip:'Saltar la subida', scroll:'Scroll' },
+  ca:{ camps:['Camp base · 5.364 m','Camp 1 · 6.065 m','Camp 2 · 6.400 m','Camp 3 · 7.200 m','Cim · 8.849 m'],
+    h:['Cada empresa té el seu <em>Everest</em>.','Ningú puja sense <em>conèixer</em> la muntanya.','Quan no es veu res, mana <em>la ruta</em>.','En qui confiaries per pujar <em>al teu costat</em>?','Del pla al <em>cim</em>.'],
+    p:['Per pujar-hi, la pregunta és sempre la mateixa: a qui t\'enduries d\'equip?','Màrqueting, captació i vendes. Abans de fer un pas estudiem el teu mercat, els teus números i el teu equip comercial.','Hi haurà setmanes de boira. Un pla amb etapes i números et diu on trepitjar.','Per sobre dels núvols es puja en cordada: campanyes, web, CRM i vendes, lligats amb tu.','I des de dalt ja es veu el pic següent.'],
+    end:'Per pujar l\'Everest, a qui t\'enduries d\'equip?', cta:'Parlem del teu Everest', skip:'Salta la pujada', scroll:'Scroll' },
+  en:{ camps:['Base camp · 5,364 m','Camp 1 · 6,065 m','Camp 2 · 6,400 m','Camp 3 · 7,200 m','Summit · 8,849 m'],
+    h:['Every company has its <em>Everest</em>.','Nobody climbs without <em>knowing</em> the mountain.','When you can\'t see a thing, <em>the route</em> leads.','Who would you trust to climb <em>by your side</em>?','From the plan to the <em>summit</em>.'],
+    p:['To climb it, the question is always the same: who would you take on your team?','Marketing, lead generation and sales. Before taking a step we study your market, your numbers and your sales team.','There will be weeks of fog. A plan with stages and numbers tells you where to step.','Above the clouds you climb roped together: campaigns, website, CRM and sales, tied to you.','And from the top you can already see the next peak.'],
+    end:'To climb Everest, who would you take on your team?', cta:'Let\'s talk about your Everest', skip:'Skip the climb', scroll:'Scroll' }
+};
+const EV_LOGO = fs.readFileSync('logo-white.svg','utf8').replace(/<\?xml[^>]*\?>\s*/,'').replace(/<defs>[\s\S]*?<\/defs>/,'').replace('<svg id="Layer_1" data-name="Layer 1"','<svg class="ev-outro-logo" aria-hidden="true"').replace(/class="cls-1"/g,'class="ev-lw"').replace(/class="cls-2"/g,'class="ev-ly"').trim();
+function everestBlock(lang){
+  const e=EV[lang], attr=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+  const sec=(i)=>'<div class="ev-sec'+(i?'':' on')+'"><div class="ev-copy"><p class="ev-step">'+e.camps[i]+'</p><h2 class="ev-h'+(i?'':' ev-h0')+'">'+e.h[i]+'</h2><p class="ev-lead">'+e.p[i]+'</p>'+(i?'':'<span class="ev-cue">'+e.scroll+'<i></i></span>')+'</div></div>';
+  return '<div id="everest" data-camps="'+attr(JSON.stringify(e.camps))+'"><div class="ev-stage"><canvas id="ev-scene" aria-hidden="true"></canvas><div id="ev-tags" aria-hidden="true"></div><div class="ev-shade"></div><div class="ev-grain"></div>'+
+    '<div id="ev-outro" aria-hidden="true">'+EV_LOGO+'</div><div id="ev-dot" aria-hidden="true"></div><a class="ev-skip" href="#top">'+e.skip+' ↓</a></div>'+
+    '<div class="ev-track">'+[0,1,2,3,4].map(sec).join('')+
+    '<div class="ev-sec ev-end"><div class="ev-copy"><p class="ev-lead">'+e.end+'</p><a class="ev-cta" href="#contacte" data-cta="everest-cierre">'+e.cta+'</a><span class="ev-mail">info@polarconsultinggroup.com</span></div></div>'+
+    '</div></div>';
+}
+const MENU = {
+  es:{ open:'Menú', close:'Cerrar', aria:'Menú principal', what:'Qué hacemos', polar:'Polar', forWho:'Para quién', res:'Recursos', contact:'Contacto', talk:'Hablemos',
+    svc:[['captacion-leads.html','Captación de clientes'],['implantacion-crm.html','Implantación de CRM'],['automatizacion-whatsapp.html','Automatización de WhatsApp'],['agentes-ia.html','Agentes de IA']],
+    home:[['proces','Cómo trabajamos'],['equipo','Quiénes somos'],['caso','Experiencia real'],['donde','Dónde estamos']],
+    who:[['consultoria-ia-mataro.html','Empresas de Mataró y el Maresme'],['crm-empresas-industriales.html','Empresas industriales'],['leads-concesionarios.html','Concesionarios']],
+    guides:[['cuantos-clientes-pierdes.html','Autodiagnóstico: ¿cuántos clientes pierdes?'],['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp'],['por-que-se-pierden-los-leads.html','Por qué se pierden los leads']] },
+  ca:{ open:'Menú', close:'Tanca', aria:'Menú principal', what:'Què fem', polar:'Polar', forWho:'Per a qui', res:'Recursos', contact:'Contacte', talk:'Parlem',
+    svc:[['captacion-leads.html','Captació de clients'],['implantacion-crm.html','Implantació de CRM'],['automatizacion-whatsapp.html','Automatització de WhatsApp'],['agentes-ia.html','Agents d\'IA']],
+    home:[['proces','Com treballem'],['equipo','Qui som'],['caso','Experiència real'],['donde','On som']],
+    who:[['consultoria-ia-mataro-ca.html','Empreses de Mataró i el Maresme'],['crm-empresas-industriales-ca.html','Empreses industrials'],['leads-concesionarios-ca.html','Concessionaris']],
+    guides:[['cuantos-clientes-pierdes-ca.html','Autodiagnòstic: quants clients perds?'],['cuanto-cuesta-automatizar-whatsapp-ca.html','Quant costa automatitzar WhatsApp'],['por-que-se-pierden-los-leads-ca.html','Per què es perden els leads']] },
+  en:{ open:'Menu', close:'Close', aria:'Main menu', what:'What we do', polar:'Polar', forWho:'Who for (in Spanish)', res:'Resources (in Spanish)', contact:'Contact', talk:'Let\'s talk',
+    svc:[['captacion-leads.html','Lead generation'],['implantacion-crm.html','CRM implementation'],['automatizacion-whatsapp.html','WhatsApp automation'],['agentes-ia.html','AI agents']],
+    home:[['proces','How we work'],['equipo','Who we are'],['caso','Real experience'],['donde','Where we are']],
+    who:[['consultoria-ia-mataro.html','Mataró and the Maresme'],['crm-empresas-industriales.html','Industrial companies'],['leads-concesionarios.html','Car dealerships']],
+    guides:[['cuantos-clientes-pierdes.html','Self-check: how many customers do you lose?'],['cuanto-cuesta-automatizar-whatsapp.html','What WhatsApp automation costs'],['por-que-se-pierden-los-leads.html','Why web leads get lost']] }
+};
+Object.keys(MENU).forEach(l=>['svc','who','guides'].forEach(k=>MENU[l][k].forEach(x=>{ if(!fs.existsSync(x[0]) && !/-ca\.html$|\.html$/.test(x[0])) throw new Error('menu: falta '+x[0]); })));
+// home: prefijo para las anclas de la portada ('' en la propia portada, '/' o '/ca.html' en el resto)
+function siteMenu(lang, home){
+  const m=MENU[lang], L=(a,c)=>a.map(x=>'<a class="'+c+'" href="/'+x[0]+'">'+x[1]+'</a>').join('');
+  return '<div class="ev-menu" id="ev-menu" role="navigation" aria-label="'+m.aria+'" hidden><div class="ev-menu-in">'+
+    '<div class="ev-menu-col"><p class="ev-menu-k">'+m.what+'</p>'+L(m.svc,'ev-menu-l')+'</div>'+
+    '<div class="ev-menu-col"><p class="ev-menu-k">'+m.polar+'</p>'+m.home.map(x=>'<a class="ev-menu-s" href="'+home+'#'+x[0]+'">'+x[1]+'</a>').join('')+'<p class="ev-menu-k ev-menu-gap">'+m.forWho+'</p>'+L(m.who,'ev-menu-s')+'</div>'+
+    '<div class="ev-menu-col"><p class="ev-menu-k">'+m.res+'</p>'+L(m.guides,'ev-menu-s')+'<p class="ev-menu-k ev-menu-gap">'+m.contact+'</p><a class="ev-menu-s" href="'+home+'#contacte">'+m.talk+'</a><a class="ev-menu-s" href="mailto:info@polarconsultinggroup.com">info@polarconsultinggroup.com</a><span class="ev-menu-s ev-menu-dim">Carrer de Mallorca, 312 · Barcelona</span></div>'+
+    '</div></div>\n';
+}
+function navBrand(href){ return '<a href="'+href+'" class="brand"><img src="/logo-dark.svg" alt="Polar Consulting Group" class="brand-img ev-d" width="112" height="17"><img src="/logo-white.svg" alt="" class="brand-img ev-w" width="112" height="17"></a>'; }
+function menuButton(lang){ const m=MENU[lang]; return '<button class="ev-menu-btn" id="ev-menu-btn" type="button" aria-expanded="false" aria-controls="ev-menu" data-open="'+m.open+'" data-close="'+m.close+'"><span id="ev-menu-txt">'+m.open+'</span><i></i></button>'; }
+
 const HREF  = { es: '/', ca: '/ca.html', en: '/en.html' };
 const URLS  = { es: BASE + '/', ca: BASE + '/ca.html', en: BASE + '/en.html' };
 const OGLOC = { ca: 'ca_ES', es: 'es_ES', en: 'en_US' };
@@ -417,7 +473,7 @@ function siteFooter(lang, home){
     '<div class="foot-bar"><span>© 2026 Polar Consulting Group</span><span class="foot-bar-r">'+((GA_ID||META_PIXEL)?'<button type="button" class="cookie-open" id="cookie-open">'+CONSENT[lang].open+'</button>':'')+'<a href="#top">'+TOP[lang]+' ↑</a></span></div>'+
   '</div></footer>\n'+
   consentBlock(lang)+
-  '<script src="/polar-experience.js?v='+assetVersion+'" defer></'+'script>\n</body>\n</html>\n';
+  '<script src="/polar-experience.js?v='+assetVersion+'" defer></'+'script>\n<script src="/polar-menu.js?v='+assetVersion+'" defer></'+'script>\n</body>\n</html>\n';
 }
 
 
@@ -748,8 +804,8 @@ function docPage(o){
   (o.ld ? '<script type="application/ld+json">'+JSON.stringify(o.ld)+'</'+'script>\n' : '')+
   '<link rel="stylesheet" href="/polar-experience.css?v='+assetVersion+'">\n</head>\n<body>\n'+
   '<a href="#main" class="skip">'+t.skip+'</a>\n'+
-  '<nav id="nav"><div class="wrap nav-in"><a href="'+home+'" class="brand"><img src="/logo-dark.svg" alt="Polar Consulting Group" class="brand-img" width="112" height="17"></a>'+
-    '<div class="nav-right">'+(o.alts ? '<div class="lang" role="navigation" aria-label="Idioma">'+o.alts.map(a=>'<a href="/'+a[1]+'"'+(a[0]===lang?' class="on" aria-current="true"':'')+' hreflang="'+a[0]+'">'+a[0].toUpperCase()+'</a>').join('')+'</div>' : '')+'<a href="'+home+'#serveis" class="nav-link">'+t.nav[0]+'</a><a href="'+home+'#contacte" class="nav-link">'+MIN[lang].nav+'</a></div></div></nav>\n'+
+  '<nav id="nav"><div class="wrap nav-in">'+navBrand(home)+
+    '<div class="nav-right">'+(o.alts ? '<div class="lang" role="navigation" aria-label="Idioma">'+o.alts.map(a=>'<a href="/'+a[1]+'"'+(a[0]===lang?' class="on" aria-current="true"':'')+' hreflang="'+a[0]+'">'+a[0].toUpperCase()+'</a>').join('')+'</div>' : '')+menuButton(lang)+'</div></div></nav>\n'+siteMenu(lang, home)+
   o.body+'\n'+siteFooter(lang, home);
 }
 
@@ -1809,14 +1865,17 @@ function page(lang){
   '<meta name="twitter:image" content="'+BASE+'/'+OG_IMAGE+'">\n'+
   '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'+
   '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">\n'+
-  '<script>document.documentElement.className="js";setTimeout(function(){document.documentElement.classList.add("shown")},4000)</'+'script>\n'+
+  '<script>document.documentElement.className="js ev-dark";setTimeout(function(){document.documentElement.classList.add("shown")},4000)</'+'script>\n'+
   '<script type="application/ld+json">'+ld(lang)+'</'+'script>\n'+
-  '<link rel="stylesheet" href="/polar-experience.css?v='+assetVersion+'">\n</head>\n<body>\n'+
+  '<link rel="stylesheet" href="/polar-experience.css?v='+assetVersion+'">\n<link rel="stylesheet" href="/everest.css?v='+assetVersion+'">\n'+
+  '<link rel="preload" as="image" href="/everest-poster.jpg" media="(min-width:761px)">\n<link rel="preload" as="image" href="/everest-poster-m.jpg" media="(max-width:760px)">\n</head>\n<body>\n'+
   '<a href="#main" class="skip">'+t.skip+'</a>\n'+
   '<nav id="nav"><div class="wrap nav-in">'+
-    '<a href="#top" class="brand"><img src="/logo-dark.svg" alt="Polar Consulting Group" class="brand-img" width="112" height="17"></a>'+
-    '<div class="nav-right"><div class="lang" role="navigation" aria-label="Idioma">'+langSwitch(lang)+'</div><a href="#contacte" class="nav-link">'+n.nav+'</a></div>'+
+    navBrand('#everest')+
+    '<div class="nav-right"><div class="lang" role="navigation" aria-label="Idioma">'+langSwitch(lang)+'</div>'+menuButton(lang)+'</div>'+
   '</div></nav>\n'+
+  siteMenu(lang, '')+
+  everestBlock(lang)+'\n'+
   immersiveHero(lang)+'\n'+
   '<main id="main">\n'+
   '<section class="statement"><div class="wrap"><p class="reveal" data-reveal>'+n.statement+'</p></div></section>\n'+
@@ -1829,7 +1888,7 @@ function page(lang){
   placeSection(lang)+
   '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+n.contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons(lang)+'</div></div></section>\n'+
   '</main>\n'+
-  siteFooter(lang, '');
+  siteFooter(lang, '').replace('</body>','<script src="/three.min.js" defer></'+'script>\n<script src="/everest.js?v='+assetVersion+'" defer></'+'script>\n</body>');
 }
 
 Object.keys(FILES).forEach(function(lang){ fs.writeFileSync(FILES[lang], page(lang)); console.log('wrote', FILES[lang]); });

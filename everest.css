@@ -35,32 +35,12 @@
 .ev-cta:hover{background:#fff;color:#0b0b0b}
 .ev-mail{display:block;margin-top:14px;font-size:14px;font-weight:600;letter-spacing:-.02em;color:var(--ev-mute)}
 
-/* cabecera sobre la montaña y menú */
-.brand-img.ev-w{display:none}
-html.ev-dark nav,html.ev-menu nav{background:linear-gradient(rgba(11,11,11,.5),rgba(11,11,11,0));backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;color:#fff;transform:none}
-html.ev-menu nav{background:#0b0b0b}
-html.ev-dark .brand-img.ev-w,html.ev-menu .brand-img.ev-w{display:block}
-html.ev-dark .brand-img.ev-d,html.ev-menu .brand-img.ev-d{display:none}
-html.ev-dark .lang a,html.ev-menu .lang a{color:#9a9a9a}
-html.ev-dark .lang .on,html.ev-menu .lang .on{color:#fff}
-.ev-menu-btn{display:inline-flex;align-items:center;gap:12px;background:none;border:0;padding:8px 0;color:inherit;font:inherit;cursor:pointer}
-.ev-menu-btn i{position:relative;width:22px;height:9px}
-.ev-menu-btn i::before,.ev-menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1px;background:currentColor;transition:transform .3s,top .3s}
-.ev-menu-btn i::before{top:0}.ev-menu-btn i::after{top:8px}
-.ev-menu-btn[aria-expanded="true"] i::before{top:4px;transform:rotate(45deg)}
-.ev-menu-btn[aria-expanded="true"] i::after{top:4px;transform:rotate(-45deg)}
-.ev-menu{position:fixed;inset:0;z-index:99;padding-top:72px;background:rgba(11,11,11,.96);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow-y:auto;animation:evMenu .35s ease}
-.ev-menu[hidden]{display:none}
-@keyframes evMenu{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.ev-menu-in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(28px,5vw,80px);max-width:1560px;margin:0 auto;padding:clamp(36px,8vh,96px) clamp(20px,5vw,72px) 56px}
-.ev-menu-col{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
-.ev-menu-k{margin:0 0 8px;font-size:13px;font-weight:600;color:#858585}
-.ev-menu-gap{margin-top:28px}
-.ev-menu-l{font-weight:600;font-size:clamp(1.7rem,3.6vw,3.2rem);line-height:1.04;letter-spacing:-.05em;transition:color .2s}
-.ev-menu-l:hover,a.ev-menu-s:hover{color:#F5CF00}
-.ev-menu-s{font-size:16px;font-weight:600;letter-spacing:-.02em;overflow-wrap:anywhere}
-.ev-menu-dim{color:#c9c9c4}
-@media (max-width:760px){.ev-menu-in{grid-template-columns:1fr;gap:36px}}
+/* cabecera sobre la montaña */
+html.ev-dark nav{background:linear-gradient(rgba(11,11,11,.5),rgba(11,11,11,0));backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;color:#fff;transform:none}
+html.ev-dark .brand-img.ev-w{display:block}
+html.ev-dark .brand-img.ev-d{display:none}
+html.ev-dark .lang a{color:#9a9a9a}
+html.ev-dark .lang .on{color:#fff}
 /* la animación antigua de la portada deja su sitio a la montaña */
 #everest~.hero .media{display:none}
 #everest~.hero{padding-bottom:clamp(56px,9vh,110px)}

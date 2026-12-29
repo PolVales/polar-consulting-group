@@ -282,3 +282,29 @@ nav.away{transform:translateY(-102%)}
 @media(max-width:700px){.guide-cta .hero-cta{flex-direction:column}.guide-cta .hero-cta .btn{flex:none;width:100%}}
 .guide-cta-quiz{margin-top:18px;font-size:15px}.guide-cta-quiz a{color:var(--ink);font-weight:600;text-underline-offset:3px}
 .diag-actions a{color:inherit;text-underline-offset:3px}
+
+/* menú del sitio a pantalla completa */
+.brand-img.ev-w{display:none}
+html.ev-menu nav{background:#0b0b0b;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;color:#fff;transform:none}
+html.ev-menu .brand-img.ev-w{display:block}
+html.ev-menu .brand-img.ev-d{display:none}
+html.ev-menu .lang a{color:#9a9a9a}
+html.ev-menu .lang .on{color:#fff}
+.ev-menu-btn{display:inline-flex;align-items:center;gap:12px;background:none;border:0;padding:8px 0;color:inherit;font:inherit;cursor:pointer}
+.ev-menu-btn i{position:relative;width:22px;height:9px}
+.ev-menu-btn i::before,.ev-menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1px;background:currentColor;transition:transform .3s,top .3s}
+.ev-menu-btn i::before{top:0}.ev-menu-btn i::after{top:8px}
+.ev-menu-btn[aria-expanded="true"] i::before{top:4px;transform:rotate(45deg)}
+.ev-menu-btn[aria-expanded="true"] i::after{top:4px;transform:rotate(-45deg)}
+.ev-menu{position:fixed;inset:0;z-index:99;padding-top:72px;background:rgba(11,11,11,.96);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow-y:auto;animation:evMenu .35s ease}
+.ev-menu[hidden]{display:none}
+@keyframes evMenu{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.ev-menu-in{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(28px,5vw,80px);max-width:1560px;margin:0 auto;padding:clamp(36px,8vh,96px) clamp(20px,5vw,72px) 56px}
+.ev-menu-col{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.ev-menu-k{margin:0 0 8px;font-size:13px;font-weight:600;color:#858585}
+.ev-menu-gap{margin-top:28px}
+.ev-menu-l{font-weight:600;font-size:clamp(1.7rem,3.6vw,3.2rem);line-height:1.04;letter-spacing:-.05em;transition:color .2s}
+.ev-menu-l:hover,a.ev-menu-s:hover{color:#F5CF00}
+.ev-menu-s{font-size:16px;font-weight:600;letter-spacing:-.02em;overflow-wrap:anywhere}
+.ev-menu-dim{color:#c9c9c4}
+@media (max-width:760px){.ev-menu-in{grid-template-columns:1fr;gap:36px}}

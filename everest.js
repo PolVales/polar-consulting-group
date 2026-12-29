@@ -17,13 +17,6 @@
   window.addEventListener('resize',function(){hud(scrollU())});
   hud(scrollU());
 
-  // menú
-  var mb=document.getElementById('ev-menu-btn'),menu=document.getElementById('ev-menu'),mt=document.getElementById('ev-menu-txt');
-  function setMenu(open){menu.hidden=!open;mb.setAttribute('aria-expanded',open?'true':'false');mt.textContent=open?'Cerrar':'Menú';root.style.overflow=open?'hidden':'';root.classList.toggle('ev-menu',open)}
-  mb.addEventListener('click',function(){setMenu(menu.hidden)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){setMenu(false);mb.focus()}});
-  menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
-
   function start3d(){
   var canvas=document.getElementById('ev-scene');
   if(!window.THREE)return;
@@ -181,7 +174,8 @@
   for(i=0;i<=RN;i++){var acc=0,cn=0;for(var j=-3;j<=3;j++){var o=i+j;if(o>=0&&o<=RN){acc+=ry[o];cn++}}
     rp[i].y=Math.max(acc/cn,ry[i])+.22}
   var curve=new THREE.CatmullRomCurve3(rp),TS=520,RS=6;
-  var camps=[{u:0,n:'Campo base · 5.364 m'},{u:.25,n:'Campo 1 · 6.065 m'},{u:.5,n:'Campo 2 · 6.400 m'},{u:.75,n:'Campo 3 · 7.200 m'},{u:1,n:'Cima · 8.849 m'}];
+  var campN=[];try{campN=JSON.parse(ev.getAttribute('data-camps'))||[]}catch(e){}
+  var camps=[0,.25,.5,.75,1].map(function(u,i){return {u:u,n:campN[i]||''}});
   camps.forEach(function(c){c.p=curve.getPointAt(c.u)});
   var cloudY=camps[2].p.y+1.5;
 
