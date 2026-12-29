@@ -16,8 +16,8 @@ const META_PIXEL = '';   // Meta pixel ID (digits only)
 const GSC_TOKEN = 'juLlAJh9K0_stiPG8nZrXq8HyGIZhYMQ4Kn8gs95gsg';    // Google Search Console verification token (content of the meta tag)
 const CONSENT = {
   es:{text:'Usamos cookies de analítica (Google Analytics) para medir las visitas y mejorar la web. Solo se activan si aceptas. <a href="/legal.html#cookies">Más información</a>.', yes:'Aceptar', no:'Rechazar', open:'Cookies'},
-  ca:{text:'Fem servir galetes d’analítica (Google Analytics) per mesurar les visites i millorar el web. Només s’activen si acceptes. <a href="/legal.html#cookies">Més informació</a>.', yes:'Acceptar', no:'Rebutjar', open:'Galetes'},
-  en:{text:'We use analytics cookies (Google Analytics) to measure visits and improve the site. They are only enabled if you accept. <a href="/legal.html#cookies">More information</a>.', yes:'Accept', no:'Reject', open:'Cookies'}
+  ca:{text:'Fem servir galetes d’analítica (Google Analytics) per mesurar les visites i millorar el web. Només s’activen si acceptes. <a href="/legal-ca.html#cookies">Més informació</a>.', yes:'Acceptar', no:'Rebutjar', open:'Galetes'},
+  en:{text:'We use analytics cookies (Google Analytics) to measure visits and improve the site. They are only enabled if you accept. <a href="/legal-en.html#cookies">More information</a>.', yes:'Accept', no:'Reject', open:'Cookies'}
 };
 function consentBlock(lang){
   if (!GA_ID && !META_PIXEL) return '';
@@ -295,7 +295,7 @@ const DIAG = {
     sub:'Uns <b>{eur} €</b> l’any: l’equivalent a <b>{fte}</b> persones a jornada completa.',
     actionsTitle:'Per on començaríem',
     note:'Supòsits: 46 setmanes laborables i un 40 % de les hores repetitives automatitzable. És una estimació orientativa, no un pressupost. No desem cap dada.',
-    waBtn:'Rebre el pla per WhatsApp', mail:{label:'O deixa’ns el teu email i t’ho enviem', ph:'nom@empresa.com', btn:'Envia’m el pla', sending:'Enviant…', sent:'Rebut. T’escriurem amb el pla detallat.', error:'No s’ha pogut enviar. Escriu-nos a '+EMAIL+'.', invalid:'Escriu un email vàlid.', consent:'Farem servir el teu email només per respondre’t. <a href="/legal.html#privacidad">Privacitat</a>.'}, subject:'Diagnòstic d’automatització',
+    waBtn:'Rebre el pla per WhatsApp', mail:{label:'O deixa’ns el teu email i t’ho enviem', ph:'nom@empresa.com', btn:'Envia’m el pla', sending:'Enviant…', sent:'Rebut. T’escriurem amb el pla detallat.', error:'No s’ha pogut enviar. Escriu-nos a '+EMAIL+'.', invalid:'Escriu un email vàlid.', consent:'Farem servir el teu email només per respondre’t. <a href="/legal-ca.html#privacidad">Privacitat</a>.'}, subject:'Diagnòstic d’automatització',
     actions:{
       speed:['Resposta a leads en menys de 5 minuts','Un assistent contesta i qualifica cada consulta a l’instant per WhatsApp o email, i avisa el comercial quan el lead està a punt.'],
       wa:['Atenció automàtica de consultes freqüents','Un agent d’IA resol les preguntes repetides i passa a una persona només el que cal.'],
@@ -319,7 +319,7 @@ const DIAG = {
     sub:'About <b>€{eur}</b> a year: the equivalent of <b>{fte}</b> full-time people.',
     actionsTitle:'Where we would start',
     note:'Assumptions: 46 working weeks and 40% of repetitive hours can be automated. This is a rough estimate, not a quote. We store no data.',
-    waBtn:'Get the plan on WhatsApp', mail:{label:'Or leave your email and we will send it', ph:'name@company.com', btn:'Send me the plan', sending:'Sending…', sent:'Received. We will write to you with the detailed plan.', error:'It could not be sent. Write to us at '+EMAIL+'.', invalid:'Enter a valid email.', consent:'We will use your email only to reply to you. <a href="/legal.html#privacidad">Privacy</a>.'}, subject:'Automation diagnosis',
+    waBtn:'Get the plan on WhatsApp', mail:{label:'Or leave your email and we will send it', ph:'name@company.com', btn:'Send me the plan', sending:'Sending…', sent:'Received. We will write to you with the detailed plan.', error:'It could not be sent. Write to us at '+EMAIL+'.', invalid:'Enter a valid email.', consent:'We will use your email only to reply to you. <a href="/legal-en.html#privacidad">Privacy</a>.'}, subject:'Automation diagnosis',
     actions:{
       speed:['Reply to leads in under 5 minutes','An assistant answers and qualifies every enquiry instantly by WhatsApp or email, and alerts sales when the lead is ready.'],
       wa:['Automatic answers to frequent enquiries','An AI agent handles repeated questions and hands over to a person only what needs one.'],
@@ -414,6 +414,8 @@ function caseSection(lang){
 }
 
 // ---------- Shared chrome for the home page and the Spanish sub-pages ----------
+const LEGAL_FILE = { es:'legal.html', ca:'legal-ca.html', en:'legal-en.html' };
+const LEGAL_ALTS = [['es','legal.html'],['ca','legal-ca.html'],['en','legal-en.html']];
 const LEGAL = { es:['Legal','Aviso legal','Privacidad','Cookies'], ca:['Legal','Avís legal','Privacitat','Galetes'], en:['Legal','Legal notice','Privacy','Cookies'] };
 const TOP = { es:'Volver arriba', ca:'Torna a dalt', en:'Back to top' };
 const ABOUT = {
@@ -481,7 +483,7 @@ function siteFooter(lang, home){
       '<div class="foot-col"><h5>'+t.foot_links+'</h5><a href="'+home+'#serveis">'+t.nav[0]+'</a><a href="/'+(QUIZ_LINK[lang]||QUIZ_LINK.es)[0]+'"'+(QUIZ_LINK[lang]?'':' hreflang="es"')+'>'+({es:'¿Cuántos clientes pierdes?',ca:'Quants clients perds?',en:'How many customers are you losing?'})[lang]+'</a><a href="'+home+'#diagnostico">'+EXPERIENCE[lang].calc+'</a><a href="'+home+'#proces">'+t.nav[1]+'</a></div>'+
       '<div class="foot-col"><h5>'+t.nav[0]+'</h5>'+SERVICES.map(s=>'<a href="/'+svcFile(s,lang)+'">'+((SVC_SHORT[lang]||{})[s.file]||s.short)+'</a>').join('')+'</div>'+
       '<div class="foot-col"><h5>'+t.foot_contact+'</h5><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:'+EMAIL+'">Email</a><a href="'+MAPS_URL+'" target="_blank" rel="noopener">C. de Mallorca, 312 · Barcelona</a>'+(LOCAL_LINK[lang] ? '<a href="/'+LOCAL_LINK[lang][0]+'">'+LOCAL_LINK[lang][1]+'</a>' : '')+'</div>'+
-      '<div class="foot-col"><h5>'+l[0]+'</h5><a href="/legal.html">'+l[1]+'</a><a href="/legal.html#privacidad">'+l[2]+'</a><a href="/legal.html#cookies">'+l[3]+'</a></div>'+
+      '<div class="foot-col"><h5>'+l[0]+'</h5><a href="/'+LEGAL_FILE[lang]+'">'+l[1]+'</a><a href="/'+LEGAL_FILE[lang]+'#privacidad">'+l[2]+'</a><a href="/'+LEGAL_FILE[lang]+'#cookies">'+l[3]+'</a></div>'+
     '</div></div>'+
     '<img src="/logo-white.svg" alt="Polar Consulting Group" class="foot-logo" width="835" height="125">'+
     '<div class="foot-bar"><span>© 2026 Polar Consulting Group</span><span class="foot-bar-r">'+((GA_ID||META_PIXEL)?'<button type="button" class="cookie-open" id="cookie-open">'+CONSENT[lang].open+'</button>':'')+'<a href="#top">'+TOP[lang]+' ↑</a></span></div>'+
@@ -2126,7 +2128,8 @@ function quizPage(lang){
 }
 
 // ---------- Legal page (Spanish). Draft: have it reviewed before relying on it. ----------
-function legalPage(){
+function legalPage(lang){
+  if(lang && lang!=='es') return legalPageTr(lang);
   const owner = 'POLAR CONSULTING GROUP 33 SL', addr = 'Carrer Mallorca 312, 2-1, 08037 Barcelona';
   const body = '<header class="hero page-hero" id="top"><div class="wrap"><h1><b class="ln"><i>Aviso legal,</i></b> <b class="ln dim"><i>privacidad y cookies.</i></b></h1></div></header>\n<main id="main"><section><div class="wrap prose">'+
   '<h2 id="aviso">Aviso legal</h2>'+
@@ -2146,7 +2149,64 @@ function legalPage(){
   '<p>Tu elección se guarda en el almacenamiento local de tu navegador con el nombre <code>polar-consent</code>, para no volver a preguntarte. La calculadora de diagnóstico funciona en tu navegador y no guarda nada.</p>'+
   '<p>Puedes cambiar tu elección cuando quieras con el enlace «Cookies» que aparece al pie de cada página, o borrando los datos de este sitio en tu navegador.</p>'+
   '</div></section></main>';
-  return docPage({file:'legal.html', title:'Aviso legal, privacidad y cookies | Polar Consulting Group', desc:'Aviso legal, política de privacidad y política de cookies de polarconsultinggroup.com.', body});
+  return docPage({file:'legal.html', alts:LEGAL_ALTS, title:'Aviso legal, privacidad y cookies | Polar Consulting Group', desc:'Aviso legal, política de privacidad y política de cookies de polarconsultinggroup.com.', body});
+}
+
+function legalPageTr(lang){
+  const owner = 'POLAR CONSULTING GROUP 33 SL', addr = 'Carrer Mallorca 312, 2-1, 08037 Barcelona', mail = '<a href="mailto:'+EMAIL+'">'+EMAIL+'</a>';
+  const X = lang==='ca' ? {
+    h1:['Avís legal,','privacitat i galetes.'], title:'Avís legal, privacitat i galetes | Polar Consulting Group', desc:'Avís legal, política de privacitat i política de galetes de polarconsultinggroup.com.',
+    a_h:'Avís legal',
+    a:['Aquest lloc web, polarconsultinggroup.com, és titularitat de '+owner+', amb NIF B75764274 i domicili a '+addr+'. Pots contactar a '+mail+'.',
+       'El lloc informa sobre els serveis de consultoria tecnològica de l’empresa. Els textos, el disseny i el codi són propietat del seu titular o es fan servir amb llicència, i no es poden reproduir sense permís.',
+       'La calculadora de diagnòstic ofereix estimacions orientatives a partir de les dades que introdueixes i dels supòsits que s’indiquen al costat del resultat. No constitueix un pressupost ni una garantia de resultats.',
+       'Aquest lloc es regeix per la legislació espanyola.'],
+    p_h:'Política de privacitat',
+    r_h:'Responsable', r:owner+', NIF B75764274, '+addr+'. Contacte: '+mail+'.',
+    d_h:'Quines dades tractem', d:['Les que ens envies amb el formulari del diagnòstic: el teu correu electrònic, el nom de la teva empresa si l’indiques i les respostes de la calculadora.','Les que ens facilites quan ens escrius per WhatsApp o per correu electrònic.','Dades de navegació recollides amb Google Analytics, només si acceptes les galetes.'],
+    w_h:'Per a què i amb quina base', w:'Fem servir les teves dades per respondre a la teva sol·licitud i enviar-te la informació que demanes, sobre la base del teu consentiment i de l’aplicació de mesures prèvies a un possible contracte. Les dades de navegació es fan servir per mesurar l’ús del web, sobre la base del teu consentiment.',
+    q_h:'Qui hi intervé', q:'Per prestar el servei fem servir proveïdors que tracten dades per compte nostre: Web3Forms (enviament del formulari), Google (analítica), GitHub (allotjament del web), el nostre proveïdor de correu electrònic i WhatsApp, si tries escriure’ns per aquest canal. Alguns d’ells poden tractar dades fora de l’Espai Econòmic Europeu. No venem ni cedim les teves dades a tercers per a les seves pròpies finalitats.',
+    t_h:'Quant de temps', t:'Conservem les teves dades mentre duri la relació amb tu o fins que ens demanis que les eliminem, i després només durant els terminis que exigeixi la llei.',
+    y_h:'Els teus drets', y:'Pots accedir a les teves dades, rectificar-les, suprimir-les, oposar-te al seu tractament, limitar-lo o demanar-ne la portabilitat escrivint a '+mail+'. Pots retirar el teu consentiment en qualsevol moment. Si creus que no hem atès bé la teva sol·licitud, pots reclamar davant l’Agència Espanyola de Protecció de Dades (aepd.es).',
+    c_h:'Política de galetes',
+    c:['Aquest lloc no instal·la galetes d’analítica fins que les acceptes. Si acceptes, es carrega Google Analytics, que fa servir galetes pròpies d’aquest domini (com <code>_ga</code>) per distingir visitants i mesurar l’ús del web.',
+       'La teva elecció es desa a l’emmagatzematge local del teu navegador amb el nom <code>polar-consent</code>, per no tornar-t’ho a preguntar. La calculadora de diagnòstic funciona al teu navegador i no desa res.',
+       'Pots canviar la teva elecció quan vulguis amb l’enllaç “Galetes” que apareix al peu de cada pàgina, o esborrant les dades d’aquest lloc al teu navegador.'],
+    note:'Aquest text és una traducció. En cas de discrepància, preval la <a href="/legal.html" hreflang="es">versió en castellà</a>.'
+  } : {
+    h1:['Legal notice,','privacy and cookies.'], title:'Legal notice, privacy and cookies | Polar Consulting Group', desc:'Legal notice, privacy policy and cookie policy for polarconsultinggroup.com.',
+    a_h:'Legal notice',
+    a:['This website, polarconsultinggroup.com, is owned by '+owner+', with Spanish tax ID (NIF) B75764274 and registered address at '+addr+'. You can contact us at '+mail+'.',
+       'The site provides information about the company’s technology consulting services. The texts, design and code belong to the owner or are used under licence, and may not be reproduced without permission.',
+       'The diagnostic calculator gives indicative estimates based on the figures you enter and the assumptions shown next to the result. It is neither a quote nor a guarantee of results.',
+       'This site is governed by Spanish law.'],
+    p_h:'Privacy policy',
+    r_h:'Data controller', r:owner+', NIF B75764274, '+addr+'. Contact: '+mail+'.',
+    d_h:'What data we process', d:['The data you send us with the diagnostic form: your email, your company name if you give it and your answers to the calculator.','The data you give us when you write to us by WhatsApp or email.','Browsing data collected with Google Analytics, only if you accept cookies.'],
+    w_h:'What for and on what basis', w:'We use your data to reply to your request and send you the information you ask for, on the basis of your consent and of taking steps prior to a possible contract. Browsing data is used to measure use of the website, on the basis of your consent.',
+    q_h:'Who is involved', q:'To provide the service we use providers that process data on our behalf: Web3Forms (form delivery), Google (analytics), GitHub (website hosting), our email provider and WhatsApp, if you choose to write to us through that channel. Some of them may process data outside the European Economic Area. We do not sell or pass your data to third parties for their own purposes.',
+    t_h:'How long', t:'We keep your data for as long as our relationship with you lasts or until you ask us to delete it, and afterwards only for the periods required by law.',
+    y_h:'Your rights', y:'You can access your data, rectify it, erase it, object to its processing, restrict it or request its portability by writing to '+mail+'. You can withdraw your consent at any time. If you believe we have not handled your request properly, you can lodge a complaint with the Spanish Data Protection Agency (aepd.es).',
+    c_h:'Cookie policy',
+    c:['This site does not set analytics cookies until you accept them. If you accept, Google Analytics is loaded, which uses first-party cookies on this domain (such as <code>_ga</code>) to distinguish visitors and measure use of the website.',
+       'Your choice is saved in your browser’s local storage under the name <code>polar-consent</code>, so we don’t ask you again. The diagnostic calculator runs in your browser and saves nothing.',
+       'You can change your choice whenever you like with the “Cookies” link at the foot of every page, or by deleting this site’s data in your browser.'],
+    note:'This text is a translation. In the event of any discrepancy, the <a href="/legal.html" hreflang="es">Spanish version</a> prevails.'
+  };
+  const ps = a => a.map(x=>'<p>'+x+'</p>').join('');
+  const body = '<header class="hero page-hero" id="top"><div class="wrap"><h1><b class="ln"><i>'+X.h1[0]+'</i></b> <b class="ln dim"><i>'+X.h1[1]+'</i></b></h1></div></header>\n<main id="main"><section><div class="wrap prose">'+
+  '<p><em>'+X.note+'</em></p>'+
+  '<h2 id="aviso">'+X.a_h+'</h2>'+ps(X.a)+
+  '<h2 id="privacidad">'+X.p_h+'</h2>'+
+  '<h3>'+X.r_h+'</h3><p>'+X.r+'</p>'+
+  '<h3>'+X.d_h+'</h3><ul>'+X.d.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
+  '<h3>'+X.w_h+'</h3><p>'+X.w+'</p>'+
+  '<h3>'+X.q_h+'</h3><p>'+X.q+'</p>'+
+  '<h3>'+X.t_h+'</h3><p>'+X.t+'</p>'+
+  '<h3>'+X.y_h+'</h3><p>'+X.y+'</p>'+
+  '<h2 id="cookies">'+X.c_h+'</h2>'+ps(X.c)+
+  '</div></section></main>';
+  return docPage({lang, file:LEGAL_FILE[lang], title:X.title, desc:X.desc, body, alts:LEGAL_ALTS});
 }
 
 function ld(lang){
@@ -2245,6 +2305,7 @@ fs.writeFileSync('es.html', '<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta ch
 
 SERVICES.forEach(function(s){ ['es','ca','en'].forEach(function(l){ fs.writeFileSync(svcFile(s,l), servicePage(s,l)); console.log('wrote', svcFile(s,l)); }); });
 fs.writeFileSync('legal.html', legalPage()); console.log('wrote legal.html');
+['ca','en'].forEach(l=>{ fs.writeFileSync(LEGAL_FILE[l], legalPage(l)); console.log('wrote '+LEGAL_FILE[l]); });
 LOCAL.forEach(function(L){ fs.writeFileSync(L.file, localPage(L)); console.log('wrote', L.file); });
 ARTICLES.forEach(function(A){ fs.writeFileSync(A.file, articlePage(A)); console.log('wrote', A.file); });
 ['es','ca','en'].forEach(function(l){ fs.writeFileSync(QUIZ[l].file, quizPage(l)); console.log('wrote', QUIZ[l].file); });
