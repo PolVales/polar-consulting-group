@@ -72,7 +72,7 @@ const MENU = {
   en:{ open:'Menu', close:'Close', aria:'Main menu', what:'What we do', polar:'Polar', forWho:'Who for', res:'Resources', contact:'Contact', talk:'Let\'s talk',
     svc:[['captacion-leads-en.html','Lead generation'],['implantacion-crm-en.html','CRM implementation'],['automatizacion-whatsapp-en.html','WhatsApp automation'],['agentes-ia-en.html','AI agents']],
     home:[['proces','How we work'],['equipo','Who we are'],['caso','Real experience'],['donde','Where we are']],
-    who:[['consultoria-ia-mataro-en.html','Mataró and the Maresme'],['crm-empresas-industriales-en.html','Industrial companies'],['leads-concesionarios.html','Car dealerships (ES)']],
+    who:[['consultoria-ia-mataro-en.html','Mataró and the Maresme'],['crm-empresas-industriales-en.html','Industrial companies'],['leads-concesionarios-en.html','Car dealerships']],
     guides:[['cuantos-clientes-pierdes-en.html','Self-check: how many customers are you losing?'],['cuanto-cuesta-automatizar-whatsapp-en.html','What WhatsApp automation costs'],['por-que-se-pierden-los-leads-en.html','Why web leads get lost']] }
 };
 Object.keys(MENU).forEach(l=>['svc','who','guides'].forEach(k=>MENU[l][k].forEach(x=>{ if(!fs.existsSync(x[0]) && !/-ca\.html$|\.html$/.test(x[0])) throw new Error('menu: falta '+x[0]); })));
@@ -1721,6 +1721,19 @@ function howDealer(lang){
     t4:'Oferta amb seguiment fins a la decisió', p4:'Després de l’oferta i la taxació, el sistema recorda, escriu i crea la trucada. Si el client respon, s’atura.',
     a4:'Línia de temps del seguiment d’una oferta: oferta, missatge i trucada',
     c4:'Oferta enviada', tl:[['Dia 0','Oferta i taxació'],['Dia 2','Missatge amb el dubte resolt'],['Dia 5','Tasca: trucar']], stop:'Si respon, s’atura'
+  } : lang==='en' ? {
+    t1:'A reply even when the showroom is closed', p1:'Anyone asking about a model at lunchtime or on a Sunday gets a reply straight away and a proposed visit.',
+    a1:'A customer asks about a model on WhatsApp on a Sunday and gets a reply straight away',
+    q:['Do you have the','hybrid to test drive?'], qt:'Sunday 12:40', r:['Yes, in Mataró. Does','Saturday at 10:30','or 12:00 suit you?'], rt:'Reply · 12:40',
+    t2:'Test drive booked and reminded', p2:'The test drive goes into the site’s calendar with the model and the salesperson, and the customer gets the reminder the day before.',
+    a2:'Test drive booked for Saturday with a reminder to the customer',
+    c2:'Test drive calendar', days:['Th','Fr','Sa','Su'], slot:'10:30', rem:['Reminder sent','Friday, 10:30'],
+    t3:'Every lead to the right salesperson', p3:'Website, used-car portals and WhatsApp come into the same place and go to the salesperson for that brand and site.',
+    a3:'Leads from the website, the portals and WhatsApp assigned to the site’s salesperson',
+    src:['Brand website','Used-car portals','WhatsApp'], to:['Salesperson','Mataró · new cars'], pill:'Instant alert',
+    t4:'An offer followed up until the decision', p4:'After the offer and the valuation, the system reminds, writes and creates the call. If the customer replies, it stops.',
+    a4:'Follow-up timeline for an offer: offer, message and call',
+    c4:'Offer sent', tl:[['Day 0','Offer and valuation'],['Day 2','Message answering the doubt'],['Day 5','Task: call']], stop:'If they reply, it stops'
   } : {
     t1:'Respuesta aunque la exposición esté cerrada', p1:'Quien pregunta por un modelo a mediodía o en domingo recibe respuesta al momento y una propuesta de visita.',
     a1:'Un cliente pregunta por WhatsApp por un modelo en domingo y recibe respuesta al momento',
@@ -1765,7 +1778,7 @@ function howDealer(lang){
       '<rect x="72" y="178" width="140" height="20" rx="10" fill="'+IL.soft+'"/><text x="142" y="192" font-size="9" font-weight="700" text-anchor="middle" fill="'+IL.ink+'">'+L.stop+'</text>')]
   ];
 }
-const ART_DEALER_ALTS = [['es','leads-concesionarios.html'],['ca','leads-concesionarios-ca.html']];
+const ART_DEALER_ALTS = [['es','leads-concesionarios.html'],['ca','leads-concesionarios-ca.html'],['en','leads-concesionarios-en.html']];
 ARTICLES.push(
   { lang:'es', file:'leads-concesionarios.html', topic:'leads en concesionarios', alts:ART_DEALER_ALTS, crumb:'Guías', date:'2026-12-17', dateText:'17 de diciembre de 2026', how:howDealer('es'), l_how:'Cómo funciona, en cuatro pasos',
     title:'Leads en concesionarios: cómo no perder al cliente que pregunta por un coche | Polar Consulting Group',
@@ -1811,6 +1824,51 @@ ARTICLES.push(
     faq:[['¿Qué pasa si la marca ya nos obliga a usar su CRM de leads?','Se mantiene. Lo que añadimos es la respuesta inmediata, la reserva de la prueba y el seguimiento de las ofertas, conectados con ese sistema para que los datos no se copien a mano.'],
          ['¿El asistente de WhatsApp da precios y financiación?','Puede dar la información pública que decidáis (versiones, disponibilidad, horarios, documentación). El precio final, la tasación definitiva y la financiación los da siempre el comercial, que recibe la conversación con todos los datos.'],
          ['¿Cuánto cuesta ponerlo en marcha?','Lo planteamos como un proyecto cerrado, desde 5.000 €, en marcha en 3 o 4 semanas. Los mensajes de WhatsApp que cobra Meta van aparte; están explicados en nuestra guía de costes de WhatsApp.']]
+  },
+  { lang:'en', file:'leads-concesionarios-en.html', topic:'car dealership leads', alts:ART_DEALER_ALTS, crumb:'Guides', date:'2026-12-17', dateText:'17 December 2026', how:howDealer('en'), l_how:'How it works, in four steps',
+    title:'Dealership leads: how not to lose the customer who asks about a car | Polar Consulting Group',
+    desc:'Where a car dealership loses the customer who has already asked about a car (form, lunchtime, Sunday, valuation, test drive and offer with no follow-up) and how to prevent it with an instant reply, an appointment and follow-up.',
+    h1:['Dealership leads:','don’t let the person asking about a car slip away.'],
+    lead:'A dealership invests in the brand, the portals and the showroom so that someone asks about a car. This guide explains at which moments that customer is lost after asking, how to check it in a quarter of an hour and what to change so it doesn’t happen again.',
+    l_faq:'Frequently asked questions',
+    body:
+'<h2>The customer has already chosen who to ask</h2>'+
+'<p>Anyone who lands on a dealership’s website or a used-car portal has already done a good part of the search: they know which model interests them, have compared prices and have an idea of what their current car is worth. When they ask, they don’t usually ask just one dealership. They write to two or three on the same day and go ahead with the one that first gives them a useful answer and a time to come and see it.</p>'+
+'<p>That is why, in this sector, the sale is often decided in the first hours after the enquiry, not in the showroom. And almost all the leaks recur at the same six moments.</p>'+
+'<h2>The six moments where a customer is lost</h2>'+
+'<h3>1. The form that promises a call</h3>'+
+'<p>“An adviser will contact you as soon as possible” is the most common message on dealership websites. The customer doesn’t know whether they will be called in ten minutes or on Monday, or on which number, and meanwhile keeps asking elsewhere. If the call also comes while they are at work and they don’t pick up, the contact goes cold without anyone noting it.</p>'+
+'<h3>2. Lunchtime, evenings and Sunday</h3>'+
+'<p>Many showrooms close at lunchtime and on Sundays, which is exactly when a lot of people have time to look at cars from the sofa. An enquiry that arrives on Sunday at noon and is answered mid-morning on Monday competes at a disadvantage against the dealership that replied on the spot.</p>'+
+'<h3>3. One phone per site and calls nobody returns</h3>'+
+'<p>When a group has several sites or several brands, each with its own phone, the customer calls the first one they find. If it isn’t the site that has the car, they are transferred, told they will be called back or given another number. Missed calls out of hours are rarely logged with the name of the caller and the car they were after.</p>'+
+'<h3>4. The trade-in valuation that takes too long</h3>'+
+'<p>For many buyers, what they will get for their car decides the purchase as much as the price of the new one. If getting a rough figure means waiting for a valuer to look at the photos or coming in person, the customer who only wanted an idea goes with whoever gives it first. You don’t need to give the final price by message; you do need to collect the details and photos straight away and say when the valuation will arrive.</p>'+
+'<h3>5. The unconfirmed test drive</h3>'+
+'<p>A test drive agreed by phone with no reminder is a test drive that may not happen. The customer forgets, changes plans or goes with another option, and the salesperson discovers the gap when it can no longer be filled.</p>'+
+'<h3>6. The offer sent and forgotten</h3>'+
+'<p>This is the most expensive leak, because the customer has already come in, driven the car and has an offer. If they don’t reply, follow-up depends on the salesperson remembering amid the day’s sales, handovers and after-sales. Often the customer hasn’t said no: they had a doubt about the finance or the delivery time and nobody resolved it in time.</p>'+
+'<h2>A fifteen-minute test</h2>'+
+'<p>Before changing anything, check how the customer experiences it:</p>'+
+'<ol><li>Fill in the form on your own website on a Saturday afternoon, under another name, asking about a specific model. Note when and how you get a reply.</li>'+
+'<li>Message the WhatsApp or call the site at lunchtime or on a Sunday and see what the customer receives.</li>'+
+'<li>Ask for the list of offers handed over in the last month that still have no reply and ask who was meant to follow up.</li>'+
+'<li>Ask how many leads came in last month from the website, the portals and the phone, and how many ended in a sale.</li></ol>'+
+'<p>If any answer is “it depends on the salesperson”, “we don’t know” or “each site looks after that”, there are sales going to another dealership right there.</p>'+
+'<h2>How to fix it</h2>'+
+'<p>It isn’t about having someone glued to the phone, but about the system doing the repetitive part and leaving the salesperson what needs judgement:</p>'+
+'<ul><li><strong>An instant reply, at any hour.</strong> A WhatsApp with an AI assistant trained on your stock, opening hours and terms answers the usual questions (whether there are units, versions, opening hours, paperwork), collects the trade-in details and proposes a time to come in. What needs a person, such as the final price or the finance, goes to the salesperson.</li>'+
+'<li><strong>Test drive booked and reminded.</strong> The test drive is booked in the site’s calendar with the model and the salesperson, and the customer gets the reminder the day before with the address.</li>'+
+'<li><strong>One place for all leads.</strong> Website, portals, WhatsApp and missed calls come into the same place and are assigned to the salesperson for that brand and site, who gets the alert straight away.</li>'+
+'<li><strong>Follow-up on every offer.</strong> After the offer, the message and the call are scheduled. If the customer replies, the sequence stops. That way no offer goes unanswered because the salesperson was busy with another handover.</li>'+
+'<li><strong>Source of each sale.</strong> Every lead keeps where it came from, so you know which portal or campaign brings sales and which only brings enquiries.</li></ul>'+
+'<h2>If the brand already gives you a CRM</h2>'+
+'<p>Many dealerships work with the lead management system the brand imposes and with their own DMS. There is no need to replace them. What is almost always missing is what happens before and after: the instant reply on WhatsApp, the test drive booking, the leads from used-car portals and the follow-up on offers. It is connected to what you already have so the salesperson doesn’t have to copy data from one place to another.</p>'+
+'<h2>How we do it at Polar</h2>'+
+'<p>We are a marketing, sales and technology team that comes from growing a clinic group from 3 to more than 50 centres, a business that, like a dealership, lives on appointments and on replying before the competition. We start by looking at where your dealership’s leads are being lost today and fix the most expensive leak first. We scope it as a fixed project, from €5,000, live in 3 to 4 weeks. You can see the detail in <a href="/automatizacion-whatsapp-en.html">WhatsApp automation</a> and <a href="/implantacion-crm-en.html">CRM implementation</a>; for the cost of messages, see <a href="/cuanto-cuesta-automatizar-whatsapp-en.html">what it costs to automate WhatsApp</a>, and for other sectors, <a href="/por-que-se-pierden-los-leads-en.html">why leads that arrive through the website get lost</a>. If you are in Mataró or the Maresme, also see <a href="/consultoria-ia-mataro-en.html">how we work with companies in the Maresme</a>.</p>',
+    faq:[['What if the brand already requires us to use its lead CRM?','It stays. What we add is the instant reply, the test drive booking and the follow-up on offers, connected to that system so data isn’t copied by hand.'],
+         ['Does the WhatsApp assistant give prices and finance?','It can give the public information you decide on (versions, availability, opening hours, paperwork). The final price, the definitive valuation and the finance always come from the salesperson, who receives the conversation with all the details.'],
+         ['How much does it cost to set up?','We scope it as a fixed project, from €5,000, live in 3 to 4 weeks. The WhatsApp messages Meta charges for are separate; they are explained in our WhatsApp cost guide.']]
   },
   { lang:'ca', file:'leads-concesionarios-ca.html', topic:'leads en concessionaris', alts:ART_DEALER_ALTS, crumb:'Guies', date:'2026-12-17', dateText:'17 de desembre de 2026', how:howDealer('ca'), l_how:'Com funciona, en quatre passos',
     title:'Leads en concessionaris: com no perdre el client que pregunta per un cotxe | Polar Consulting Group',
@@ -1858,7 +1916,7 @@ ARTICLES.push(
          ['Quant costa posar-ho en marxa?','Ho plantegem com un projecte tancat, des de 5.000 €, en marxa en 3 o 4 setmanes. Els missatges de WhatsApp que cobra Meta van a part; estan explicats a la nostra guia de costos de WhatsApp.']]
   }
 );
-const GUIDE_LINKS = { es:[['leads-concesionarios.html','Leads en concesionarios: cómo no perder al cliente que pregunta por un coche'],['por-que-se-pierden-los-leads.html','Por qué se pierden los leads que llegan por la web'],['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp en una empresa'],['crm-empresas-industriales.html','CRM para empresas industriales: cómo elegir']], ca:[['leads-concesionarios-ca.html','Leads en concessionaris: com no perdre el client que pregunta per un cotxe'],['por-que-se-pierden-los-leads-ca.html','Per què es perden els leads que arriben pel web'],['cuanto-cuesta-automatizar-whatsapp-ca.html','Quant costa automatitzar WhatsApp en una empresa'],['crm-empresas-industriales-ca.html','CRM per a empreses industrials: com triar']], en:[['por-que-se-pierden-los-leads-en.html','Why leads that arrive through the website get lost'],['cuanto-cuesta-automatizar-whatsapp-en.html','What it costs to automate WhatsApp in a business'],['crm-empresas-industriales-en.html','CRM for industrial companies: how to choose']] };
+const GUIDE_LINKS = { es:[['leads-concesionarios.html','Leads en concesionarios: cómo no perder al cliente que pregunta por un coche'],['por-que-se-pierden-los-leads.html','Por qué se pierden los leads que llegan por la web'],['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp en una empresa'],['crm-empresas-industriales.html','CRM para empresas industriales: cómo elegir']], ca:[['leads-concesionarios-ca.html','Leads en concessionaris: com no perdre el client que pregunta per un cotxe'],['por-que-se-pierden-los-leads-ca.html','Per què es perden els leads que arriben pel web'],['cuanto-cuesta-automatizar-whatsapp-ca.html','Quant costa automatitzar WhatsApp en una empresa'],['crm-empresas-industriales-ca.html','CRM per a empreses industrials: com triar']], en:[['leads-concesionarios-en.html','Dealership leads: how not to lose the customer who asks about a car'],['por-que-se-pierden-los-leads-en.html','Why leads that arrive through the website get lost'],['cuanto-cuesta-automatizar-whatsapp-en.html','What it costs to automate WhatsApp in a business'],['crm-empresas-industriales-en.html','CRM for industrial companies: how to choose']] };
 function articlePage(A){
   const t = T[A.lang], pad = i => '0'+(i+1), home = HOME_OF[A.lang], local = LOCAL_LINK[A.lang];
   const body = '<header class="hero page-hero" id="top"><div class="wrap"><p class="label"><a href="'+home+'">Polar</a> / '+A.crumb+'</p>'+
