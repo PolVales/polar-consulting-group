@@ -72,7 +72,7 @@ const MENU = {
   en:{ open:'Menu', close:'Close', aria:'Main menu', what:'What we do', polar:'Polar', forWho:'Who for', res:'Resources', contact:'Contact', talk:'Let\'s talk',
     svc:[['captacion-leads-en.html','Lead generation'],['implantacion-crm-en.html','CRM implementation'],['automatizacion-whatsapp-en.html','WhatsApp automation'],['agentes-ia-en.html','AI agents']],
     home:[['proces','How we work'],['equipo','Who we are'],['caso','Real experience'],['donde','Where we are']],
-    who:[['consultoria-ia-mataro-en.html','Mataró and the Maresme'],['crm-empresas-industriales.html','Industrial companies (ES)'],['leads-concesionarios.html','Car dealerships (ES)']],
+    who:[['consultoria-ia-mataro-en.html','Mataró and the Maresme'],['crm-empresas-industriales-en.html','Industrial companies'],['leads-concesionarios.html','Car dealerships (ES)']],
     guides:[['cuantos-clientes-pierdes-en.html','Self-check: how many customers are you losing?'],['cuanto-cuesta-automatizar-whatsapp.html','What WhatsApp automation costs (ES)'],['por-que-se-pierden-los-leads.html','Why web leads get lost (ES)']] }
 };
 Object.keys(MENU).forEach(l=>['svc','who','guides'].forEach(k=>MENU[l][k].forEach(x=>{ if(!fs.existsSync(x[0]) && !/-ca\.html$|\.html$/.test(x[0])) throw new Error('menu: falta '+x[0]); })));
@@ -86,7 +86,7 @@ function siteMenu(lang, home){
     '</div></div>\n';
 }
 // Páginas con versión por idioma. EN_PAGES marca cuáles existen ya en inglés (el resto enlaza a la versión en castellano).
-const EN_PAGES = { LOCAL:true, QUIZ:true, G_WA:false, G_LEADS:false, G_CRM:false };
+const EN_PAGES = { LOCAL:true, QUIZ:true, G_WA:false, G_LEADS:false, G_CRM:true };
 const HOME_OF = { es:'/', ca:'/ca.html', en:'/en.html' };
 const PAGE_BASE = { LOCAL:'consultoria-ia-mataro', QUIZ:'cuantos-clientes-pierdes', G_WA:'cuanto-cuesta-automatizar-whatsapp', G_LEADS:'por-que-se-pierden-los-leads', G_CRM:'crm-empresas-industriales' };
 function pageFile(key, lang){ const l = (lang==='en' && !EN_PAGES[key]) ? 'es' : lang; return PAGE_BASE[key]+(l==='es'?'':'-'+l)+'.html'; }
@@ -1075,6 +1075,16 @@ function howCrmIndustrial(lang){
     c3:['Client industrial',['Compres','Qualitat','Enginyeria','Direcció']], a3:'Un compte de client agrupa les persones de compres, qualitat, enginyeria i direcció',
     t4:'Avís quan un client compra menys', p4:'El CRM creua les comandes de l’ERP i avisa abans que un client important se’n vagi.',
     c4:['Freqüència de compra','Client en risc','Trucar aquesta setmana'], a4:'Gràfic de comandes d’un client que baixen i avís de client en risc'
+  } : lang==='en' ? {
+    t1:'The ERP and the CRM talk to each other', p1:'Customers, price lists, orders and invoices sync automatically. Nobody types anything twice.',
+    c1:['ERP',['Customers','Price lists','Orders','Invoices'],'CRM',['Accounts','Quotes','Visits','Alerts']], a1:'The ERP and the CRM sync customers, price lists, orders and invoices in both directions',
+    t2:'Every quote, with its follow-up', p2:'Versions, special price and validity in one place. If a quote stalls, the sales rep gets the alert.',
+    c2:'Quote · v3', r2:[['Version 1','sent'],['Version 2','special price'],['Version 3','awaiting reply']], w2:'Alert: 7 days with no reply',
+    a2:'A quote with three versions and an alert to the sales rep when it has gone days without a reply',
+    t3:'One account, all the people', p3:'Purchasing, quality, engineering and management at the same customer, with each person’s history in one view.',
+    c3:['Industrial customer',['Purchasing','Quality','Engineering','Management']], a3:'One customer account groups the people in purchasing, quality, engineering and management',
+    t4:'An alert when a customer buys less', p4:'The CRM cross-checks ERP orders and warns you before an important customer leaves.',
+    c4:['Purchase frequency','Customer at risk','Call this week'], a4:'Chart of a customer’s falling orders and a customer-at-risk alert'
   } : {
     t1:'El ERP y el CRM hablan entre sí', p1:'Clientes, tarifas, pedidos y facturas se sincronizan solos. Nadie teclea dos veces.',
     c1:['ERP',['Clientes','Tarifas','Pedidos','Facturas'],'CRM',['Cuentas','Ofertas','Visitas','Avisos']], a1:'El ERP y el CRM sincronizan clientes, tarifas, pedidos y facturas en los dos sentidos',
@@ -1122,7 +1132,7 @@ function howCrmIndustrial(lang){
   ];
 }
 const ART_WA_ALTS = [['es','cuanto-cuesta-automatizar-whatsapp.html'],['ca','cuanto-cuesta-automatizar-whatsapp-ca.html']];
-const ART_CRM_ALTS = [['es','crm-empresas-industriales.html'],['ca','crm-empresas-industriales-ca.html']];
+const ART_CRM_ALTS = [['es','crm-empresas-industriales.html'],['ca','crm-empresas-industriales-ca.html'],['en','crm-empresas-industriales-en.html']];
 const ARTICLES = [
   { lang:'es', file:'crm-empresas-industriales.html', topic:'el CRM industrial', alts:ART_CRM_ALTS, crumb:'Guías', date:'2026-12-09', updated:'2026-12-16', dateText:'9 de diciembre de 2026 · actualizada el 16 de diciembre de 2026', how:howCrmIndustrial('es'), l_how:'Cómo funciona un CRM industrial bien conectado',
     title:'CRM industrial: cómo elegir el CRM para tu empresa industrial | Polar',
@@ -1253,6 +1263,70 @@ const ARTICLES = [
          ['Què passa amb les dades que tenim en Excel?','Es poden migrar, però abans s’han de netejar: eliminar duplicats, unificar noms d’empresa i descartar contactes que ja no existeixen.']]
   }
   ,
+  { lang:'en', file:'crm-empresas-industriales-en.html', topic:'industrial CRM', alts:ART_CRM_ALTS, crumb:'Guides', date:'2026-12-09', updated:'2026-12-16', dateText:'9 December 2026 · updated 16 December 2026', how:howCrmIndustrial('en'), l_how:'How a well-connected industrial CRM works',
+    title:'Industrial CRM: how to choose the CRM for your industrial company | Polar',
+    desc:'What an industrial CRM needs: ERP connection, quotes with versions, accounts with several contacts, agents and at-risk customer alerts. 8 criteria and questions for the vendor.',
+    h1:['Industrial CRM:','how to choose without getting it wrong.'],
+    lead:'An industrial company doesn’t sell like an online shop. Long cycles, technical quotes, a few customers that weigh a lot and an ERP that already runs the show. This guide explains what to ask of a CRM in that context and how to keep it from being abandoned.',
+    l_faq:'Frequently asked questions', l_related:'Keep reading',
+    body:
+'<h2>Why industrial sales need a different CRM</h2>'+
+'<p>Most CRMs are designed around fast funnels: a lead comes in, gets a call, and is closed or discarded. In an industrial, textile or distribution company, day-to-day reality is different:</p>'+
+'<ul><li><strong>Long cycles.</strong> Months can pass between the first visit and the first order, with samples, approvals and several versions of the quote.</li>'+
+'<li><strong>Few accounts, a lot of weight.</strong> Losing a large customer shows in the income statement. What matters is spotting in time that a customer is buying less, not just winning new leads.</li>'+
+'<li><strong>Several people per customer.</strong> Purchasing, quality, engineering and management all take part in the same decision, each with their own questions.</li>'+
+'<li><strong>The ERP already exists.</strong> Customers, items, price lists, orders and invoices live in the ERP. If the CRM doesn’t talk to it, the team types everything twice and stops using it.</li></ul>'+
+'<p>So the question is not which CRM is best, but which CRM fits the way you sell and the systems you already have.</p>'+
+'<h2>Before looking at software: draw your sales process</h2>'+
+'<p>Before asking for a single demo, write down on one page how you sell today. Answering five questions is enough:</p>'+
+'<ol><li>Where do new customers come from? Trade fairs, agents, website, referrals, tenders.</li>'+
+'<li>What steps lie between first contact and the order? Visit, sample, quote, negotiation, customer set-up.</li>'+
+'<li>Who does each step? In-house reps, external agents, the technical office, administration.</li>'+
+'<li>What information is lost today? Quotes with no follow-up, visit notes in notebooks, emails only one person sees.</li>'+
+'<li>What does management want to see every Monday? Open quotes, order forecast, customers at risk.</li></ol>'+
+'<p>With that page in hand, any demo becomes a check: does it solve this or not?</p>'+
+'<h2>Eight criteria for choosing an industrial CRM</h2>'+
+'<h3>1. ERP integration</h3>'+
+'<p>This is the criterion that sinks the most projects. Check which data is synced and in which direction: customers and contacts, items and price lists, orders, invoices, credit risk or available credit. Ask whether a connector exists for your ERP (Sage, a3, Business Central, SAP Business One, Ekon…) or whether it will have to be built, and who will maintain it when a version changes.</p>'+
+'<h3>2. Quotes</h3>'+
+'<p>In industry the quote is the centre of the sale. The CRM must keep the versions, customer-specific prices and the validity date, and flag when a quote has gone days without a reply. If quotes are still made in Excel outside the CRM, nobody will know what is open.</p>'+
+'<h3>3. Accounts with several contacts and sites</h3>'+
+'<p>One customer may have several plants, several buyers and a head office that negotiates. The CRM must group all of that under one account, with the history of visits, calls, emails and orders in a single view.</p>'+
+'<h3>4. Use on the move</h3>'+
+'<p>Sales reps log the visit in the car or at the trade-fair stand, or they don’t log it at all. Try the mobile app with a real rep before deciding: if noting a visit takes more than a minute, they won’t do it.</p>'+
+'<h3>5. Agents and distributors</h3>'+
+'<p>If you sell through external agents, you need permissions by area or by portfolio: each agent sees their own customers and quotes, and you see what each of them is doing.</p>'+
+'<h3>6. After-sales and incidents</h3>'+
+'<p>Quality complaints, returns and late deliveries affect the next sale. Having them in the same CRM lets the rep arrive at the visit knowing what has happened.</p>'+
+'<h3>7. Reports that answer real questions</h3>'+
+'<p>Beyond the funnel, ask for three reports: open quotes by rep and age, the quarter’s order forecast, and customers whose purchase frequency has dropped. The last one cross-checks ERP data and is usually the one that saves the most money.</p>'+
+'<h3>8. Total cost, not just licences</h3>'+
+'<p>The price per user is the small part. Add implementation, ERP integration, data migration, training and connector maintenance. Compare options by total cost over three years.</p>'+
+'<h2>Three possible routes</h2>'+
+'<ul><li><strong>Your ERP’s CRM module.</strong> There is no integration to maintain because the data is already there. In exchange, it is usually less comfortable for the rep and weaker on automation and mobile.</li>'+
+'<li><strong>A general-purpose CRM</strong> (HubSpot, Salesforce, Pipedrive, Zoho and the like). Good user experience, polished mobile apps and many integrations. It requires connecting the ERP properly and adapting the pipeline to industrial sales.</li>'+
+'<li><strong>A vertical CRM</strong> designed for one specific sector. It may come with what you need out of the box, but check its connection to your ERP and the vendor’s long-term solidity.</li></ul>'+
+'<p>There is no single answer. A company with a modern ERP and few reps can stay with the ERP module; one with agents, trade fairs and digital acquisition usually needs a well-connected general-purpose CRM.</p>'+
+'<h2>Mistakes that get a CRM abandoned</h2>'+
+'<ul><li>Choosing by the flashiest demo instead of by the process you drew.</li>'+
+'<li>Migrating years of Excel without cleaning: duplicates and contacts that no longer exist breed distrust in the system from day one.</li>'+
+'<li>Not deciding who logs what. If it isn’t clear, nobody does it.</li>'+
+'<li>Leaving ERP integration for a second phase that never comes.</li>'+
+'<li>Asking the rep to fill in twenty fields. Start with the minimum and add only what someone will actually use.</li></ul>'+
+'<h2>Questions to ask any vendor</h2>'+
+'<ol><li>Which data is synced with my ERP, in which direction and how often?</li>'+
+'<li>How are quote versions and customer-specific prices handled?</li>'+
+'<li>Can an external agent see only their own portfolio?</li>'+
+'<li>What happens to my data if I stop using the CRM? Can I export all of it?</li>'+
+'<li>What is the total cost over three years, including implementation, integration and training?</li>'+
+'<li>Can I talk to an industrial company that already uses it?</li></ol>'+
+'<h2>How we do it at Polar</h2>'+
+'<p>We start with the sales process and the ERP, not with the software. From there we propose the option that fits, configure it, connect it to the ERP, the website and WhatsApp, migrate clean data and train the team. The goal is not to have one more program, but to make sure no quote and no customer is lost for lack of follow-up. We scope it as a fixed project, from €5,000, live in 3 to 4 weeks. You can see the detail in <a href="/implantacion-crm-en.html">CRM implementation for businesses</a>, and if what worries you is what happens before the CRM, read <a href="/'+pageFile('G_LEADS','en')+'">why leads that arrive through the website get lost</a>'+(EN_PAGES.G_LEADS?'':' (in Spanish)')+'. If your company is in Mataró or the Maresme, also see <a href="/consultoria-ia-mataro-en.html">how we work with companies in the Maresme</a>.</p>',
+    faq:[['What is an industrial CRM?','It is a CRM configured for the way an industrial or distribution company sells: long cycles, technical quotes with several versions, customers with several plants and contacts, external agents and an ERP that already holds customers, price lists and orders. It can be a well-adapted general-purpose CRM, the ERP module or a vertical CRM.'],
+         ['How long does it take to implement a CRM in an industrial company?','It depends mostly on the ERP integration and the state of the data. The recommended approach is to implement in phases: first accounts, contacts and quotes, then automations and reports.'],
+         ['Can I use my ERP’s CRM module instead of a separate CRM?','Yes, and sometimes it is the best option. It is worth trying it with the sales reps, especially on mobile, and checking whether it covers quotes, agents and after-sales.'],
+         ['What about the data we have in Excel?','It can be migrated, but it has to be cleaned first: removing duplicates, unifying company names and discarding contacts that no longer exist.']]
+  },
   { lang:'es', file:'cuanto-cuesta-automatizar-whatsapp.html', topic:'cuánto cuesta automatizar WhatsApp', alts:ART_WA_ALTS, crumb:'Guías', date:'2026-12-11', dateText:'11 de diciembre de 2026', how:howWaCost('es'), l_how:'De qué se compone el coste',
     title:'Cuánto cuesta automatizar WhatsApp en una empresa (2026) | Polar Consulting Group',
     desc:'Qué se paga al automatizar el WhatsApp de una empresa: tarifa de Meta por mensaje en España, consumo de IA, plataforma, puesta en marcha y mantenimiento. Con un ejemplo de cálculo.',
@@ -1662,9 +1736,9 @@ ARTICLES.push(
          ['Quant costa posar-ho en marxa?','Ho plantegem com un projecte tancat, des de 5.000 €, en marxa en 3 o 4 setmanes. Els missatges de WhatsApp que cobra Meta van a part; estan explicats a la nostra guia de costos de WhatsApp.']]
   }
 );
-const GUIDE_LINKS = { es:[['leads-concesionarios.html','Leads en concesionarios: cómo no perder al cliente que pregunta por un coche'],['por-que-se-pierden-los-leads.html','Por qué se pierden los leads que llegan por la web'],['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp en una empresa'],['crm-empresas-industriales.html','CRM para empresas industriales: cómo elegir']], ca:[['leads-concesionarios-ca.html','Leads en concessionaris: com no perdre el client que pregunta per un cotxe'],['por-que-se-pierden-los-leads-ca.html','Per què es perden els leads que arriben pel web'],['cuanto-cuesta-automatizar-whatsapp-ca.html','Quant costa automatitzar WhatsApp en una empresa'],['crm-empresas-industriales-ca.html','CRM per a empreses industrials: com triar']] };
+const GUIDE_LINKS = { es:[['leads-concesionarios.html','Leads en concesionarios: cómo no perder al cliente que pregunta por un coche'],['por-que-se-pierden-los-leads.html','Por qué se pierden los leads que llegan por la web'],['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp en una empresa'],['crm-empresas-industriales.html','CRM para empresas industriales: cómo elegir']], ca:[['leads-concesionarios-ca.html','Leads en concessionaris: com no perdre el client que pregunta per un cotxe'],['por-que-se-pierden-los-leads-ca.html','Per què es perden els leads que arriben pel web'],['cuanto-cuesta-automatizar-whatsapp-ca.html','Quant costa automatitzar WhatsApp en una empresa'],['crm-empresas-industriales-ca.html','CRM per a empreses industrials: com triar']], en:[['crm-empresas-industriales-en.html','CRM for industrial companies: how to choose']] };
 function articlePage(A){
-  const t = T[A.lang], pad = i => '0'+(i+1), home = A.lang==='ca' ? '/ca.html' : '/', local = LOCAL_LINK[A.lang];
+  const t = T[A.lang], pad = i => '0'+(i+1), home = HOME_OF[A.lang], local = LOCAL_LINK[A.lang];
   const body = '<header class="hero page-hero" id="top"><div class="wrap"><p class="label"><a href="'+home+'">Polar</a> / '+A.crumb+'</p>'+
     '<h1><b class="ln"><i>'+A.h1[0]+'</i></b> <b class="ln dim"><i>'+A.h1[1]+'</i></b></h1><p class="lead" data-in style="--d:.45s">'+A.lead+'</p>'+
     '<p class="label" data-in style="--d:.5s"><time datetime="'+A.date+'">'+A.dateText+'</time></p></div></header>\n'+
