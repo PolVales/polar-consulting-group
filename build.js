@@ -2,8 +2,9 @@
    Produces: index.html (ca, default), es.html, en.html, sitemap.xml, robots.txt
    Single template + i18n dictionary. Mobile-first, SEO-optimized for Catalonia. */
 const fs = require('fs');
+const I18N_SVC = require('./i18n-services.js');
 const crypto = require('crypto');
-const assetVersion = crypto.createHash('sha256').update(fs.readFileSync('polar-experience.css')).update(fs.readFileSync('polar-experience.js')).update(fs.readFileSync('everest.css')).update(fs.readFileSync('everest.js')).update(fs.readFileSync('polar-menu.js')).digest('hex').slice(0,10);
+const assetVersion = crypto.createHash('sha256').update(fs.readFileSync('polar-experience.css')).update(fs.readFileSync('polar-experience.js')).update(fs.readFileSync('everest.css')).update(fs.readFileSync('everest.js')).update(fs.readFileSync('polar-menu.js')).update(fs.readFileSync('i18n-services.js')).digest('hex').slice(0,10);
 
 const BASE = 'https://polarconsultinggroup.com';
 const EMAIL = 'info@polarconsultinggroup.com';
@@ -64,12 +65,12 @@ const MENU = {
     who:[['consultoria-ia-mataro.html','Empresas de Mataró y el Maresme'],['crm-empresas-industriales.html','Empresas industriales'],['leads-concesionarios.html','Concesionarios']],
     guides:[['cuantos-clientes-pierdes.html','Autodiagnóstico: ¿cuántos clientes pierdes?'],['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp'],['por-que-se-pierden-los-leads.html','Por qué se pierden los leads']] },
   ca:{ open:'Menú', close:'Tanca', aria:'Menú principal', what:'Què fem', polar:'Polar', forWho:'Per a qui', res:'Recursos', contact:'Contacte', talk:'Parlem',
-    svc:[['captacion-leads.html','Captació de clients'],['implantacion-crm.html','Implantació de CRM'],['automatizacion-whatsapp.html','Automatització de WhatsApp'],['agentes-ia.html','Agents d\'IA']],
+    svc:[['captacion-leads-ca.html','Captació de clients'],['implantacion-crm-ca.html','Implantació de CRM'],['automatizacion-whatsapp-ca.html','Automatització de WhatsApp'],['agentes-ia-ca.html','Agents d\'IA']],
     home:[['proces','Com treballem'],['equipo','Qui som'],['caso','Experiència real'],['donde','On som']],
     who:[['consultoria-ia-mataro-ca.html','Empreses de Mataró i el Maresme'],['crm-empresas-industriales-ca.html','Empreses industrials'],['leads-concesionarios-ca.html','Concessionaris']],
     guides:[['cuantos-clientes-pierdes-ca.html','Autodiagnòstic: quants clients perds?'],['cuanto-cuesta-automatizar-whatsapp-ca.html','Quant costa automatitzar WhatsApp'],['por-que-se-pierden-los-leads-ca.html','Per què es perden els leads']] },
   en:{ open:'Menu', close:'Close', aria:'Main menu', what:'What we do', polar:'Polar', forWho:'Who for (in Spanish)', res:'Resources (in Spanish)', contact:'Contact', talk:'Let\'s talk',
-    svc:[['captacion-leads.html','Lead generation'],['implantacion-crm.html','CRM implementation'],['automatizacion-whatsapp.html','WhatsApp automation'],['agentes-ia.html','AI agents']],
+    svc:[['captacion-leads-en.html','Lead generation'],['implantacion-crm-en.html','CRM implementation'],['automatizacion-whatsapp-en.html','WhatsApp automation'],['agentes-ia-en.html','AI agents']],
     home:[['proces','How we work'],['equipo','Who we are'],['caso','Real experience'],['donde','Where we are']],
     who:[['consultoria-ia-mataro.html','Mataró and the Maresme'],['crm-empresas-industriales.html','Industrial companies'],['leads-concesionarios.html','Car dealerships']],
     guides:[['cuantos-clientes-pierdes.html','Self-check: how many customers do you lose?'],['cuanto-cuesta-automatizar-whatsapp.html','What WhatsApp automation costs'],['por-que-se-pierden-los-leads.html','Why web leads get lost']] }
@@ -84,6 +85,13 @@ function siteMenu(lang, home){
     '<div class="ev-menu-col"><p class="ev-menu-k">'+m.res+'</p>'+L(m.guides,'ev-menu-s')+'<p class="ev-menu-k ev-menu-gap">'+m.contact+'</p><a class="ev-menu-s" href="'+home+'#contacte">'+m.talk+'</a><a class="ev-menu-s" href="mailto:info@polarconsultinggroup.com">info@polarconsultinggroup.com</a><span class="ev-menu-s ev-menu-dim">Carrer de Mallorca, 312 · Barcelona</span></div>'+
     '</div></div>\n';
 }
+// Páginas con versión por idioma. EN_GUIDES pasa a true cuando existan las guías, Mataró y el autodiagnóstico en inglés.
+const EN_GUIDES = false;
+const HOME_OF = { es:'/', ca:'/ca.html', en:'/en.html' };
+const PAGE_BASE = { LOCAL:'consultoria-ia-mataro', QUIZ:'cuantos-clientes-pierdes', G_WA:'cuanto-cuesta-automatizar-whatsapp', G_LEADS:'por-que-se-pierden-los-leads', G_CRM:'crm-empresas-industriales' };
+function pageFile(key, lang){ const l = (lang==='en' && !EN_GUIDES) ? 'es' : lang; return PAGE_BASE[key]+(l==='es'?'':'-'+l)+'.html'; }
+function fillLinks(html, lang){ return html.replace(/\{(LOCAL|QUIZ|G_WA|G_LEADS|G_CRM)\}/g, (m,k)=>'/'+pageFile(k, lang)); }
+function svcFile(s, lang){ return lang==='es' ? s.file : s.file.replace('.html','-'+lang+'.html'); }
 function navBrand(href){ return '<a href="'+href+'" class="brand"><img src="/logo-dark.svg" alt="Polar Consulting Group" class="brand-img ev-d" width="112" height="17"><img src="/logo-white.svg" alt="" class="brand-img ev-w" width="112" height="17"></a>'; }
 function menuButton(lang){ const m=MENU[lang]; return '<button class="ev-menu-btn" id="ev-menu-btn" type="button" aria-expanded="false" aria-controls="ev-menu" data-open="'+m.open+'" data-close="'+m.close+'"><span id="ev-menu-txt">'+m.open+'</span><i></i></button>'; }
 
@@ -426,7 +434,8 @@ function contactButtons(lang, topic, place){
 // Botones de contacto con WhatsApp prellenado (dice desde qué página viene), teléfono y, si se pide, email.
 function ctaButtons(lang, topic, place, mail){
   const C = { es:{b:'Escríbenos por WhatsApp', m:'Hola, venimos de la página sobre '+topic+' y queremos ver dónde se nos escapan los clientes.', call:'Llamar', subj:'Consulta desde la web: '+topic},
-              ca:{b:'Escriu-nos per WhatsApp', m:'Hola, venim de la pàgina sobre '+topic+' i volem veure on se’ns escapen els clients.', call:'Trucar', subj:'Consulta des del web: '+topic} }[lang];
+              ca:{b:'Escriu-nos per WhatsApp', m:'Hola, venim de la pàgina sobre '+topic+' i volem veure on se’ns escapen els clients.', call:'Trucar', subj:'Consulta des del web: '+topic},
+              en:{b:'Message us on WhatsApp', m:'Hi, we come from the page about '+topic+' and would like to see where we are losing customers.', call:'Call', subj:'Website enquiry: '+topic} }[lang];
   return '<a href="https://wa.me/'+WA+'?text='+encodeURIComponent(C.m)+'" class="btn btn-ink" target="_blank" rel="noopener" data-cta="'+place+'">'+WAICON+' '+C.b+'</a>'+
     '<a href="tel:+'+WA+'" class="btn btn-line" data-cta="'+place+'">'+C.call+' '+WA_DISPLAY+'</a>'+
     (mail ? '<a href="mailto:'+EMAIL+'?subject='+encodeURIComponent(C.subj)+'" class="btn btn-line" data-cta="'+place+'">'+EMAIL+'</a>' : '');
@@ -455,7 +464,8 @@ function guideCta(lang, topic){
 }
 function heroCta(lang, topic){
   const C = { es:{b:'¿Dónde se te escapan los clientes?', m:'Hola, queremos ver dónde se nos escapan los clientes'+(topic?' ('+topic+')':'')+'.', call:'Llamar'},
-              ca:{b:'On se t’escapen els clients?', m:'Hola, volem veure on se’ns escapen els clients'+(topic?' ('+topic+')':'')+'.', call:'Trucar'} }[lang];
+              ca:{b:'On se t’escapen els clients?', m:'Hola, volem veure on se’ns escapen els clients'+(topic?' ('+topic+')':'')+'.', call:'Trucar'},
+              en:{b:'Where are your customers slipping away?', m:'Hi, we would like to see where we are losing customers'+(topic?' ('+topic+')':'')+'.', call:'Call'} }[lang];
   return '<div class="hero-cta" data-in style="--d:.55s"><a href="https://wa.me/'+WA+'?text='+encodeURIComponent(C.m)+'" class="btn btn-ink" target="_blank" rel="noopener" data-cta="cabecera">'+WAICON+' '+C.b+'</a><a href="tel:+'+WA+'" class="btn btn-line" data-cta="cabecera">'+C.call+' '+WA_DISPLAY+'</a></div>';
 }
 function siteFooter(lang, home){
@@ -465,7 +475,7 @@ function siteFooter(lang, home){
     '<div class="foot-top"><div class="foot-lead"><p class="foot-kicker">'+MIN[lang].sub+'</p><a class="foot-mail" href="mailto:'+EMAIL+'">'+EMAIL+'</a></div>'+
     '<div class="foot-cols">'+
       '<div class="foot-col"><h5>'+t.foot_links+'</h5><a href="'+home+'#serveis">'+t.nav[0]+'</a><a href="/'+(QUIZ_LINK[lang]||QUIZ_LINK.es)[0]+'"'+(QUIZ_LINK[lang]?'':' hreflang="es"')+'>'+({es:'¿Cuántos clientes pierdes?',ca:'Quants clients perds?',en:'How many clients do you lose? (ES)'})[lang]+'</a><a href="'+home+'#diagnostico">'+EXPERIENCE[lang].calc+'</a><a href="'+home+'#proces">'+t.nav[1]+'</a></div>'+
-      '<div class="foot-col"><h5>'+t.nav[0]+'</h5>'+SERVICES.map(s=>'<a href="/'+s.file+'"'+(lang==='es'?'':' hreflang="es"')+'>'+((SVC_SHORT[lang]||{})[s.file]||s.short)+'</a>').join('')+'</div>'+
+      '<div class="foot-col"><h5>'+t.nav[0]+'</h5>'+SERVICES.map(s=>'<a href="/'+svcFile(s,lang)+'">'+((SVC_SHORT[lang]||{})[s.file]||s.short)+'</a>').join('')+'</div>'+
       '<div class="foot-col"><h5>'+t.foot_contact+'</h5><a href="https://wa.me/'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:'+EMAIL+'">Email</a><a href="'+MAPS_URL+'" target="_blank" rel="noopener">C. de Mallorca, 312 · Barcelona</a>'+(LOCAL_LINK[lang] ? '<a href="/'+LOCAL_LINK[lang][0]+'">'+LOCAL_LINK[lang][1]+'</a>' : '')+'</div>'+
       '<div class="foot-col"><h5>'+l[0]+'</h5><a href="/legal.html">'+l[1]+'</a><a href="/legal.html#privacidad">'+l[2]+'</a><a href="/legal.html#cookies">'+l[3]+'</a></div>'+
     '</div></div>'+
@@ -793,7 +803,7 @@ const SERVICES = [
 ];
 
 function docPage(o){
-  const lang = o.lang || 'es', t = T[lang], url = BASE+'/'+o.file, home = lang==='ca' ? '/ca.html' : '/';
+  const lang = o.lang || 'es', t = T[lang], url = BASE+'/'+o.file, home = HOME_OF[lang];
   return '<!DOCTYPE html>\n<html lang="'+lang+'">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'+
   '<title>'+o.title+'</title>\n<meta name="description" content="'+o.desc+'">\n<link rel="canonical" href="'+url+'">\n'+
   (o.alts ? o.alts.map(a=>'<link rel="alternate" hreflang="'+a[0]+'" href="'+BASE+'/'+a[1]+'">').join('\n')+'\n' : '')+
@@ -809,25 +819,37 @@ function docPage(o){
   o.body+'\n'+siteFooter(lang, home);
 }
 
-function servicePage(s){
-  const t = T.es, pad = i => '0'+(i+1);
-  const body = '<header class="hero page-hero" id="top"><div class="wrap"><p class="label"><a href="/#serveis">'+t.nav[0]+'</a> / '+s.short+'</p>'+
+function servicePage(s0, lang){
+  lang = lang || 'es';
+  const t = T[lang], ui = I18N_SVC.UI[lang], home = HOME_OF[lang], pad = i => '0'+(i+1);
+  const tr = lang==='es' ? null : I18N_SVC.SVC[lang][s0.file];
+  if (lang!=='es' && !tr) throw new Error('servicePage: falta la traducción '+lang+' de '+s0.file);
+  // s: datos de la página en este idioma (el castellano es la fuente; las ilustraciones se reutilizan con los rótulos traducidos)
+  const s = lang==='es' ? s0 : Object.assign({}, s0, tr, {
+    how: I18N_SVC.trHow(s0.how, lang),
+    extra: s0.extra ? { id:s0.extra.id, label:tr.extraLabel, how:I18N_SVC.trHow(s0.extra.how, lang), prose:fillLinks(tr.prose, lang) } : null,
+    guide: s0.guide ? ['/'+pageFile(tr.guideKey, lang), tr.guide] : null
+  });
+  const guideHref = lang==='es' ? (s0.guide ? '/'+s0.guide[0] : '') : (s.guide ? s.guide[0] : '');
+  const guideNote = (lang==='en' && !EN_GUIDES) ? ' <span class="row-n">(in Spanish)</span>' : '';
+  const file = svcFile(s0, lang), alts = ['es','ca','en'].map(l=>[l, svcFile(s0, l)]);
+  const body = '<header class="hero page-hero" id="top"><div class="wrap"><p class="label"><a href="'+home+'#serveis">'+t.nav[0]+'</a> / '+s.short+'</p>'+
     '<h1><b class="ln"><i>'+s.h1[0]+'</i></b> <b class="ln dim"><i>'+s.h1[1]+'</i></b></h1><p class="lead" data-in style="--d:.45s">'+s.lead+'</p>'+
-    heroCta('es', s.short)+'</div></header>\n'+
+    heroCta(lang, s.short)+'</div></header>\n'+
     '<main id="main">\n'+
-    '<section><div class="wrap"><h2 class="label" data-in>Qué resolvemos</h2><div class="rows plain">'+s.problems.map((p,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></article>').join('')+'</div></div></section>\n'+
-    (s.how ? '<section id="como-funciona"><div class="wrap"><h2 class="label" data-in>Cómo funciona</h2><div class="steps">'+s.how.map((h,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s">'+h[2]+'<span>'+pad(i)+'</span><h3>'+h[0]+'</h3><p>'+h[1]+'</p></div>').join('')+'</div></div></section>\n' : '')+
-    '<section><div class="wrap"><h2 class="label" data-in>Qué incluye</h2><ul class="checks">'+s.includes.map((x,i)=>'<li data-in style="--d:'+(i*.05)+'s">'+x+'</li>').join('')+'</ul></div></section>\n'+
+    '<section><div class="wrap"><h2 class="label" data-in>'+ui.solve+'</h2><div class="rows plain">'+s.problems.map((p,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></article>').join('')+'</div></div></section>\n'+
+    (s.how ? '<section id="como-funciona"><div class="wrap"><h2 class="label" data-in>'+ui.how+'</h2><div class="steps">'+s.how.map((h,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s">'+h[2]+'<span>'+pad(i)+'</span><h3>'+h[0]+'</h3><p>'+h[1]+'</p></div>').join('')+'</div></div></section>\n' : '')+
+    '<section><div class="wrap"><h2 class="label" data-in>'+ui.incl+'</h2><ul class="checks">'+s.includes.map((x,i)=>'<li data-in style="--d:'+(i*.05)+'s">'+x+'</li>').join('')+'</ul></div></section>\n'+
     (s.extra ? '<section id="'+(s.extra.id||'agencia')+'"><div class="wrap"><h2 class="label" data-in>'+s.extra.label+'</h2><div class="steps">'+s.extra.how.map((h,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s">'+h[2]+'<span>'+pad(i)+'</span><h3>'+h[0]+'</h3><p>'+h[1]+'</p></div>').join('')+'</div></div></section>\n'+
       '<section><div class="wrap"><article class="prose">'+s.extra.prose+'</article></div></section>\n' : '')+
-    (s.guide ? '<section><div class="wrap"><h2 class="label" data-in>Guía</h2><div class="prose"><p data-in><a href="/'+s.guide[0]+'">'+s.guide[1]+'</a></p></div></div></section>\n' : '')+
+    (s.guide ? '<section><div class="wrap"><h2 class="label" data-in>'+ui.guide+'</h2><div class="prose"><p data-in><a href="'+guideHref+'">'+s.guide[1]+'</a>'+guideNote+'</p></div></div></section>\n' : '')+
     '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+t.proc.map((p,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s"><span>'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>').join('')+'</div></div></section>\n'+
-    (s.faq ? '<section id="faq"><div class="wrap"><h2 class="label" data-in>Preguntas frecuentes</h2><div class="rows plain">'+s.faq.map((q,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+q[0]+'</h3><p>'+q[1]+'</p></article>').join('')+'</div></div></section>\n' : '')+
-    '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN.es.contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons('es', s.topic, 'contacto-servicio')+'</div></div></section>\n'+
+    (s.faq ? '<section id="faq"><div class="wrap"><h2 class="label" data-in>'+ui.faq+'</h2><div class="rows plain">'+s.faq.map((q,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+q[0]+'</h3><p>'+q[1]+'</p></article>').join('')+'</div></div></section>\n' : '')+
+    '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN[lang].contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons(lang, s.topic, 'contacto-servicio')+'</div></div></section>\n'+
     '</main>';
-  const svc = {"@type":"Service","name":s.short,"description":s.desc,"url":BASE+'/'+s.file,"areaServed":{"@type":"Country","name":"Spain"},"provider":{"@type":"ProfessionalService","name":"Polar Consulting Group","url":BASE+'/'}};
+  const svc = {"@type":"Service","name":s.short,"description":s.desc,"url":BASE+'/'+file,"areaServed":{"@type":"Country","name":"Spain"},"provider":{"@type":"ProfessionalService","name":"Polar Consulting Group","url":BASE+'/'}};
   const ld = s.faq ? {"@context":"https://schema.org","@graph":[svc,{"@type":"FAQPage","mainEntity":s.faq.map(q=>({"@type":"Question","name":q[0],"acceptedAnswer":{"@type":"Answer","text":q[1]}}))}]} : Object.assign({"@context":"https://schema.org"},svc);
-  return docPage({file:s.file, title:s.title, desc:s.desc, body, ld});
+  return docPage({lang, file, title:s.title, desc:s.desc, body, ld, alts});
 }
 
 // ---------- Local landing pages: Mataró y el Maresme (es + ca) ----------
@@ -1836,7 +1858,7 @@ function langSwitch(lang){
 function page(lang){
   const t=T[lang], m=META[lang], n=MIN[lang];
   const pad = i => '0'+(i+1);
-  const more = i => { const sv = SERVICES.find(x => x.row===i); return sv ? ' <a class="row-more" href="/'+sv.file+'"'+(lang==='es'?'':' hreflang="es"')+'>'+({es:'Ver más →',ca:'Veure’n més →',en:'Learn more →'})[lang]+'</a>' : ''; };
+  const more = i => { const sv = SERVICES.find(x => x.row===i); return sv ? ' <a class="row-more" href="/'+svcFile(sv,lang)+'">'+({es:'Ver más →',ca:'Veure’n més →',en:'Learn more →'})[lang]+'</a>' : ''; };
   const svc = t.svc.map((s,i) => '<article class="row" style="--i:'+i+'" data-n="'+pad(i)+'"><span class="row-n">'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+more(i)+'</p><span class="row-count" aria-hidden="true">'+pad(i)+' / '+pad(t.svc.length-1)+'</span></article>').join('');
   const procIl = procIllustrations(lang);
   const proc = t.proc.map((s,i) => '<div class="step" data-in style="--d:'+(i*.1)+'s">'+procIl[i]+'<span>'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>').join('');
@@ -1896,7 +1918,7 @@ Object.keys(FILES).forEach(function(lang){ fs.writeFileSync(FILES[lang], page(la
 // es.html was the Spanish URL before Spanish became the default: keep it as a redirect to /
 fs.writeFileSync('es.html', '<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="UTF-8">\n<title>Polar Consulting Group</title>\n<link rel="canonical" href="'+URLS.es+'">\n<meta http-equiv="refresh" content="0; url=/">\n</head>\n<body><a href="/">polarconsultinggroup.com</a></body>\n</html>\n'); console.log('wrote es.html (redirect)');
 
-SERVICES.forEach(function(s){ fs.writeFileSync(s.file, servicePage(s)); console.log('wrote', s.file); });
+SERVICES.forEach(function(s){ ['es','ca','en'].forEach(function(l){ fs.writeFileSync(svcFile(s,l), servicePage(s,l)); console.log('wrote', svcFile(s,l)); }); });
 fs.writeFileSync('legal.html', legalPage()); console.log('wrote legal.html');
 LOCAL.forEach(function(L){ fs.writeFileSync(L.file, localPage(L)); console.log('wrote', L.file); });
 ARTICLES.forEach(function(A){ fs.writeFileSync(A.file, articlePage(A)); console.log('wrote', A.file); });
@@ -1907,7 +1929,7 @@ const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.si
     var alts = ['es','ca','en'].map(function(x){return '    <xhtml:link rel="alternate" hreflang="'+x+'" href="'+URLS[x]+'"/>';}).join('\n')+'\n    <xhtml:link rel="alternate" hreflang="x-default" href="'+URLS.es+'"/>';
     return '  <url>\n    <loc>'+URLS[l]+'</loc>\n'+alts+'\n    <changefreq>monthly</changefreq>\n    <priority>'+(l==='es'?'1.0':'0.8')+'</priority>\n  </url>';
   }).join('\n')+'\n'+
-  SERVICES.map(function(s){ return '  <url>\n    <loc>'+BASE+'/'+s.file+'</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>'; }).join('\n')+'\n'+
+  SERVICES.map(function(s){ return ['es','ca','en'].map(function(l){ return '  <url>\n    <loc>'+BASE+'/'+svcFile(s,l)+'</loc>\n'+['es','ca','en'].map(function(x){return '    <xhtml:link rel="alternate" hreflang="'+x+'" href="'+BASE+'/'+svcFile(s,x)+'"/>';}).join('\n')+'\n    <changefreq>monthly</changefreq>\n    <priority>'+(l==='es'?'0.8':'0.7')+'</priority>\n  </url>'; }).join('\n'); }).join('\n')+'\n'+
   LOCAL.map(function(L){ return '  <url>\n    <loc>'+BASE+'/'+L.file+'</loc>\n'+LOCAL_ALTS.map(function(a){return '    <xhtml:link rel="alternate" hreflang="'+a[0]+'" href="'+BASE+'/'+a[1]+'"/>';}).join('\n')+'\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>'; }).join('\n')+'\n'+
   ['es','ca'].map(function(l){ return '  <url>\n    <loc>'+BASE+'/'+QUIZ[l].file+'</loc>\n'+QUIZ_ALTS.map(function(a){return '    <xhtml:link rel="alternate" hreflang="'+a[0]+'" href="'+BASE+'/'+a[1]+'"/>';}).join('\n')+'\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>'; }).join('\n')+'\n'+
   ARTICLES.map(function(A){ return '  <url>\n    <loc>'+BASE+'/'+A.file+'</loc>\n    <lastmod>'+(A.updated||A.date)+'</lastmod>\n'+A.alts.map(function(a){return '    <xhtml:link rel="alternate" hreflang="'+a[0]+'" href="'+BASE+'/'+a[1]+'"/>';}).join('\n')+'\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>'; }).join('\n')+'\n</urlset>\n';
