@@ -52,7 +52,7 @@ function everestBlock(lang){
   const e=EV[lang], attr=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
   const sec=(i)=>'<div class="ev-sec'+(i?'':' on')+'"><div class="ev-copy"><p class="ev-step">'+e.camps[i]+'</p><h2 class="ev-h'+(i?'':' ev-h0')+'">'+e.h[i]+'</h2><p class="ev-lead">'+e.p[i]+'</p>'+(i?'':'<span class="ev-cue">'+e.scroll+'<i></i></span>')+'</div></div>';
   return '<div id="everest" data-camps="'+attr(JSON.stringify(e.camps))+'"><div class="ev-stage"><canvas id="ev-scene" aria-hidden="true"></canvas><div id="ev-tags" aria-hidden="true"></div><div class="ev-shade"></div><div class="ev-grain"></div>'+
-    '<div id="ev-outro" aria-hidden="true">'+EV_LOGO+'</div><div id="ev-dot" aria-hidden="true"></div><a class="ev-skip" href="#top">'+e.skip+' ↓</a></div>'+
+    '<div id="ev-outro" aria-hidden="true">'+EV_LOGO+'</div><div id="ev-dot" aria-hidden="true"></div></div>'+
     '<div class="ev-track">'+[0,1,2,3,4].map(sec).join('')+
     '<div class="ev-sec ev-end"><div class="ev-copy"><p class="ev-lead">'+e.end+'</p><a class="ev-cta" href="#contacte" data-cta="everest-cierre">'+e.cta+'</a><span class="ev-mail">info@polarconsultinggroup.com</span></div></div>'+
     '</div></div>';
