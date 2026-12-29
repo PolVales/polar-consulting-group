@@ -73,7 +73,7 @@ const MENU = {
     svc:[['captacion-leads-en.html','Lead generation'],['implantacion-crm-en.html','CRM implementation'],['automatizacion-whatsapp-en.html','WhatsApp automation'],['agentes-ia-en.html','AI agents']],
     home:[['proces','How we work'],['equipo','Who we are'],['caso','Real experience'],['donde','Where we are']],
     who:[['consultoria-ia-mataro-en.html','Mataró and the Maresme'],['crm-empresas-industriales-en.html','Industrial companies'],['leads-concesionarios.html','Car dealerships (ES)']],
-    guides:[['cuantos-clientes-pierdes-en.html','Self-check: how many customers are you losing?'],['cuanto-cuesta-automatizar-whatsapp-en.html','What WhatsApp automation costs'],['por-que-se-pierden-los-leads.html','Why web leads get lost (ES)']] }
+    guides:[['cuantos-clientes-pierdes-en.html','Self-check: how many customers are you losing?'],['cuanto-cuesta-automatizar-whatsapp-en.html','What WhatsApp automation costs'],['por-que-se-pierden-los-leads-en.html','Why web leads get lost']] }
 };
 Object.keys(MENU).forEach(l=>['svc','who','guides'].forEach(k=>MENU[l][k].forEach(x=>{ if(!fs.existsSync(x[0]) && !/-ca\.html$|\.html$/.test(x[0])) throw new Error('menu: falta '+x[0]); })));
 // home: prefijo para las anclas de la portada ('' en la propia portada, '/' o '/ca.html' en el resto)
@@ -86,7 +86,7 @@ function siteMenu(lang, home){
     '</div></div>\n';
 }
 // Páginas con versión por idioma. EN_PAGES marca cuáles existen ya en inglés (el resto enlaza a la versión en castellano).
-const EN_PAGES = { LOCAL:true, QUIZ:true, G_WA:true, G_LEADS:false, G_CRM:true };
+const EN_PAGES = { LOCAL:true, QUIZ:true, G_WA:true, G_LEADS:true, G_CRM:true };
 const HOME_OF = { es:'/', ca:'/ca.html', en:'/en.html' };
 const PAGE_BASE = { LOCAL:'consultoria-ia-mataro', QUIZ:'cuantos-clientes-pierdes', G_WA:'cuanto-cuesta-automatizar-whatsapp', G_LEADS:'por-que-se-pierden-los-leads', G_CRM:'crm-empresas-industriales' };
 function pageFile(key, lang){ const l = (lang==='en' && !EN_PAGES[key]) ? 'es' : lang; return PAGE_BASE[key]+(l==='es'?'':'-'+l)+'.html'; }
@@ -1519,6 +1519,19 @@ function howLeadsLost(lang){
     t4:'Saber d’on ve cada venda', p4:'Cada contacte guarda el seu origen fins a la venda: saps quin canal paga i quin s’ha de parar.',
     c4:['Origen de cada venda',['Google','Xarxes socials','WhatsApp','Recomanació'],'Mesurat'],
     a4:'Quadre amb l’origen de cada venda per canal'
+  } : lang==='en' ? {
+    t1:'A reply within the same minute', p1:'Every enquiry gets a useful reply when it arrives, at night and at the weekend too.',
+    c1:'Inbox', r1:[['Web form','Friday 19:42'],['WhatsApp','Saturday 11:05'],['Email','Sunday 22:18']], ok:'Reply sent',
+    a1:'Inbox with enquiries from the form, WhatsApp and email, all answered straight away',
+    t2:'Every contact has an owner', p2:'The enquiry reaches the right person, with the details, and they get the alert straight away.',
+    c2:['New enquiry',['Area sales rep','Export','After-sales'],'Instant alert'],
+    a2:'A new enquiry is assigned to a sales rep, who receives an alert',
+    t3:'Follow-up that doesn’t depend on memory', p3:'After the quote, the system reminds, writes and creates the task. If the customer replies, it stops.',
+    c3:['Quote sent',[['Day 0','Quote sent'],['Day 3','Automatic reminder'],['Day 7','Task: call']],'If they reply, it stops'],
+    a3:'Follow-up timeline: quote, automatic reminder and call',
+    t4:'Knowing where each sale comes from', p4:'Every contact keeps its source through to the sale: you know which channel pays and which to stop.',
+    c4:['Source of each sale',['Google','Social media','WhatsApp','Referral'],'Measured'],
+    a4:'Table with the source of each sale by channel'
   } : {
     t1:'Respuesta en el mismo minuto', p1:'Cada consulta recibe una respuesta útil cuando llega, también de noche y en fin de semana.',
     c1:'Bandeja de entrada', r1:[['Formulario web','viernes 19:42'],['WhatsApp','sábado 11:05'],['Email','domingo 22:18']], ok:'Respuesta enviada',
@@ -1562,7 +1575,7 @@ function howLeadsLost(lang){
       ilPill(214,34,64,L.c4[2],IL.y,IL.ink))]
   ];
 }
-const ART_LEADS_ALTS = [['es','por-que-se-pierden-los-leads.html'],['ca','por-que-se-pierden-los-leads-ca.html']];
+const ART_LEADS_ALTS = [['es','por-que-se-pierden-los-leads.html'],['ca','por-que-se-pierden-los-leads-ca.html'],['en','por-que-se-pierden-los-leads-en.html']];
 const ARTICLE_LEADS = [
   { lang:'es', file:'por-que-se-pierden-los-leads.html', topic:'los leads que se pierden en la web', alts:ART_LEADS_ALTS, crumb:'Guías', date:'2026-12-14', dateText:'14 de diciembre de 2026', how:howLeadsLost('es'), l_how:'Cómo evitarlo, en cuatro pasos',
     title:'Por qué se pierden los leads que llegan por la web (y cómo evitarlo) | Polar Consulting Group',
@@ -1605,6 +1618,48 @@ const ARTICLE_LEADS = [
     faq:[['¿Cuánto tiempo es razonable para responder a un lead de la web?','Lo antes posible y, como mínimo, el mismo día. Si el equipo no puede responder en ese plazo, una respuesta automática útil (qué se ha recibido, qué pasará y cuándo) evita que el cliente siga buscando mientras tanto.'],
          ['¿Una respuesta automática no queda fría?','Depende de lo que diga. “Hemos recibido tu mensaje” no ayuda; una respuesta que resuelve la pregunta habitual o propone una hora para llamar, sí. Lo delicado siempre pasa a una persona.'],
          ['¿Hace falta un CRM para no perder leads?','Para medir y hacer seguimiento de forma fiable, sí, aunque puede ser sencillo. Lo importante es que los contactos entren solos y que las tareas de seguimiento se creen sin que nadie tenga que teclearlas.']]
+  },
+  { lang:'en', file:'por-que-se-pierden-los-leads-en.html', topic:'leads that get lost on the website', alts:ART_LEADS_ALTS, crumb:'Guides', date:'2026-12-14', dateText:'14 December 2026', how:howLeadsLost('en'), l_how:'How to prevent it, in four steps',
+    title:'Why leads that arrive through the website get lost (and how to prevent it) | Polar Consulting Group',
+    desc:'The five places where a company loses contacts who have already written in: the shared inbox, the late reply, the form, the quote with no follow-up and the lack of measurement. And how to fix it.',
+    h1:['Why leads get lost','when they arrive through the website.'],
+    lead:'Many companies think they need more contacts when the problem lies in the ones they already have. This guide explains where a customer who has already written in gets lost, how to check it in your company in a quarter of an hour and what to change so it doesn’t happen again.',
+    l_faq:'Frequently asked questions',
+    body:
+'<h2>The cheapest customer is the one who has already written to you</h2>'+
+'<p>Getting someone to fill in a form, message your WhatsApp or send an email costs money: ads, trade fairs, the website, years of work on the brand. When that contact doesn’t get a reply in time, or gets one and nobody writes again, all that effort is lost without a sound. It doesn’t show up in any report, because nobody records what isn’t closed.</p>'+
+'<p>So before investing more in acquisition, it is worth looking at what happens to what already comes in. The leaks are almost always in the same five places.</p>'+
+'<h2>The five places where a lead gets lost</h2>'+
+'<h3>1. The inbox that belongs to everyone and no one</h3>'+
+'<p>The website form sends an email to info@ or contact@, which three or four people read. Each one thinks someone else has answered it. On Mondays it gets a careful look; the rest of the week it depends on the workload. When someone finally replies, there is no record of who did it or what was said.</p>'+
+'<h3>2. The reply that arrives the next day</h3>'+
+'<p>Someone looking for a supplier, a care home, a car or a repair rarely asks just one company: they ask several on the same day and move forward with the first one that gives a useful answer. An enquiry that arrives on a Friday at seven in the evening and is answered mid-morning on Monday competes at a disadvantage. The reply doesn’t have to be the final quote; it is enough for it to be useful and say what happens next.</p>'+
+'<h3>3. The form that doesn’t say what will happen</h3>'+
+'<p>“An adviser will contact you as soon as possible” says neither when nor how. The customer doesn’t know whether to expect a call, an email or nothing, and keeps looking. A generic form for everything (customers, suppliers, CVs, distributors) also forces someone to read every message, decide who it goes to and forward it by hand.</p>'+
+'<h3>4. The quote sent and forgotten</h3>'+
+'<p>This is the most expensive leak, because it comes at the end, when the customer has already shown interest. The quote is sent and then everyone waits. If the customer doesn’t reply, follow-up depends on the sales rep remembering amid everything else. Often the customer hasn’t said no: it simply slipped their mind and nobody reminded them.</p>'+
+'<h3>5. Nobody knows how many came in or from where</h3>'+
+'<p>If you ask how many contacts arrived through the website last month, how many became customers and which channel brought each one, the answer is usually an estimate. Without that figure you can’t know which campaign pays and which to stop, or notice in time that part of the contacts is being lost.</p>'+
+'<h2>A fifteen-minute test</h2>'+
+'<p>You don’t need an audit to know whether your company has these leaks. Try this:</p>'+
+'<ol><li>Fill in your own contact form on a Friday afternoon, under another name, and note when and how you get a reply.</li>'+
+'<li>Message the company WhatsApp outside office hours and see what the customer receives.</li>'+
+'<li>Ask for the list of quotes sent in the last month with no reply and ask whose job the follow-up was.</li>'+
+'<li>Ask how many contacts came in through the website that month and how many are customers today.</li></ol>'+
+'<p>If any answer is “it depends”, “I don’t know” or “everyone handles that their own way”, there are customers leaving right there.</p>'+
+'<h2>How to fix it</h2>'+
+'<p>The solution is not to hire more people to watch the inbox. It is for the system to do the repetitive part and leave people what needs judgement:</p>'+
+'<ul><li><strong>An immediate reply on every channel.</strong> Form, WhatsApp and email get a useful reply straight away: what the company has received, what happens now and, if it fits, a proposed call or appointment. A well-trained AI assistant can also resolve the usual questions (opening hours, availability, lead times) without waiting for anyone.</li>'+
+'<li><strong>An owner for every contact.</strong> Each enquiry is classified (new customer, distributor, after-sales, export) and reaches the right person, who gets the alert on their phone. Everyone else stops reading what isn’t theirs.</li>'+
+'<li><strong>Automatic follow-up.</strong> After every quote, the reminders and the call task are scheduled. If the customer replies, the sequence stops. Nobody has to remember.</li>'+
+'<li><strong>Everything in a CRM, with its source.</strong> Each contact keeps where it came from and what stage it is at. That way you know what each customer costs and which channel works.</li></ul>'+
+'<h2>What you don’t need</h2>'+
+'<p>You don’t need to rebuild the website, change ERP or roll out a huge CRM. In most companies it is enough to connect what already exists (the form, WhatsApp, email and, if there is one, the CRM) and add the rules for reply, assignment and follow-up. If you don’t have a CRM yet, first read <a href="/crm-empresas-industriales-en.html">how to choose a CRM</a>; if most enquiries reach you through WhatsApp, see <a href="/cuanto-cuesta-automatizar-whatsapp-en.html">what it costs to automate WhatsApp</a>.</p>'+
+'<h2>How we do it at Polar</h2>'+
+'<p>We are a marketing, sales and technology team that comes from growing a clinic group from 3 to more than 50 centres, where every unanswered enquiry was a patient who went somewhere else. We start by looking at where your company’s contacts are being lost today and fix the most expensive leak first. We scope it as a fixed project, from €5,000, live in 3 to 4 weeks. You can see the detail in <a href="/captacion-leads-en.html">lead generation</a>, <a href="/automatizacion-whatsapp-en.html">WhatsApp automation</a> and <a href="/implantacion-crm-en.html">CRM implementation</a>. If your company is in Mataró or the Maresme, also see <a href="/consultoria-ia-mataro-en.html">how we work with companies in the Maresme</a>.</p>',
+    faq:[['How long is reasonable to reply to a website lead?','As soon as possible and, at the very least, the same day. If the team can’t reply within that time, a useful automatic reply (what has been received, what will happen and when) keeps the customer from carrying on looking in the meantime.'],
+         ['Doesn’t an automatic reply feel cold?','It depends on what it says. “We have received your message” doesn’t help; a reply that answers the usual question or proposes a time for a call does. Anything delicate always goes to a person.'],
+         ['Do you need a CRM to stop losing leads?','To measure and follow up reliably, yes, although it can be a simple one. What matters is that contacts come in automatically and that follow-up tasks are created without anyone having to type them.']]
   },
   { lang:'ca', file:'por-que-se-pierden-los-leads-ca.html', topic:'els leads que es perden al web', alts:ART_LEADS_ALTS, crumb:'Guies', date:'2026-12-14', dateText:'14 de desembre de 2026', how:howLeadsLost('ca'), l_how:'Com evitar-ho, en quatre passos',
     title:'Per què es perden els leads que arriben pel web (i com evitar-ho) | Polar Consulting Group',
@@ -1803,7 +1858,7 @@ ARTICLES.push(
          ['Quant costa posar-ho en marxa?','Ho plantegem com un projecte tancat, des de 5.000 €, en marxa en 3 o 4 setmanes. Els missatges de WhatsApp que cobra Meta van a part; estan explicats a la nostra guia de costos de WhatsApp.']]
   }
 );
-const GUIDE_LINKS = { es:[['leads-concesionarios.html','Leads en concesionarios: cómo no perder al cliente que pregunta por un coche'],['por-que-se-pierden-los-leads.html','Por qué se pierden los leads que llegan por la web'],['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp en una empresa'],['crm-empresas-industriales.html','CRM para empresas industriales: cómo elegir']], ca:[['leads-concesionarios-ca.html','Leads en concessionaris: com no perdre el client que pregunta per un cotxe'],['por-que-se-pierden-los-leads-ca.html','Per què es perden els leads que arriben pel web'],['cuanto-cuesta-automatizar-whatsapp-ca.html','Quant costa automatitzar WhatsApp en una empresa'],['crm-empresas-industriales-ca.html','CRM per a empreses industrials: com triar']], en:[['cuanto-cuesta-automatizar-whatsapp-en.html','What it costs to automate WhatsApp in a business'],['crm-empresas-industriales-en.html','CRM for industrial companies: how to choose']] };
+const GUIDE_LINKS = { es:[['leads-concesionarios.html','Leads en concesionarios: cómo no perder al cliente que pregunta por un coche'],['por-que-se-pierden-los-leads.html','Por qué se pierden los leads que llegan por la web'],['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp en una empresa'],['crm-empresas-industriales.html','CRM para empresas industriales: cómo elegir']], ca:[['leads-concesionarios-ca.html','Leads en concessionaris: com no perdre el client que pregunta per un cotxe'],['por-que-se-pierden-los-leads-ca.html','Per què es perden els leads que arriben pel web'],['cuanto-cuesta-automatizar-whatsapp-ca.html','Quant costa automatitzar WhatsApp en una empresa'],['crm-empresas-industriales-ca.html','CRM per a empreses industrials: com triar']], en:[['por-que-se-pierden-los-leads-en.html','Why leads that arrive through the website get lost'],['cuanto-cuesta-automatizar-whatsapp-en.html','What it costs to automate WhatsApp in a business'],['crm-empresas-industriales-en.html','CRM for industrial companies: how to choose']] };
 function articlePage(A){
   const t = T[A.lang], pad = i => '0'+(i+1), home = HOME_OF[A.lang], local = LOCAL_LINK[A.lang];
   const body = '<header class="hero page-hero" id="top"><div class="wrap"><p class="label"><a href="'+home+'">Polar</a> / '+A.crumb+'</p>'+
