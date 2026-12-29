@@ -479,6 +479,8 @@
   const reopen = document.getElementById('cookie-open');
   if (reopen) reopen.addEventListener('click', () => { banner.hidden = false; });
   document.addEventListener('click', event => {
+    const quiz = event.target.closest && event.target.closest('a[data-cta][href*="clientes-pierdes"]');
+    if (quiz) { window.polarTrack('autodiagnostico_clic', 'ViewContent', {placement: quiz.getAttribute('data-cta'), page_path: location.pathname}); return; }
     const link = event.target.closest && event.target.closest('a[href*="wa.me"],a[href^="tel:"],a[href^="mailto:"]');
     if (!link) return;
     const href = link.getAttribute('href') || '';

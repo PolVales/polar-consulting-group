@@ -186,7 +186,9 @@ function immersiveHero(lang) {
   const t=T[lang], x=EXPERIENCE[lang], n=MIN[lang];
   return '<header class="hero" id="top"><div class="wrap">'+
     '<h1>'+n.h1.replace('</span>','').split(' <span>').map((line,i)=>'<b class="ln'+(i?' dim':'')+'"><i>'+line+'</i></b>').join(' ')+'</h1><p class="hero-sub" data-in style="--d:.5s">'+n.sub+'</p>'+
-    '<div class="hero-cta" data-in style="--d:.62s"><a href="#serveis" class="btn btn-ink">'+({es:'Ver cómo lo hacemos',ca:'Veure com ho fem',en:'See how we do it'})[lang]+'</a><a href="https://wa.me/'+WA+'" class="btn btn-line">'+t.navcta+'</a></div>'+
+    (QUIZ_LINK[lang]
+      ? '<div class="hero-cta" data-in style="--d:.62s"><a href="/'+QUIZ_LINK[lang][0]+'" class="btn btn-ink" data-cta="portada-autodiagnostico">'+({es:'¿Cuántos clientes pierdes?',ca:'Quants clients perds?'})[lang]+' →</a><a href="https://wa.me/'+WA+'?text='+encodeURIComponent(HOME_WA[lang])+'" class="btn btn-line" target="_blank" rel="noopener" data-cta="cabecera">'+WAICON+' '+t.navcta+'</a></div>'
+      : '<div class="hero-cta" data-in style="--d:.62s"><a href="#serveis" class="btn btn-ink">See how we do it</a><a href="https://wa.me/'+WA+'" class="btn btn-line">'+t.navcta+'</a></div>')+
   '</div><div class="media sculpture" aria-hidden="true"><canvas id="polar-sculpture"></canvas></div></header>';
 }
 
@@ -273,6 +275,7 @@ function diagSection(lang){
   const data = {wa:WA, email:EMAIL, locale:d.locale, sectors:d.sectors, revenue:d.revenue, resp:d.resp, pains:d.pains, sub:d.sub, actions:d.actions, m:d.m, subject:d.subject, formKey:FORM_KEY, mail:d.mail, barEur:d.barEur};
   return '<section class="diag" id="diagnostico"><div class="wrap">'+
     '<p class="section-label" data-in>'+d.label.split(' / ').pop()+'</p><h2 data-in>'+d.h+'</h2><p class="diag-lead" data-in style="--d:.1s">'+d.p+'</p>'+
+    (QUIZ_LINK[lang] ? '<p class="guide-cta-quiz" data-in style="--d:.12s"><a href="/'+QUIZ_LINK[lang][0]+'" data-cta="calculadora-autodiagnostico">'+(lang==='ca'?'El que et preocupa són els clients que es perden? Fes abans l’autodiagnòstic «Quants clients perds?» →':'¿Lo que te preocupa son los clientes que se pierden? Haz antes el autodiagnóstico «¿Cuántos clientes pierdes?» →')+'</a></p>' : '')+
     '<div class="diag-grid" data-in style="--d:.15s"><form class="diag-form" id="diag-form" novalidate onsubmit="return false">'+
       '<div class="fld-row"><div class="fld"><label for="dg-company">'+d.f.company+'</label><input type="text" id="dg-company" autocomplete="organization" maxlength="80"></div>'+
       '<div class="fld"><label for="dg-sector">'+d.f.sector+'</label><select id="dg-sector">'+d.sectors.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')+'</select></div></div>'+
@@ -306,6 +309,39 @@ const CASE = {
     stats:[['3 → 50+','clinics in the group'],['€100k → €5M','acquisition spend scaled with measured return']],
     did:'What we did', items:['Lead generation','Lead management and follow-up','Analytics and ROI measurement','CRM implementation','In-house software development','Process automation'] }
 };
+// Portada: el autodiagnóstico «¿Cuántos clientes pierdes?» como primer paso (es + ca), con ilustración del resultado.
+const HOME_WA = { es:'Hola, venimos de vuestra web y queremos ver dónde se nos escapan los clientes.', ca:'Hola, venim del vostre web i volem veure on se’ns escapen els clients.' };
+const HOME_QUIZ = {
+  es:{ k:'Autodiagnóstico · 2 minutos', h:'¿Dónde se te escapan <em>los clientes?</em>',
+       p:'Seis preguntas sobre qué pasa hoy con cada contacto que llega a tu empresa: cuánto tardáis en responder, qué pasa de noche y en fin de semana, dónde se apunta cada consulta, quién sigue los presupuestos y si sabéis cuánto os cuesta cada cliente.',
+       p2:'Al final ves en qué puntos se pierden clientes y por dónde empezaríamos. Se calcula en tu navegador: no pide ningún dato. Si quieres, nos mandas el resultado por WhatsApp y lo miramos en una llamada de 20 minutos.',
+       b:'Hacer el autodiagnóstico', call:'Llamar',
+       a:'Resultado del autodiagnóstico: el recorrido de un contacto con los puntos de fuga marcados y el botón para enviarlo por WhatsApp',
+       title:'Tu resultado', rows:['Primera respuesta','Fuera de horario','Registro de contactos','Seguimiento','Coste por cliente'], leak:'Fuga', ok:'Bien', send:'Enviar por WhatsApp' },
+  ca:{ k:'Autodiagnòstic · 2 minuts', h:'On se t’escapen <em>els clients?</em>',
+       p:'Sis preguntes sobre què passa avui amb cada contacte que arriba a la teva empresa: quant trigueu a respondre, què passa de nit i el cap de setmana, on s’apunta cada consulta, qui segueix els pressupostos i si sabeu quant us costa cada client.',
+       p2:'Al final veus en quins punts es perden clients i per on començaríem. Es calcula al teu navegador: no demana cap dada. Si vols, ens envies el resultat per WhatsApp i ho mirem en una trucada de 20 minuts.',
+       b:'Fer l’autodiagnòstic', call:'Trucar',
+       a:'Resultat de l’autodiagnòstic: el recorregut d’un contacte amb els punts de fuga marcats i el botó per enviar-lo per WhatsApp',
+       title:'El teu resultat', rows:['Primera resposta','Fora d’horari','Registre de contactes','Seguiment','Cost per client'], leak:'Fuga', ok:'Bé', send:'Enviar per WhatsApp' }
+};
+function homeQuizSection(lang){
+  const Q = HOME_QUIZ[lang]; if (!Q) return '';
+  const leaks = [true,true,false,true,false];
+  const rows = Q.rows.map((r,i)=>{ const y=62+i*24, l=leaks[i];
+    return '<circle cx="58" cy="'+(y+6)+'" r="5" fill="'+(l?IL.y:IL.ink)+'"'+(l?' stroke="'+IL.ink+'" stroke-width="1.5"':'')+'/>'+
+      (i<4?'<line x1="58" y1="'+(y+12)+'" x2="58" y2="'+(y+24)+'" stroke="'+IL.ink+'" stroke-opacity=".25"/>':'')+
+      '<text x="72" y="'+(y+10)+'" font-size="10.5" fill="'+IL.ink+'"'+(l?' font-weight="700"':'')+'>'+r+'</text>'+
+      ilPill(206,y-4,52,l?Q.leak:Q.ok,l?IL.ink:IL.soft,l?IL.paper:IL.muted); }).join('');
+  const ill = ilSvg(Q.a, ilCard(34,18,252,194,Q.title)+rows+
+    '<rect x="50" y="184" width="150" height="20" rx="10" fill="#25D366"/><text x="125" y="198" font-size="10" font-weight="700" text-anchor="middle" fill="'+IL.paper+'">'+Q.send+'</text>'+
+    '<circle cx="232" cy="194" r="12" fill="'+IL.soft+'"/><path d="M226 194l4 4 8-8" stroke="'+IL.ink+'" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
+  return '<section class="guide-cta-wrap home-quiz" id="autodiagnostico"><div class="wrap"><div class="guide-cta" data-in>'+
+    '<div class="guide-cta-txt"><p class="label guide-cta-k">'+Q.k+'</p><h2>'+Q.h.replace(/<\/?em>/g,'')+'</h2><p>'+Q.p+'</p><p style="margin-top:12px">'+Q.p2+'</p>'+
+    '<div class="hero-cta"><a href="/'+QUIZ_LINK[lang][0]+'" class="btn btn-ink" data-cta="portada-autodiagnostico">'+Q.b+' →</a>'+
+    '<a href="tel:+'+WA+'" class="btn btn-line" data-cta="portada-autodiagnostico">'+Q.call+' '+WA_DISPLAY+'</a></div></div>'+
+    '<div class="guide-cta-ill">'+ill+'</div></div></div></section>\n';
+}
 function caseSection(lang){
   const c = CASE[lang];
   return '<section class="work" id="caso"><div class="wrap"><h2 class="label" data-in>'+c.label.split(' / ').pop()+'</h2><p class="work-h" data-in>'+c.h+'</p><p class="lead" data-in style="--d:.1s">'+c.p+'</p>'+
@@ -1785,6 +1821,7 @@ function page(lang){
   '<main id="main">\n'+
   '<section class="statement"><div class="wrap"><p class="reveal" data-reveal>'+n.statement+'</p></div></section>\n'+
   caseSection(lang)+'\n'+
+  homeQuizSection(lang)+
   aboutSection(lang)+'\n'+
   '<section id="serveis"><div class="wrap"><h2 class="label" data-in>'+t.nav[0]+'</h2><div class="rows">'+svc+'</div></div></section>\n'+
   '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+proc+'</div></div></section>\n'+
