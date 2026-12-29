@@ -1,6 +1,6 @@
 /* Polar — portada Everest (solo se carga en la home) */
 #everest{position:relative;background:#0b0b0b;color:#fff;--ev-y:#F5CF00;--ev-mute:#c9c9c4}
-.ev-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#3a3a3a url(/everest-poster.jpg) center/cover no-repeat}
+.ev-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#5b6f8f url(/everest-poster.jpg) center/cover no-repeat}
 @media (max-width:760px){.ev-stage{background-image:url(/everest-poster-m.jpg)}}
 #ev-scene{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none;opacity:0;transition:opacity .9s ease}
 #ev-scene.ev-ready{opacity:1}

@@ -97,7 +97,7 @@
     ' return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x),f.y);}',
     'float fbm(vec2 p){float s=0.0;float a=0.5;for(int i=0;i<4;i++){s+=a*vnoise(p);p=p*2.03+vec2(17.0,9.0);a*=0.5;}return s;}'
   ].join('\n');
-  var HAZE='vec3(0.80)';
+  var HAZE='vec3(0.72,0.81,0.91)';
   var tU={uCam:{value:new V3()},uL:{value:L},uWhite:{value:0},uSnow:{value:8}};
   var terrain=new THREE.Mesh(tg,new THREE.ShaderMaterial({
     uniforms:tU,
@@ -124,17 +124,18 @@
       // glaciar y morrena en el fondo del valle
       ' float flat1=smoothstep(0.22,0.05,steep)*smoothstep(uSnow-1.0,uSnow-7.0,vW.y);',
       ' rockv=mix(rockv,mix(0.26,0.50,g0)+(f0-0.5)*0.2,flat1*0.8);',
-      ' vec3 alb=mix(vec3(rockv),vec3(0.95-0.05*g0),snow);',
+      ' vec3 rc=vec3(rockv)*vec3(1.30,1.04,0.82)+vec3(0.02,0.012,0.0);rc=mix(rc,vec3(rockv)*vec3(0.86,0.98,1.14),flat1*0.8);',
+      ' vec3 alb=mix(rc,vec3(0.97,0.98,1.0)*(1.0-0.05*g0),snow);',
       ' float diff=max(dot(nd,uL),0.0);',
       ' float wrap=max(dot(nd,uL)*0.5+0.5,0.0);',
-      ' vec3 col=alb*(0.23*vSh.y+0.03+diff*vSh.x*1.12);',
-      ' col+=snow*(0.09*(1.0-vSh.x)+0.05*wrap*vSh.y);',                                  // la nieve rebota luz en la sombra
+      ' vec3 col=alb*(vec3(0.46,0.62,0.98)*(0.36*vSh.y+0.04)+vec3(1.0,0.93,0.82)*diff*vSh.x*1.14);',
+      ' col+=snow*vec3(0.55,0.72,1.0)*(0.10*(1.0-vSh.x)+0.05*wrap*vSh.y);',                                  // la nieve rebota luz en la sombra
       ' col=col*col*(3.0-2.0*col)*0.4+col*0.6;',
       ' float d=distance(vW,uCam);',
       ' float edge=smoothstep(64.0,88.0,max(abs(vW.x),abs(vW.z)));',
       ' float low=1.0+smoothstep(13.0,0.0,vW.y)*0.7;',
       ' col=mix(col,'+HAZE+',max(1.0-exp(-d*0.0098*low),edge));',
-      ' col=mix(col,vec3(0.86),clamp(1.0-exp(-d*0.11*uWhite),0.0,1.0)*step(0.001,uWhite));',
+      ' col=mix(col,vec3(0.87,0.90,0.94),clamp(1.0-exp(-d*0.11*uWhite),0.0,1.0)*step(0.001,uWhite));',
       ' gl_FragColor=vec4(col,1.0);',
       '}'].join('\n')
   }));
@@ -149,10 +150,11 @@
     vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
     fragmentShader:['uniform float uWhite;varying vec3 vD;',GL_NOISE,
       'void main(){vec3 d=normalize(vD);float t=clamp(d.y,0.0,1.0);',
-      ' vec3 c=mix('+HAZE+',vec3(0.085),pow(t,0.4));',
+      ' vec3 c=mix('+HAZE+',vec3(0.05,0.17,0.46),pow(t,0.55));',
+      ' c+=vec3(1.0,0.72,0.34)*exp(-t*8.0)*pow(max(dot(normalize(d.xz+vec2(0.0001)),normalize(vec2(-0.05,-1.0))),0.0),4.0)*0.38;',
       ' vec2 cp=d.xz/(d.y+0.22);float ci=fbm(cp*vec2(1.1,2.6)+4.0);',
       ' c+=smoothstep(0.48,0.78,ci)*0.11*smoothstep(0.02,0.25,d.y)*(1.0-t);',            // cirros
-      ' gl_FragColor=vec4(mix(c,vec3(0.86),uWhite),1.0);}'].join('\n')
+      ' gl_FragColor=vec4(mix(c,vec3(0.87,0.90,0.94),uWhite),1.0);}'].join('\n')
   }));
   sky.renderOrder=-2;scene.add(sky);
   var sunDisc=new THREE.Mesh(new THREE.CircleGeometry(22,128),new THREE.MeshBasicMaterial({color:YEL,depthWrite:false,transparent:true}));
@@ -246,7 +248,7 @@
       ' float a=smoothstep(0.5,0.12,r+(n-0.5)*0.28);',
       ' a*=smoothstep(4.0,16.0,vD)*0.9;',
       ' float lightv=mix(0.62,1.0,smoothstep(0.15,0.8,vUv.y+(n-0.5)*0.3));',
-      ' vec3 col=mix(vec3(lightv),'+HAZE+',clamp(1.0-exp(-vD*0.008),0.0,1.0)*0.7);',
+      ' vec3 col=mix(mix(vec3(0.58,0.68,0.86),vec3(1.0,0.99,0.96),(lightv-0.62)/0.38),'+HAZE+',clamp(1.0-exp(-vD*0.008),0.0,1.0)*0.7);',
       ' gl_FragColor=vec4(col,a);',
       '}'].join('\n')
   }));
