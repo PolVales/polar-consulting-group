@@ -63,12 +63,12 @@ const MENU = {
     svc:[['captacion-leads.html','Captación de clientes'],['implantacion-crm.html','Implantación de CRM'],['automatizacion-whatsapp.html','Automatización de WhatsApp'],['agentes-ia.html','Agentes de IA']],
     home:[['proces','Cómo trabajamos'],['equipo','Quiénes somos'],['caso','Experiencia real'],['donde','Dónde estamos']],
     who:[['consultoria-ia-mataro.html','Empresas de Mataró y el Maresme'],['crm-empresas-industriales.html','Empresas industriales'],['leads-concesionarios.html','Concesionarios']],
-    guides:[['cuantos-clientes-pierdes.html','Autodiagnóstico: ¿cuántos clientes pierdes?'],['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp'],['por-que-se-pierden-los-leads.html','Por qué se pierden los leads']] },
+    guides:[['cuantos-clientes-pierdes.html','Autodiagnóstico: ¿cuántos clientes pierdes?'],['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp'],['por-que-se-pierden-los-leads.html','Por qué se pierden los leads'],['presupuestos-por-whatsapp.html','Presupuestos por WhatsApp']] },
   ca:{ open:'Menú', close:'Tanca', aria:'Menú principal', what:'Què fem', polar:'Polar', forWho:'Per a qui', res:'Recursos', contact:'Contacte', talk:'Parlem',
     svc:[['captacion-leads-ca.html','Captació de clients'],['implantacion-crm-ca.html','Implantació de CRM'],['automatizacion-whatsapp-ca.html','Automatització de WhatsApp'],['agentes-ia-ca.html','Agents d\'IA']],
     home:[['proces','Com treballem'],['equipo','Qui som'],['caso','Experiència real'],['donde','On som']],
     who:[['consultoria-ia-mataro-ca.html','Empreses de Mataró i el Maresme'],['crm-empresas-industriales-ca.html','Empreses industrials'],['leads-concesionarios-ca.html','Concessionaris']],
-    guides:[['cuantos-clientes-pierdes-ca.html','Autodiagnòstic: quants clients perds?'],['cuanto-cuesta-automatizar-whatsapp-ca.html','Quant costa automatitzar WhatsApp'],['por-que-se-pierden-los-leads-ca.html','Per què es perden els leads']] },
+    guides:[['cuantos-clientes-pierdes-ca.html','Autodiagnòstic: quants clients perds?'],['cuanto-cuesta-automatizar-whatsapp-ca.html','Quant costa automatitzar WhatsApp'],['por-que-se-pierden-los-leads-ca.html','Per què es perden els leads'],['presupuestos-por-whatsapp-ca.html','Pressupostos per WhatsApp']] },
   en:{ open:'Menu', close:'Close', aria:'Main menu', what:'What we do', polar:'Polar', forWho:'Who for', res:'Resources', contact:'Contact', talk:'Let\'s talk',
     svc:[['captacion-leads-en.html','Lead generation'],['implantacion-crm-en.html','CRM implementation'],['automatizacion-whatsapp-en.html','WhatsApp automation'],['agentes-ia-en.html','AI agents']],
     home:[['proces','How we work'],['equipo','Who we are'],['caso','Real experience'],['donde','Where we are']],
@@ -1918,7 +1918,186 @@ ARTICLES.push(
          ['Quant costa posar-ho en marxa?','Ho plantegem com un projecte tancat, des de 5.000 €, en marxa en 3 o 4 setmanes. Els missatges de WhatsApp que cobra Meta van a part; estan explicats a la nostra guia de costos de WhatsApp.']]
   }
 );
-const GUIDE_LINKS = { es:[['leads-concesionarios.html','Leads en concesionarios: cómo no perder al cliente que pregunta por un coche'],['por-que-se-pierden-los-leads.html','Por qué se pierden los leads que llegan por la web'],['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp en una empresa'],['crm-empresas-industriales.html','CRM para empresas industriales: cómo elegir']], ca:[['leads-concesionarios-ca.html','Leads en concessionaris: com no perdre el client que pregunta per un cotxe'],['por-que-se-pierden-los-leads-ca.html','Per què es perden els leads que arriben pel web'],['cuanto-cuesta-automatizar-whatsapp-ca.html','Quant costa automatitzar WhatsApp en una empresa'],['crm-empresas-industriales-ca.html','CRM per a empreses industrials: com triar']], en:[['leads-concesionarios-en.html','Dealership leads: how not to lose the customer who asks about a car'],['por-que-se-pierden-los-leads-en.html','Why leads that arrive through the website get lost'],['cuanto-cuesta-automatizar-whatsapp-en.html','What it costs to automate WhatsApp in a business'],['crm-empresas-industriales-en.html','CRM for industrial companies: how to choose']] };
+// ---------- Guía «Presupuestos por WhatsApp» (es + ca) ----------
+function howQuote(lang){
+  const ca = lang==='ca';
+  const L = ca ? {
+    t1:'El client demana preu', p1:'L’assistent respon al moment i pregunta només el que cal per pressupostar: quantitat, mesures, termini.',
+    a1:'Un client demana preu per WhatsApp i l’empresa li pregunta les dades per pressupostar',
+    head:'La teva empresa', q:['Preu per a 500','unitats, si us plau?'], r:['Ho preparem. Per a','quina data el','necessiteu?'], rt:'Resposta al moment',
+    t2:'Pressupost enviat i apuntat', p2:'Surt per WhatsApp i queda al CRM amb l’import, la data i el comercial. Ningú l’ha de copiar a mà.',
+    a2:'Fitxa del pressupost al CRM amb origen WhatsApp, import, data i comercial',
+    c2:'CRM · Pressupostos', row:'Pressupost · WhatsApp', st:'ENVIAT', f:['Import','Data d’enviament','Comercial'],
+    t3:'Seguiment programat', p3:'Recordatori breu, una pregunta concreta i, si no hi ha resposta, una tasca per trucar. Si el client respon, s’atura.',
+    a3:'Línia de temps del seguiment d’un pressupost: enviament, pregunta i trucada',
+    c3:'Pressupost enviat', tl:[['Dia 0','Enviament i confirmació'],['Dia 2','Pregunta concreta'],['Dia 5','Tasca: trucar']], stop:'Si respon, s’atura',
+    t4:'Avís quan el client respon', p4:'Quan contesta, el comercial ho rep amb tota la conversa i el pressupost al davant, i el CRM actualitza l’estat.',
+    a4:'El client respon i el comercial rep un avís amb el pressupost i l’estat actualitzat',
+    q4:['Podem ajustar','el termini?'], al:['Avís al comercial','El client ha respost'], p4s:['En negociació','Acceptat','Perdut']
+  } : {
+    t1:'El cliente pide precio', p1:'El asistente responde al momento y pregunta solo lo necesario para presupuestar: cantidad, medidas, plazo.',
+    a1:'Un cliente pide precio por WhatsApp y la empresa le pregunta los datos para presupuestar',
+    head:'Tu empresa', q:['¿Precio para 500','unidades, por favor?'], r:['Lo preparamos. ¿Para','qué fecha lo','necesitáis?'], rt:'Respuesta al momento',
+    t2:'Presupuesto enviado y apuntado', p2:'Sale por WhatsApp y queda en el CRM con el importe, la fecha y el comercial. Nadie tiene que copiarlo a mano.',
+    a2:'Ficha del presupuesto en el CRM con origen WhatsApp, importe, fecha y comercial',
+    c2:'CRM · Presupuestos', row:'Presupuesto · WhatsApp', st:'ENVIADO', f:['Importe','Fecha de envío','Comercial'],
+    t3:'Seguimiento programado', p3:'Recordatorio breve, una pregunta concreta y, si no hay respuesta, una tarea para llamar. Si el cliente responde, se para.',
+    a3:'Línea de tiempo del seguimiento de un presupuesto: envío, pregunta y llamada',
+    c3:'Presupuesto enviado', tl:[['Día 0','Envío y confirmación'],['Día 2','Pregunta concreta'],['Día 5','Tarea: llamar']], stop:'Si responde, se para',
+    t4:'Aviso cuando el cliente responde', p4:'Cuando contesta, el comercial lo recibe con toda la conversación y el presupuesto delante, y el CRM actualiza el estado.',
+    a4:'El cliente responde y el comercial recibe un aviso con el presupuesto y el estado actualizado',
+    q4:['¿Podemos ajustar','el plazo?'], al:['Aviso al comercial','El cliente ha respondido'], p4s:['En negociación','Aceptado','Perdido']
+  };
+  return [
+    [L.t1, L.p1, ilSvg(L.a1, ilPhone(L.head,
+      '<rect x="98" y="86" width="110" height="40" rx="10" fill="'+IL.soft+'"/>'+ilLines(108,103,L.q,10,IL.ink,14)+
+      '<rect x="110" y="136" width="114" height="58" rx="10" fill="'+IL.ink+'"/>'+ilLines(120,153,L.r,10,IL.paper,14)+
+      '<circle cx="134" cy="208" r="4" fill="'+IL.y+'"/><text x="142" y="211" font-size="8" fill="'+IL.muted+'">'+L.rt+'</text>'))],
+    [L.t2, L.p2, ilSvg(L.a2,
+      ilCard(26,22,268,186,L.c2)+
+      '<rect x="40" y="62" width="240" height="40" rx="8" fill="'+IL.soft+'"/>'+
+      '<circle cx="58" cy="82" r="9" fill="'+IL.dim+'"/><text x="74" y="86" font-size="10" font-weight="700" fill="'+IL.ink+'">'+L.row+'</text>'+
+      ilPill(204,72,68,L.st,IL.y,IL.ink)+
+      L.f.map((x,i)=>{const y=124+i*26;return '<text x="42" y="'+(y+4)+'" font-size="10" fill="'+IL.muted+'">'+x+'</text>'+ilBar(150,y-4,[96,70,84][i],i===0?IL.ink:IL.dim);}).join(''))],
+    [L.t3, L.p3, ilSvg(L.a3,
+      ilCard(26,22,268,186,L.c3)+
+      '<path d="M54 64v100" stroke="'+IL.ink+'" stroke-opacity=".2" stroke-width="2"/>'+
+      L.tl.map((r,i)=>{const y=64+i*44, last=i===2;return (last?'<circle cx="54" cy="'+y+'" r="8" fill="'+IL.y+'" stroke="'+IL.ink+'" stroke-width="1.5"/>':ilCheck(54,y))+
+        '<text x="72" y="'+(y-2)+'" font-size="9" fill="'+IL.muted+'">'+r[0]+'</text>'+
+        '<text x="72" y="'+(y+11)+'" font-size="11" font-weight="700" fill="'+IL.ink+'">'+r[1]+'</text>';}).join('')+
+      '<rect x="72" y="178" width="140" height="20" rx="10" fill="'+IL.soft+'"/><text x="142" y="192" font-size="9" font-weight="700" text-anchor="middle" fill="'+IL.ink+'">'+L.stop+'</text>')],
+    [L.t4, L.p4, ilSvg(L.a4,
+      '<rect x="22" y="30" width="122" height="44" rx="10" fill="'+IL.paper+'" stroke="'+IL.ink+'" stroke-opacity=".25"/>'+ilLines(34,48,L.q4,10,IL.ink,14)+
+      '<path d="M84 76v18" stroke="'+IL.ink+'" stroke-width="1.5"/><path d="M79 90l5 6 5-6" stroke="'+IL.ink+'" stroke-width="1.5" fill="none"/>'+
+      '<rect x="22" y="100" width="276" height="50" rx="12" fill="'+IL.ink+'"/>'+
+      '<path d="M40 132c0-8 3-13 8-13s8 5 8 13l3 3H37z" fill="'+IL.y+'"/><circle cx="48" cy="139" r="2.5" fill="'+IL.y+'"/>'+
+      ilLines(70,121,[L.al[0]],11,IL.paper,14)+'<text x="70" y="138" font-size="9" fill="'+IL.dim+'">'+L.al[1]+'</text>'+
+      L.p4s.map((s,i)=>{const x=22+i*94, on=i===0;return '<rect x="'+x+'" y="166" width="88" height="24" rx="12" fill="'+(on?IL.y:IL.paper)+'"'+(on?'':' stroke="'+IL.ink+'" stroke-opacity=".25"')+'/>'+
+        '<text x="'+(x+44)+'" y="182" font-size="9" font-weight="700" text-anchor="middle" fill="'+(on?IL.ink:IL.muted)+'">'+s+'</text>';}).join(''))]
+  ];
+}
+const ART_QUOTE_ALTS = [['es','presupuestos-por-whatsapp.html'],['ca','presupuestos-por-whatsapp-ca.html']];
+ARTICLES.push(
+  { lang:'es', file:'presupuestos-por-whatsapp.html', topic:'presupuestos por WhatsApp', alts:ART_QUOTE_ALTS, crumb:'Guías', date:'2026-12-30', dateText:'30 de diciembre de 2026', how:howQuote('es'), l_how:'Cómo funciona, en cuatro pasos',
+    title:'Presupuestos por WhatsApp: cómo enviarlos y seguirlos automáticamente | Polar',
+    desc:'Cómo cotizar por WhatsApp sin perder presupuestos: qué datos pedir, cuándo se puede automatizar el precio, las reglas de la API de WhatsApp Business y un seguimiento que no molesta.',
+    h1:['Presupuestos por WhatsApp:','que ninguno se quede sin respuesta.'],
+    lead:'Cada vez más clientes piden precio por WhatsApp. El presupuesto sale rápido desde el móvil de un comercial y, a partir de ahí, nadie sabe si se envió, cuánto era ni si alguien lo siguió. Esta guía explica cómo ordenar ese camino y qué partes se pueden automatizar.',
+    l_faq:'Preguntas frecuentes', l_related:'Sigue leyendo',
+    body:
+'<h2>Dónde se pierde un presupuesto que se pide por WhatsApp</h2>'+
+'<p>Pedir precio por WhatsApp es cómodo para el cliente: escribe en dos líneas lo que necesita y espera respuesta. El problema está en lo que pasa dentro de la empresa. En la mayoría de casos que vemos, el camino es este:</p>'+
+'<ul><li><strong>La consulta llega al móvil de una persona.</strong> Si está de visita, de vacaciones o simplemente ocupada, la consulta espera. Y quien pide precio suele preguntar a dos o tres proveedores a la vez.</li>'+
+'<li><strong>Faltan datos para cotizar.</strong> Empieza un ir y venir de mensajes (¿qué medidas?, ¿qué cantidad?, ¿para cuándo?) que alarga días algo que podía estar resuelto en una hora.</li>'+
+'<li><strong>El presupuesto se envía, pero no se apunta.</strong> Sale como PDF desde el WhatsApp del comercial y no queda en ningún sistema. La dirección no sabe cuántos presupuestos hay abiertos ni por qué importe.</li>'+
+'<li><strong>Nadie lo sigue.</strong> Si el cliente no contesta, el comercial insiste una vez, cuando se acuerda. Muchos presupuestos que se dan por perdidos solo necesitaban una pregunta a tiempo.</li></ul>'+
+'<p>Es la fuga más cara del proceso comercial: el cliente ya había levantado la mano y el trabajo de preparar la oferta ya estaba hecho.</p>'+
+'<h2>Los cinco pasos de un presupuesto bien llevado</h2>'+
+'<h3>1. Recoger los datos en la primera respuesta</h3>'+
+'<p>La primera respuesta no tiene que dar el precio, pero sí llegar al momento y pedir de una vez todo lo que hace falta para darlo. Esa lista depende del negocio: en una empresa industrial serán referencia, cantidad, material y plazo de entrega; en una reforma, metros, ubicación y fotos; en un servicio, número de personas, fechas y lugar. Un asistente en WhatsApp puede hacer esas preguntas a cualquier hora y dejar la consulta completa al comercial.</p>'+
+'<h3>2. Preparar el presupuesto</h3>'+
+'<p>Hay tres formas, y muchas empresas combinan las tres según el producto:</p>'+
+'<ul><li><strong>Precio automático.</strong> Cuando hay catálogo y tarifa cerradas (productos estándar, servicios con precio por unidad), el sistema puede calcularlo y enviarlo sin intervención, con las condiciones y la validez.</li>'+
+'<li><strong>Plantilla con revisión.</strong> El sistema rellena el borrador con los datos recogidos y la tarifa del cliente, y el comercial lo revisa y lo aprueba con un clic.</li>'+
+'<li><strong>Oferta técnica.</strong> Cuando el precio depende de una visita, de ingeniería o de una negociación, lo pone una persona. Aquí no se automatiza el precio, sino todo lo de alrededor: la recogida de datos, el registro y el seguimiento.</li></ul>'+
+'<h3>3. Enviarlo y registrarlo a la vez</h3>'+
+'<p>El presupuesto sale por WhatsApp, con PDF o enlace, y en ese mismo momento queda en el CRM con el importe, la fecha, el comercial y el origen de la consulta. Sin ese registro no hay seguimiento posible ni forma de saber qué se vende por este canal.</p>'+
+'<h3>4. Seguir sin molestar</h3>'+
+'<p>Un buen seguimiento es corto, útil y se para en cuanto el cliente responde. Un ejemplo que funciona en muchos sectores:</p>'+
+'<ol><li><strong>Día del envío:</strong> confirmación de que lo ha recibido y a quién preguntar las dudas.</li>'+
+'<li><strong>Dos días después:</strong> una pregunta concreta, no un “¿lo has visto?”. Por ejemplo, si el plazo le encaja o si quiere comparar dos opciones.</li>'+
+'<li><strong>Cinco días después:</strong> una tarea para que el comercial llame. A esas alturas, una llamada aporta más que otro mensaje.</li>'+
+'<li><strong>Antes de que caduque:</strong> aviso de la fecha de validez y una salida fácil (“¿lo dejamos para más adelante?”), que también da información.</li></ol>'+
+'<h3>5. Avisar al comercial cuando hay respuesta</h3>'+
+'<p>Cuando el cliente contesta, el comercial recibe el aviso con la conversación y el presupuesto delante, y el estado cambia en el CRM: en negociación, aceptado o perdido, con el motivo. Ese motivo es oro: dice si se pierde por precio, por plazo o por tardar en responder.</p>'+
+'<h2>Las reglas de WhatsApp que hay que conocer</h2>'+
+'<p>Para hacer todo esto con varias personas atendiendo el mismo número, un asistente y un CRM conectado hace falta la API oficial de WhatsApp Business; la aplicación del móvil no lo permite de forma fiable. Con la API hay tres reglas que marcan cómo se diseña el seguimiento:</p>'+
+'<ul><li><strong>La ventana de 24 horas.</strong> Cuando el cliente escribe, la empresa puede responder libremente durante 24 horas. Pasado ese tiempo, solo puede escribirle con plantillas aprobadas por Meta.</li>'+
+'<li><strong>Las plantillas se aprueban antes.</strong> Los mensajes de seguimiento de los días 2 y 5 se preparan como plantillas, con huecos para el nombre, el número de presupuesto o la fecha. Según cómo estén redactadas, Meta las clasifica como utilidad o como marketing, y cada categoría tiene su precio.</li>'+
+'<li><strong>Hace falta permiso.</strong> El cliente tiene que haber aceptado recibir mensajes de la empresa por WhatsApp. Si ha sido él quien ha pedido el presupuesto por ese canal, lo natural es pedírselo en la primera respuesta y dejarlo registrado.</li></ul>'+
+'<p>El coste de los mensajes es bajo comparado con el de un presupuesto perdido. Tienes el detalle de tarifas en <a href="/cuanto-cuesta-automatizar-whatsapp.html">cuánto cuesta automatizar WhatsApp</a>.</p>'+
+'<h2>Qué medir</h2>'+
+'<p>Con cada presupuesto registrado, cinco datos bastan para saber si el canal funciona y dónde se atasca:</p>'+
+'<ul><li>Presupuestos pedidos y enviados por semana.</li>'+
+'<li>Tiempo desde la consulta hasta el envío del presupuesto.</li>'+
+'<li>Porcentaje de presupuestos con respuesta del cliente.</li>'+
+'<li>Porcentaje aceptado e importe ganado.</li>'+
+'<li>Motivos de pérdida.</li></ul>'+
+'<p>Si además sabes de dónde vino cada consulta (anuncio, web, ficha de Google, recomendación), puedes calcular cuánto cuesta cada cliente en cada canal, que es lo que decide dónde invertir.</p>'+
+'<h2>Errores habituales</h2>'+
+'<ul><li>Enviar presupuestos desde los móviles personales: cuando un comercial se va, se lleva las conversaciones.</li>'+
+'<li>Automatizar el precio de productos que en realidad necesitan revisión, y acabar enviando ofertas que hay que corregir.</li>'+
+'<li>Seguimientos genéricos y demasiado seguidos, que hacen que el cliente silencie el chat.</li>'+
+'<li>Medir solo lo que se vende y no lo que se pierde ni por qué.</li></ul>'+
+'<h2>Cómo lo hacemos en Polar</h2>'+
+'<p>Somos un equipo de marketing, ventas y tecnología que viene de hacer crecer un grupo de clínicas de 3 a más de 50 centros, donde cada consulta y cada presupuesto sin seguir era un paciente que se iba a otro sitio. Empezamos por ver cómo se piden y se envían hoy vuestros presupuestos, y con eso montamos el circuito completo: <a href="/automatizacion-whatsapp.html">WhatsApp con respuesta al momento</a>, <a href="/implantacion-crm.html">CRM con seguimiento automático</a> y medición de cada presupuesto hasta la venta. Lo planteamos como un proyecto cerrado, desde 5.000 €, en marcha en 3 o 4 semanas.</p>'+
+'<p>Si quieres ver antes en qué puntos se te escapan clientes, haz el <a href="/cuantos-clientes-pierdes.html">autodiagnóstico de 2 minutos</a>. Y si tu empresa está en Mataró o el Maresme, mira <a href="/consultoria-ia-mataro.html">cómo trabajamos con empresas del Maresme</a>.</p>',
+    faq:[['¿Se puede cotizar por WhatsApp de forma automática?','Sí, cuando hay catálogo y tarifa cerradas: el sistema calcula el precio con los datos que da el cliente y envía el presupuesto con sus condiciones. Cuando el precio depende de una visita o de una oferta técnica, se automatizan la recogida de datos, el registro en el CRM y el seguimiento, y el precio lo pone el comercial.'],
+         ['¿Puedo hacer seguimiento de un presupuesto por WhatsApp pasadas 24 horas?','Sí, con la API oficial de WhatsApp Business y una plantilla aprobada por Meta, siempre que el cliente haya aceptado recibir mensajes de la empresa. Dentro de las 24 horas siguientes a su último mensaje se le puede responder libremente.'],
+         ['¿Sirve la aplicación gratuita de WhatsApp Business?','Para un equipo pequeño que responde a mano, sí. No permite conectar de forma fiable un asistente ni un CRM, ni programar seguimientos con plantillas, y cuando varias personas usan el mismo número se pierde el control de qué presupuesto lleva cada una.'],
+         ['¿Cuánto se tarda en tenerlo funcionando?','Un proyecto de presupuestos por WhatsApp con CRM y seguimiento está en marcha en 3 o 4 semanas: número verificado en la API, preguntas y plantillas, conexión con el CRM y pruebas con el equipo.']]
+  },
+  { lang:'ca', file:'presupuestos-por-whatsapp-ca.html', topic:'pressupostos per WhatsApp', alts:ART_QUOTE_ALTS, crumb:'Guies', date:'2026-12-30', dateText:'30 de desembre de 2026', how:howQuote('ca'), l_how:'Com funciona, en quatre passos',
+    title:'Pressupostos per WhatsApp: com enviar-los i seguir-los automàticament | Polar',
+    desc:'Com pressupostar per WhatsApp sense perdre pressupostos: quines dades demanar, quan es pot automatitzar el preu, les regles de l’API de WhatsApp Business i un seguiment que no molesta.',
+    h1:['Pressupostos per WhatsApp:','que cap no quedi sense resposta.'],
+    lead:'Cada vegada més clients demanen preu per WhatsApp. El pressupost surt ràpid des del mòbil d’un comercial i, a partir d’aquí, ningú no sap si es va enviar, quant era ni si algú el va seguir. Aquesta guia explica com ordenar aquest camí i quines parts es poden automatitzar.',
+    l_faq:'Preguntes freqüents', l_related:'Continua llegint',
+    body:
+'<h2>On es perd un pressupost que es demana per WhatsApp</h2>'+
+'<p>Demanar preu per WhatsApp és còmode per al client: escriu en dues línies el que necessita i espera resposta. El problema és el que passa dins l’empresa. En la majoria de casos que veiem, el camí és aquest:</p>'+
+'<ul><li><strong>La consulta arriba al mòbil d’una persona.</strong> Si és de visita, de vacances o simplement ocupada, la consulta espera. I qui demana preu sol preguntar a dos o tres proveïdors alhora.</li>'+
+'<li><strong>Falten dades per pressupostar.</strong> Comença un anar i venir de missatges (quines mides?, quina quantitat?, per a quan?) que allarga dies una cosa que podia estar resolta en una hora.</li>'+
+'<li><strong>El pressupost s’envia, però no s’apunta.</strong> Surt com a PDF des del WhatsApp del comercial i no queda en cap sistema. La direcció no sap quants pressupostos hi ha oberts ni per quin import.</li>'+
+'<li><strong>Ningú no el segueix.</strong> Si el client no contesta, el comercial insisteix una vegada, quan se’n recorda. Molts pressupostos que es donen per perduts només necessitaven una pregunta a temps.</li></ul>'+
+'<p>És la fuga més cara del procés comercial: el client ja havia aixecat la mà i la feina de preparar l’oferta ja estava feta.</p>'+
+'<h2>Els cinc passos d’un pressupost ben portat</h2>'+
+'<h3>1. Recollir les dades a la primera resposta</h3>'+
+'<p>La primera resposta no ha de donar el preu, però sí arribar al moment i demanar d’una vegada tot el que cal per donar-lo. Aquesta llista depèn del negoci: en una empresa industrial seran referència, quantitat, material i termini d’entrega; en una reforma, metres, ubicació i fotos; en un servei, nombre de persones, dates i lloc. Un assistent a WhatsApp pot fer aquestes preguntes a qualsevol hora i deixar la consulta completa al comercial.</p>'+
+'<h3>2. Preparar el pressupost</h3>'+
+'<p>Hi ha tres maneres, i moltes empreses combinen les tres segons el producte:</p>'+
+'<ul><li><strong>Preu automàtic.</strong> Quan hi ha catàleg i tarifa tancats (productes estàndard, serveis amb preu per unitat), el sistema el pot calcular i enviar sense intervenció, amb les condicions i la validesa.</li>'+
+'<li><strong>Plantilla amb revisió.</strong> El sistema omple l’esborrany amb les dades recollides i la tarifa del client, i el comercial el revisa i l’aprova amb un clic.</li>'+
+'<li><strong>Oferta tècnica.</strong> Quan el preu depèn d’una visita, d’enginyeria o d’una negociació, el posa una persona. Aquí no s’automatitza el preu, sinó tot el que l’envolta: la recollida de dades, el registre i el seguiment.</li></ul>'+
+'<h3>3. Enviar-lo i registrar-lo alhora</h3>'+
+'<p>El pressupost surt per WhatsApp, amb PDF o enllaç, i en aquell mateix moment queda al CRM amb l’import, la data, el comercial i l’origen de la consulta. Sense aquest registre no hi ha seguiment possible ni manera de saber què es ven per aquest canal.</p>'+
+'<h3>4. Seguir sense molestar</h3>'+
+'<p>Un bon seguiment és curt, útil i s’atura així que el client respon. Un exemple que funciona en molts sectors:</p>'+
+'<ol><li><strong>Dia de l’enviament:</strong> confirmació que l’ha rebut i a qui preguntar els dubtes.</li>'+
+'<li><strong>Dos dies després:</strong> una pregunta concreta, no un “l’has vist?”. Per exemple, si el termini li encaixa o si vol comparar dues opcions.</li>'+
+'<li><strong>Cinc dies després:</strong> una tasca perquè el comercial truqui. En aquest punt, una trucada aporta més que un altre missatge.</li>'+
+'<li><strong>Abans que caduqui:</strong> avís de la data de validesa i una sortida fàcil (“ho deixem per més endavant?”), que també dona informació.</li></ol>'+
+'<h3>5. Avisar el comercial quan hi ha resposta</h3>'+
+'<p>Quan el client contesta, el comercial rep l’avís amb la conversa i el pressupost al davant, i l’estat canvia al CRM: en negociació, acceptat o perdut, amb el motiu. Aquest motiu és or: diu si es perd per preu, per termini o per trigar a respondre.</p>'+
+'<h2>Les regles de WhatsApp que cal conèixer</h2>'+
+'<p>Per fer tot això amb diverses persones atenent el mateix número, un assistent i un CRM connectat cal l’API oficial de WhatsApp Business; l’aplicació del mòbil no ho permet de manera fiable. Amb l’API hi ha tres regles que marquen com es dissenya el seguiment:</p>'+
+'<ul><li><strong>La finestra de 24 hores.</strong> Quan el client escriu, l’empresa pot respondre lliurement durant 24 hores. Passat aquest temps, només li pot escriure amb plantilles aprovades per Meta.</li>'+
+'<li><strong>Les plantilles s’aproven abans.</strong> Els missatges de seguiment dels dies 2 i 5 es preparen com a plantilles, amb espais per al nom, el número de pressupost o la data. Segons com estiguin redactades, Meta les classifica com a utilitat o com a màrqueting, i cada categoria té el seu preu.</li>'+
+'<li><strong>Cal permís.</strong> El client ha d’haver acceptat rebre missatges de l’empresa per WhatsApp. Si ha estat ell qui ha demanat el pressupost per aquest canal, el natural és demanar-l’hi a la primera resposta i deixar-ho registrat.</li></ul>'+
+'<p>El cost dels missatges és baix comparat amb el d’un pressupost perdut. Tens el detall de tarifes a <a href="/cuanto-cuesta-automatizar-whatsapp-ca.html">quant costa automatitzar WhatsApp</a>.</p>'+
+'<h2>Què mesurar</h2>'+
+'<p>Amb cada pressupost registrat, cinc dades n’hi ha prou per saber si el canal funciona i on s’encalla:</p>'+
+'<ul><li>Pressupostos demanats i enviats per setmana.</li>'+
+'<li>Temps des de la consulta fins a l’enviament del pressupost.</li>'+
+'<li>Percentatge de pressupostos amb resposta del client.</li>'+
+'<li>Percentatge acceptat i import guanyat.</li>'+
+'<li>Motius de pèrdua.</li></ul>'+
+'<p>Si a més saps d’on va venir cada consulta (anunci, web, fitxa de Google, recomanació), pots calcular quant costa cada client a cada canal, que és el que decideix on invertir.</p>'+
+'<h2>Errors habituals</h2>'+
+'<ul><li>Enviar pressupostos des dels mòbils personals: quan un comercial se’n va, s’emporta les converses.</li>'+
+'<li>Automatitzar el preu de productes que en realitat necessiten revisió, i acabar enviant ofertes que s’han de corregir.</li>'+
+'<li>Seguiments genèrics i massa seguits, que fan que el client silenciï el xat.</li>'+
+'<li>Mesurar només el que es ven i no el que es perd ni per què.</li></ul>'+
+'<h2>Com ho fem a Polar</h2>'+
+'<p>Som un equip de màrqueting, vendes i tecnologia que ve de fer créixer un grup de clíniques de 3 a més de 50 centres, on cada consulta i cada pressupost sense seguir era un pacient que se n’anava a un altre lloc. Comencem per veure com es demanen i s’envien avui els vostres pressupostos, i amb això muntem el circuit complet: <a href="/automatizacion-whatsapp-ca.html">WhatsApp amb resposta al moment</a>, <a href="/implantacion-crm-ca.html">CRM amb seguiment automàtic</a> i mesura de cada pressupost fins a la venda. Ho plantegem com un projecte tancat, des de 5.000 €, en marxa en 3 o 4 setmanes.</p>'+
+'<p>Si vols veure abans en quins punts se t’escapen clients, fes l’<a href="/cuantos-clientes-pierdes-ca.html">autodiagnòstic de 2 minuts</a>. I si la teva empresa és a Mataró o al Maresme, mira <a href="/consultoria-ia-mataro-ca.html">com treballem amb empreses del Maresme</a>.</p>',
+    faq:[['Es pot pressupostar per WhatsApp de manera automàtica?','Sí, quan hi ha catàleg i tarifa tancats: el sistema calcula el preu amb les dades que dona el client i envia el pressupost amb les condicions. Quan el preu depèn d’una visita o d’una oferta tècnica, s’automatitzen la recollida de dades, el registre al CRM i el seguiment, i el preu el posa el comercial.'],
+         ['Puc fer seguiment d’un pressupost per WhatsApp passades 24 hores?','Sí, amb l’API oficial de WhatsApp Business i una plantilla aprovada per Meta, sempre que el client hagi acceptat rebre missatges de l’empresa. Dins les 24 hores següents al seu últim missatge se li pot respondre lliurement.'],
+         ['Serveix l’aplicació gratuïta de WhatsApp Business?','Per a un equip petit que respon a mà, sí. No permet connectar de manera fiable un assistent ni un CRM, ni programar seguiments amb plantilles, i quan diverses persones fan servir el mateix número es perd el control de quin pressupost porta cadascuna.'],
+         ['Quant es triga a tenir-ho funcionant?','Un projecte de pressupostos per WhatsApp amb CRM i seguiment està en marxa en 3 o 4 setmanes: número verificat a l’API, preguntes i plantilles, connexió amb el CRM i proves amb l’equip.']]
+  }
+);
+const GUIDE_LINKS = { es:[['presupuestos-por-whatsapp.html','Presupuestos por WhatsApp: cómo enviarlos y seguirlos automáticamente'],['leads-concesionarios.html','Leads en concesionarios: cómo no perder al cliente que pregunta por un coche'],['por-que-se-pierden-los-leads.html','Por qué se pierden los leads que llegan por la web'],['cuanto-cuesta-automatizar-whatsapp.html','Cuánto cuesta automatizar WhatsApp en una empresa'],['crm-empresas-industriales.html','CRM para empresas industriales: cómo elegir']], ca:[['presupuestos-por-whatsapp-ca.html','Pressupostos per WhatsApp: com enviar-los i seguir-los automàticament'],['leads-concesionarios-ca.html','Leads en concessionaris: com no perdre el client que pregunta per un cotxe'],['por-que-se-pierden-los-leads-ca.html','Per què es perden els leads que arriben pel web'],['cuanto-cuesta-automatizar-whatsapp-ca.html','Quant costa automatitzar WhatsApp en una empresa'],['crm-empresas-industriales-ca.html','CRM per a empreses industrials: com triar']], en:[['leads-concesionarios-en.html','Dealership leads: how not to lose the customer who asks about a car'],['por-que-se-pierden-los-leads-en.html','Why leads that arrive through the website get lost'],['cuanto-cuesta-automatizar-whatsapp-en.html','What it costs to automate WhatsApp in a business'],['crm-empresas-industriales-en.html','CRM for industrial companies: how to choose']] };
 function articlePage(A){
   const t = T[A.lang], pad = i => '0'+(i+1), home = HOME_OF[A.lang], local = LOCAL_LINK[A.lang];
   const body = '<header class="hero page-hero" id="top"><div class="wrap"><p class="label"><a href="'+home+'">Polar</a> / '+A.crumb+'</p>'+
