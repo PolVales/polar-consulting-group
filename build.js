@@ -151,7 +151,7 @@ const T = {
     mar_more:'i tot Espanya',
     towns:['Barcelona','Madrid','València','Sevilla','Bilbao','Saragossa','Màlaga','la Corunya'],
     cta_h:'Llestos per marcar el <span class="gold">nord</span>?',
-    cta_p:'Explica’ns on creus que perds clients. En una trucada de 30 minuts et diem, sense embuts, com ho abordaríem.',
+    cta_p:'Explica’ns on creus que perds clients. En una trucada de 20 minuts et diem, sense embuts, com ho abordaríem.',
     cta_b1:'Reserva consultoria', wa:'Escriu-nos al WhatsApp',
     foot_tag:'Consulting Group', foot_note:'IA i automatització per a empreses · IA, web, CRM, captació i màrqueting.',
     foot_links:'Navegació', foot_contact:'Contacte'
@@ -185,7 +185,7 @@ const T = {
     mar_more:'y toda España',
     towns:['Barcelona','Madrid','Valencia','Sevilla','Bilbao','Zaragoza','Málaga','A Coruña'],
     cta_h:'¿Listos para marcar el <span class="gold">norte</span>?',
-    cta_p:'Cuéntanos dónde crees que pierdes clientes. En una llamada de 30 minutos te decimos, sin rodeos, cómo lo abordaríamos.',
+    cta_p:'Cuéntanos dónde crees que pierdes clientes. En una llamada de 20 minutos te decimos, sin rodeos, cómo lo abordaríamos.',
     cta_b1:'Reservar consultoría', wa:'Escríbenos por WhatsApp',
     foot_tag:'Consulting Group', foot_note:'IA y automatización para empresas en España · IA, web, CRM, captación y marketing.',
     foot_links:'Navegación', foot_contact:'Contacto'
@@ -219,7 +219,7 @@ const T = {
     mar_more:'and all of Europe',
     towns:['Barcelona','Madrid','Paris','Berlin','Amsterdam','Milan','Lisbon','Dublin','London','Zurich'],
     cta_h:'Ready to set your <span class="gold">true north</span>?',
-    cta_p:'Tell us where you think you’re losing customers. In a 30-minute call we’ll tell you, no fluff, how we’d approach it.',
+    cta_p:'Tell us where you think you’re losing customers. In a 20-minute call we’ll tell you, no fluff, how we’d approach it.',
     cta_b1:'Book a consultation', wa:'Message us on WhatsApp',
     foot_tag:'Consulting Group', foot_note:'Technology consulting across Europe · AI, web, CRM, lead generation and marketing.',
     foot_links:'Navigation', foot_contact:'Contact'
@@ -411,6 +411,71 @@ function caseSection(lang){
   return '<section class="work" id="caso"><div class="wrap"><h2 class="label" data-in>'+c.label.split(' / ').pop()+'</h2><p class="work-h" data-in>'+c.h+'</p><p class="lead" data-in style="--d:.1s">'+c.p+'</p>'+
     '<div class="stats">'+c.stats.map((s,i)=>'<div class="stat" data-in data-count style="--d:'+(i*.12)+'s"><strong>'+s[0]+'</strong><span>'+s[1]+'</span></div>').join('')+'</div>'+
     '<ul class="tags" data-in>'+c.items.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></section>';
+}
+
+// Bloque de confianza «Cómo es el proyecto»: oferta cerrada desde 5.000 €, cuatro pasos con ilustraciones y el caso de las clínicas sin nombre.
+const WORK = {
+  es:{ label:'Cómo es el proyecto', h:'Un proyecto cerrado, con el precio <em>antes de empezar.</em>',
+       p:'Sin horas sueltas ni sorpresas: antes de firmar sabes qué montamos, cuánto cuesta y cuándo está en marcha. Trabajamos igual que cuando hicimos crecer un grupo de clínicas de 3 a más de 50 centros: primero vemos dónde se pierden clientes y después lo arreglamos por orden.',
+       steps:[['Llamada de 20 minutos','Nos cuentas cómo te llegan hoy los clientes y dónde crees que se pierden. Sin coste y sin compromiso.'],
+              ['Propuesta cerrada','Te enviamos por escrito qué montamos, en qué orden y el precio total del proyecto, desde 5.000 € según el alcance.'],
+              ['En marcha en 3 o 4 semanas','Montamos con tu equipo las campañas, el WhatsApp, el CRM o las automatizaciones, y lo dejamos funcionando y explicado.'],
+              ['Medido desde el primer día','Cada contacto queda registrado con su origen, para que sepas cuánto te cuesta cada cliente. Las cuentas y los datos, a nombre de tu empresa.']],
+       il:{ a1:'Conversación por WhatsApp en la que se acuerda una llamada de 20 minutos', q:['¿Vemos dónde se','nos escapan clientes?'], r:['Claro. Llamada','de 20 minutos.'], ok:'Llamada · 20 min',
+            a2:'Propuesta por escrito con el alcance, el orden de trabajo y el precio cerrado', prop:'Propuesta', rows:['Qué montamos','En qué orden','Precio cerrado'], from:'Desde 5.000 €',
+            a3:'Calendario de cuatro semanas con el proyecto en marcha al final', wk:'S', live:'En marcha',
+            a4:'Recorrido de un contacto del anuncio a cliente, con su origen registrado', flow:['Anuncio','Contacto','Cliente'], origin:'Origen guardado', cost:'Coste por cliente' },
+       topic:'cómo trabajáis' },
+  ca:{ label:'Com és el projecte', h:'Un projecte tancat, amb el preu <em>abans de començar.</em>',
+       p:'Sense hores soltes ni sorpreses: abans de signar saps què muntem, quant costa i quan està en marxa. Treballem igual que quan vam fer créixer un grup de clíniques de 3 a més de 50 centres: primer veiem on es perden clients i després ho arreglem per ordre.',
+       steps:[['Trucada de 20 minuts','Ens expliques com t’arriben avui els clients i on creus que es perden. Sense cost i sense compromís.'],
+              ['Proposta tancada','T’enviem per escrit què muntem, en quin ordre i el preu total del projecte, des de 5.000 € segons l’abast.'],
+              ['En marxa en 3 o 4 setmanes','Muntem amb el teu equip les campanyes, el WhatsApp, el CRM o les automatitzacions, i ho deixem funcionant i explicat.'],
+              ['Mesurat des del primer dia','Cada contacte queda registrat amb el seu origen, perquè sàpigues quant et costa cada client. Els comptes i les dades, a nom de la teva empresa.']],
+       il:{ a1:'Conversa per WhatsApp en què s’acorda una trucada de 20 minuts', q:['Mirem on se’ns','escapen clients?'], r:['És clar. Trucada','de 20 minuts.'], ok:'Trucada · 20 min',
+            a2:'Proposta per escrit amb l’abast, l’ordre de treball i el preu tancat', prop:'Proposta', rows:['Què muntem','En quin ordre','Preu tancat'], from:'Des de 5.000 €',
+            a3:'Calendari de quatre setmanes amb el projecte en marxa al final', wk:'S', live:'En marxa',
+            a4:'Recorregut d’un contacte de l’anunci a client, amb el seu origen registrat', flow:['Anunci','Contacte','Client'], origin:'Origen desat', cost:'Cost per client' },
+       topic:'com treballeu' },
+  en:{ label:'What a project looks like', h:'A fixed project, with the price <em>before we start.</em>',
+       p:'No loose hours and no surprises: before you sign you know what we build, what it costs and when it goes live. We work the same way we did when we grew a clinic group from 3 to more than 50 centres: first we see where customers are lost, then we fix it in order.',
+       steps:[['20-minute call','You tell us how customers reach you today and where you think they get lost. No cost and no commitment.'],
+              ['Fixed proposal','We send you in writing what we build, in what order and the total project price, from €5,000 depending on scope.'],
+              ['Live in 3 to 4 weeks','We set up the campaigns, WhatsApp, CRM or automations with your team, and leave them running and explained.'],
+              ['Measured from day one','Every contact is recorded with its source, so you know what each customer costs you. Accounts and data stay in your company’s name.']],
+       il:{ a1:'WhatsApp conversation agreeing a 20-minute call', q:['Can we see where','we lose customers?'], r:['Sure. A 20-minute','call.'], ok:'Call · 20 min',
+            a2:'Written proposal with scope, order of work and fixed price', prop:'Proposal', rows:['What we build','In what order','Fixed price'], from:'From €5,000',
+            a3:'Four-week calendar with the project live at the end', wk:'W', live:'Live',
+            a4:'A contact’s path from ad to customer, with its source recorded', flow:['Ad','Contact','Customer'], origin:'Source saved', cost:'Cost per customer' },
+       topic:'how you work' }
+};
+function workIllustrations(lang){
+  const L = WORK[lang].il;
+  return [
+    ilSvg(L.a1, ilPhone('Polar',
+      '<rect x="98" y="86" width="112" height="40" rx="10" fill="'+IL.soft+'"/>'+ilLines(108,103,L.q,10,IL.ink,14)+
+      '<rect x="112" y="136" width="112" height="40" rx="10" fill="'+IL.ink+'"/>'+ilLines(122,153,L.r,10,IL.paper,14)+
+      ilPill(122,188,96,L.ok,IL.y,IL.ink))),
+    ilSvg(L.a2, ilCard(56,24,208,182,L.prop)+
+      L.rows.map((r,i)=>{ const y=70+i*34; return ilCheck(80,y)+'<text x="96" y="'+(y+4)+'" font-size="11" font-weight="700" fill="'+IL.ink+'">'+r+'</text>'+ilBar(96,y+10,i===2?90:130); }).join('')+
+      ilPill(80,174,112,L.from,IL.y,IL.ink)),
+    ilSvg(L.a3, ilCard(22,30,276,170,'')+
+      [1,2,3,4].map((w,i)=>'<text x="'+(86+i*52)+'" y="56" font-size="10" font-weight="700" text-anchor="middle" fill="'+IL.muted+'">'+L.wk+w+'</text>').join('')+
+      [[60,52,IL.ink],[100,80,IL.ink],[150,82,IL.ink],[200,56,IL.y]].map((b,i)=>'<rect x="'+b[0]+'" y="'+(70+i*24)+'" width="'+b[1]+'" height="14" rx="7" fill="'+b[2]+'"/>').join('')+
+      ilCheck(272,149)+'<text x="248" y="186" font-size="10" font-weight="700" text-anchor="end" fill="'+IL.ink+'">'+L.live+'</text>'),
+    ilSvg(L.a4, L.flow.map((f,i)=>{ const x=22+i*100; return ilCard(x,62,76,44,'')+'<text x="'+(x+38)+'" y="89" font-size="11" font-weight="700" text-anchor="middle" fill="'+IL.ink+'">'+f+'</text>'+
+        (i<2?'<path d="M'+(x+80)+' 84h16m-5-5l5 5-5 5" stroke="'+IL.ink+'" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':''); }).join('')+
+      '<circle cx="260" cy="62" r="8" fill="'+IL.y+'" stroke="'+IL.ink+'" stroke-width="2"/>'+
+      ilPill(22,124,276,L.origin,IL.ink,IL.paper)+
+      ilCard(22,156,276,50,L.cost)+ilBar(38,190,180,IL.y)+ilBar(224,190,58))
+  ];
+}
+function workSection(lang, topic, id){
+  const W = WORK[lang], il = workIllustrations(lang), pad = i => '0'+(i+1);
+  return '<section id="'+(id||'proyecto')+'" class="work-offer"><div class="wrap"><h2 class="label" data-in>'+W.label+'</h2>'+
+    '<p class="work-h" data-in>'+W.h+'</p><p class="lead" data-in style="--d:.1s">'+W.p+'</p>'+
+    '<div class="steps" style="margin-top:40px">'+W.steps.map((s,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s">'+il[i]+'<span>'+pad(i)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>').join('')+'</div>'+
+    '<div class="hero-cta" data-in style="margin-top:36px;justify-content:flex-start">'+ctaButtons(lang, topic||W.topic, 'como-trabajamos', false)+'</div></div></section>\n';
 }
 
 // ---------- Shared chrome for the home page and the Spanish sub-pages ----------
@@ -900,7 +965,7 @@ function servicePage(s0, lang){
     (s.extra ? '<section id="'+(s.extra.id||'agencia')+'"><div class="wrap"><h2 class="label" data-in>'+s.extra.label+'</h2><div class="steps">'+s.extra.how.map((h,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s">'+h[2]+'<span>'+pad(i)+'</span><h3>'+h[0]+'</h3><p>'+h[1]+'</p></div>').join('')+'</div></div></section>\n'+
       '<section><div class="wrap"><article class="prose">'+s.extra.prose+'</article></div></section>\n' : '')+
     (s.guide ? '<section><div class="wrap"><h2 class="label" data-in>'+ui.guide+'</h2><div class="prose"><p data-in><a href="'+guideHref+'">'+s.guide[1]+'</a>'+guideNote+'</p></div></div></section>\n' : '')+
-    '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+t.proc.map((p,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s"><span>'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>').join('')+'</div></div></section>\n'+
+    workSection(lang, s.topic, 'proces')+
     (s.faq ? '<section id="faq"><div class="wrap"><h2 class="label" data-in>'+ui.faq+'</h2><div class="rows plain">'+s.faq.map((q,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+q[0]+'</h3><p>'+q[1]+'</p></article>').join('')+'</div></div></section>\n' : '')+
     '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN[lang].contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons(lang, s.topic, 'contacto-servicio')+'</div></div></section>\n'+
     '</main>';
@@ -1038,7 +1103,7 @@ function localPage(L){
     '<section id="serveis"><div class="wrap"><h2 class="label" data-in>'+L.l_svc+'</h2><div class="steps">'+howLocal(L.lang).map((h,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s">'+h[2]+'<span>'+pad(i)+'</span><h3>'+h[0]+'</h3><p>'+h[1]+'</p></div>').join('')+'</div></div></section>\n'+
     '<section><div class="wrap"><h2 class="label" data-in>'+L.l_who+'</h2><ul class="checks">'+L.who.map((x,i)=>'<li data-in style="--d:'+(i*.05)+'s">'+x+'</li>').join('')+'</ul></div></section>\n'+
     '<section id="maresme"><div class="wrap"><h2 class="label" data-in>'+L.l_area+'</h2><div class="prose"><p data-in>'+L.area+towns+'</p><p data-in>'+L.area2+'</p></div></div></section>\n'+
-    '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+t.proc.map((p,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s"><span>'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div>').join('')+'</div></div></section>\n'+
+    workSection(L.lang, null, 'proces')+
     (GUIDE_LINKS[L.lang] ? '<section id="guias"><div class="wrap"><h2 class="label" data-in>'+({ca:'Guies',en:'Guides',es:'Guías'})[L.lang]+'</h2><div class="prose"><ul>'+GUIDE_LINKS[L.lang].map(g=>'<li data-in><a href="/'+g[0]+'">'+g[1]+'</a></li>').join('')+'</ul></div></div></section>\n' : '')+
     '<section id="faq"><div class="wrap"><h2 class="label" data-in>'+L.l_faq+'</h2><div class="rows plain">'+L.faq.map((q,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+q[0]+'</h3><p>'+q[1]+'</p></article>').join('')+'</div></div></section>\n'+
     placeSection(L.lang)+
@@ -2521,6 +2586,7 @@ function page(lang){
   aboutSection(lang)+'\n'+
   '<section id="serveis"><div class="wrap"><h2 class="label" data-in>'+t.nav[0]+'</h2><div class="rows">'+svc+'</div></div></section>\n'+
   '<section id="proces"><div class="wrap"><h2 class="label" data-in>'+t.nav[1]+'</h2><div class="steps">'+proc+'</div></div></section>\n'+
+  workSection(lang)+
   diagSection(lang)+'\n'+
   placeSection(lang)+
   '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+n.contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+contactButtons(lang)+'</div></div></section>\n'+
