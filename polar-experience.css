@@ -308,3 +308,22 @@ html.ev-menu .lang .on{color:#fff}
 .ev-menu-s{font-size:16px;font-weight:600;letter-spacing:-.02em;overflow-wrap:anywhere}
 .ev-menu-dim{color:#c9c9c4}
 @media (max-width:760px){.ev-menu-in{grid-template-columns:1fr;gap:36px}}
+
+/* Páginas de aterrizaje para anuncios */
+.lp-grid{display:grid;gap:36px;align-items:start}
+.lp-hero h1{font-size:clamp(40px,5.2vw,84px)}
+.lp-points{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px;font-weight:700;font-size:16px;letter-spacing:-.02em}
+.lp-points li{display:flex;gap:10px;align-items:baseline}.lp-points li::before{content:"";flex:0 0 8px;height:8px;background:var(--yellow);translate:0 -1px}
+.lp-card{border:1px solid var(--ink);border-radius:14px;padding:26px 22px;background:var(--paper);scroll-margin-top:96px}
+.lp-form h2{font-weight:700;font-size:26px;letter-spacing:-.045em;line-height:1.1;margin:10px 0 18px}
+.lp-form label{display:block;font-size:14px;font-weight:700;letter-spacing:-.02em;margin:14px 0 6px}
+.lp-form input[type=text],.lp-form input[type=tel]{width:100%;min-height:52px;background:var(--paper);border:1px solid #0b0b0b38;border-radius:8px;color:var(--ink);padding:12px 14px;font:500 16px 'Inter Tight',system-ui,sans-serif}
+.lp-form input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.lp-form .btn{width:100%;margin-top:20px}
+.lp-form.is-sent label,.lp-form.is-sent input,.lp-form.is-sent .btn{display:none}
+.lp footer{padding:28px 0}.lp .foot-bar{border:0;margin:0;padding:0}.lp .foot-bar a{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:960px){.lp-grid{grid-template-columns:1.35fr 1fr;gap:56px}.lp-card{padding:34px 32px;margin-top:8px}}
+.lp-bar{display:none}
+@media(max-width:760px){.lp .hero{padding-top:92px}.lp .wa-float{display:none}.lp{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.lp-bar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:95;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fffffff2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.lp-bar .btn{flex:1 1 0;min-height:52px;padding-inline:10px;font-size:15px}}

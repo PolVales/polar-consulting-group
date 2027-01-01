@@ -492,3 +492,32 @@
     else window.polarTrack('contact_whatsapp', 'Contact', params);
   });
 })();
+
+// Páginas de aterrizaje: formulario «te llamamos» (Web3Forms). Cuenta como generate_lead si hay consentimiento.
+(() => {
+  'use strict';
+  const form = document.getElementById('lp-form'); if (!form) return;
+  const $ = id => document.getElementById(id), status = $('lp-status'), send = $('lp-send');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const name = $('lp-name').value.trim(), company = $('lp-company').value.trim(), phone = $('lp-phone').value.trim();
+    const fail = (el, msg) => { status.textContent = msg; status.dataset.state = 'error'; el.focus(); };
+    if (!name) return fail($('lp-name'), 'Escribe tu nombre.');
+    if (!company) return fail($('lp-company'), 'Escribe el nombre de la empresa.');
+    if (phone.replace(/\D/g, '').length < 9) return fail($('lp-phone'), 'Escribe un teléfono válido.');
+    send.disabled = true; status.textContent = 'Enviando…'; status.dataset.state = '';
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify({access_key: form.dataset.key, subject: 'Quieren que les llamemos: ' + company + ' (' + form.dataset.topic + ')', from_name: 'polarconsultinggroup.com',
+          name, company, phone, message: 'Página: ' + location.pathname + '\nInterés: ' + form.dataset.topic, botcheck: $('lp-bot').checked})
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || response.status);
+      status.textContent = 'Recibido. Te llamamos en menos de 24 horas laborables.'; status.dataset.state = 'ok'; form.classList.add('is-sent');
+      if (window.polarTrack) window.polarTrack('generate_lead', 'Lead', {method: 'formulario', placement: 'lp', page_path: location.pathname});
+    } catch (error) {
+      status.textContent = 'No se ha podido enviar. Escríbenos por WhatsApp o llama al 647 06 98 50.'; status.dataset.state = 'error'; send.disabled = false;
+    }
+  });
+})();

@@ -974,6 +974,78 @@ function servicePage(s0, lang){
   return docPage({lang, file, title:s.title, desc:s.desc, body, ld, alts});
 }
 
+// ---------- Páginas de aterrizaje para anuncios (noindex, sin menú): una sola oferta, WhatsApp, teléfono y «te llamamos» ----------
+const LP = [
+  { file:'lp-captacion.html', svc:'captacion-leads.html', topic:'captación de clientes',
+    title:'Agencia de captación de clientes para empresas | Polar Consulting Group',
+    desc:'Campañas que traen contactos, respuesta al momento y seguimiento hasta la venta. Proyecto cerrado desde 5.000 €, en marcha en 3 o 4 semanas.',
+    h1:['Más clientes.','Y que no se pierda ninguno.'],
+    lead:'Agencia de captación de clientes para empresas de Barcelona y el Maresme. Campañas dirigidas a quien ya busca lo que vendes, respuesta al momento a cada contacto y seguimiento hasta la venta. Sabes cuánto te cuesta cada cliente.',
+    wa:'Hola, buscamos una agencia de captación de clientes y queremos ver cómo trabajáis.' },
+  { file:'lp-crm.html', svc:'implantacion-crm.html', topic:'implantación de CRM',
+    title:'Implantación de CRM para empresas | Polar Consulting Group',
+    desc:'Implantamos el CRM de tu empresa en 3 o 4 semanas: cada contacto con responsable y ningún presupuesto sin seguir. Proyecto cerrado desde 5.000 €.',
+    h1:['Un CRM que vende.','Ningún presupuesto sin seguir.'],
+    lead:'Implantamos el CRM de tu empresa en 3 o 4 semanas, conectado con la web, WhatsApp y la publicidad: cada contacto con un responsable, cada oportunidad con un siguiente paso y un aviso cuando algo se para.',
+    wa:'Hola, queremos implantar un CRM en la empresa y ver cómo trabajáis.' },
+  { file:'lp-whatsapp.html', svc:'automatizacion-whatsapp.html', topic:'automatización de WhatsApp',
+    title:'Automatización de WhatsApp para empresas | Polar Consulting Group',
+    desc:'WhatsApp con respuesta en el primer minuto, también de noche, conectado al CRM. Con la API oficial. Proyecto cerrado desde 5.000 €.',
+    h1:['Cada cliente que escribe,','atendido al momento.'],
+    lead:'Automatizamos el WhatsApp de tu empresa con la API oficial de WhatsApp Business: respuesta en el primer minuto, también de noche y en fin de semana, cada conversación apuntada en el CRM y ningún presupuesto sin seguir.',
+    wa:'Hola, queremos automatizar el WhatsApp de la empresa y ver cómo trabajáis.' }
+];
+const LP_FAQ = [
+  ['¿Cuánto cuesta?','Trabajamos por proyecto cerrado, desde 5.000 € según el alcance. Antes de empezar recibes por escrito qué montamos, en qué orden y el precio total. La inversión en anuncios y las licencias de terceros van aparte y las pagas tú directamente.'],
+  ['¿Cuánto tarda en estar en marcha?','Entre 3 y 4 semanas desde que empezamos. Lo montamos con tu equipo y lo dejamos funcionando y explicado.'],
+  ['¿Qué pasa en la llamada de 20 minutos?','Nos cuentas cómo te llegan hoy los clientes y qué pasa con cada contacto. Te decimos dónde creemos que se pierden y por dónde empezaríamos. Sin coste y sin compromiso: si no encaja, te lo decimos en la misma llamada.'],
+  ['¿Con qué empresas trabajáis?','Con empresas de Barcelona, Mataró y el Maresme que ya venden y quieren crecer con orden: industria, distribución, salud, automoción y servicios. Venimos de hacer crecer un grupo de clínicas de 3 a más de 50 centros.']
+];
+function lpForm(L){
+  return '<form class="lp-form" id="lp-form" novalidate data-key="'+FORM_KEY+'" data-topic="'+L.topic+'">'+
+    '<p class="label guide-cta-k">Te llamamos nosotros</p><h2>Déjanos tu teléfono y te llamamos.</h2>'+
+    '<label for="lp-name">Nombre</label><input type="text" id="lp-name" name="name" autocomplete="name" required>'+
+    '<label for="lp-company">Empresa</label><input type="text" id="lp-company" name="company" autocomplete="organization" required>'+
+    '<label for="lp-phone">Teléfono</label><input type="tel" id="lp-phone" name="phone" autocomplete="tel" inputmode="tel" required>'+
+    '<input type="checkbox" id="lp-bot" name="botcheck" tabindex="-1" autocomplete="off" hidden>'+
+    '<button class="btn btn-ink" type="submit" id="lp-send">Que me llamen</button>'+
+    '<p class="diag-mail-status" id="lp-status" role="status" aria-live="polite"></p>'+
+    '<p class="diag-note">Te llamamos en menos de 24 horas laborables. Usamos tus datos solo para responderte. <a href="/legal.html#privacidad">Privacidad</a>.</p></form>';
+}
+function lpPage(L){
+  const lang='es', t=T.es, s=SERVICES.find(x=>x.file===L.svc), pad=i=>'0'+(i+1), url=BASE+'/'+L.file, l=LEGAL.es;
+  const waHref='https://wa.me/'+WA+'?text='+encodeURIComponent(L.wa);
+  const btns=place=>'<a href="'+waHref+'" class="btn btn-ink" target="_blank" rel="noopener" data-cta="'+place+'">'+WAICON+' Escríbenos por WhatsApp</a><a href="tel:+'+WA+'" class="btn btn-line" data-cta="'+place+'">Llamar '+WA_DISPLAY+'</a>';
+  const body='<header class="hero page-hero lp-hero" id="top"><div class="wrap lp-grid"><div>'+
+    '<h1><b class="ln"><i>'+L.h1[0]+'</i></b> <b class="ln dim"><i>'+L.h1[1]+'</i></b></h1><p class="lead" data-in style="--d:.45s">'+L.lead+'</p>'+
+    '<ul class="lp-points" data-in style="--d:.5s"><li>Proyecto cerrado, desde 5.000 €</li><li>En marcha en 3 o 4 semanas</li><li>Primera llamada de 20 minutos, sin compromiso</li></ul>'+
+    '<div class="hero-cta" data-in style="--d:.55s">'+btns('lp-cabecera')+'</div></div>'+
+    '<div class="lp-card" id="llamada" data-in style="--d:.6s">'+lpForm(L)+'</div></div></header>\n'+
+    '<main id="main">\n'+
+    caseSection(lang)+'\n'+
+    '<section><div class="wrap"><h2 class="label" data-in>'+I18N_SVC.UI.es.solve+'</h2><div class="rows plain">'+s.problems.map((p,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+p[0]+'</h3><p>'+p[1]+'</p></article>').join('')+'</div></div></section>\n'+
+    '<section id="como-funciona"><div class="wrap"><h2 class="label" data-in>'+I18N_SVC.UI.es.how+'</h2><div class="steps">'+s.how.map((h,i)=>'<div class="step" data-in style="--d:'+(i*.1)+'s">'+h[2]+'<span>'+pad(i)+'</span><h3>'+h[0]+'</h3><p>'+h[1]+'</p></div>').join('')+'</div></div></section>\n'+
+    workSection(lang, L.topic, 'proyecto').replace(/data-cta="como-trabajamos"/g,'data-cta="lp-proyecto"').replace(/href="https:\/\/wa\.me\/[^"]*"/,'href="'+waHref+'"')+
+    '<section id="faq"><div class="wrap"><h2 class="label" data-in>'+I18N_SVC.UI.es.faq+'</h2><div class="rows plain">'+LP_FAQ.map((q,i)=>'<article class="row" data-in style="--d:'+(i*.08)+'s"><span class="row-n">'+pad(i)+'</span><h3>'+q[0]+'</h3><p>'+q[1]+'</p></article>').join('')+'</div></div></section>\n'+
+    '<section class="contact" id="contacte"><div class="wrap"><h2 data-in>'+MIN.es.contact+'</h2><p class="lead" data-in style="--d:.1s">'+t.cta_p+'</p><div class="hero-cta" data-in style="--d:.2s">'+btns('lp-final')+'<a href="#llamada" class="btn btn-line" data-cta="lp-final">Que me llamen</a></div></div></section>\n'+
+    '</main>';
+  return '<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'+
+  '<title>'+L.title+'</title>\n<meta name="description" content="'+L.desc+'">\n<meta name="robots" content="noindex,follow">\n<link rel="canonical" href="'+url+'">\n'+
+  '<meta name="theme-color" content="#ffffff">\n<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'+
+  '<meta property="og:type" content="website">\n<meta property="og:title" content="'+L.title+'">\n<meta property="og:description" content="'+L.desc+'">\n<meta property="og:url" content="'+url+'">\n<meta property="og:image" content="'+BASE+'/'+OG_IMAGE+'">\n'+
+  '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">\n'+
+  '<script>document.documentElement.className="js";setTimeout(function(){document.documentElement.classList.add("shown")},4000)</'+'script>\n'+
+  '<link rel="stylesheet" href="/polar-experience.css?v='+assetVersion+'">\n</head>\n<body class="lp">\n'+
+  '<a href="#main" class="skip">'+t.skip+'</a>\n'+
+  '<nav id="nav"><div class="wrap nav-in">'+navBrand('/')+'<div class="nav-right"><a href="tel:+'+WA+'" data-cta="lp-nav">'+WA_DISPLAY+'</a></div></div></nav>\n'+
+  body+'\n'+
+  '<a class="wa-float" data-cta="flotante" href="'+waHref+'" aria-label="WhatsApp '+WA_DISPLAY+'" target="_blank" rel="noopener">'+WAICON+'</a>\n'+
+  '<div class="lp-bar"><a href="'+waHref+'" class="btn btn-ink" target="_blank" rel="noopener" data-cta="lp-barra">'+WAICON+' WhatsApp</a><a href="tel:+'+WA+'" class="btn btn-line" data-cta="lp-barra">Llamar</a></div>\n'+
+  '<footer><div class="wrap"><div class="foot-bar"><span>© 2027 Polar Consulting Group · '+ADDR.street+', '+ADDR.postal+' '+ADDR.city+' · <a href="/legal.html">'+l[1]+'</a> · <a href="/legal.html#privacidad">'+l[2]+'</a></span><span class="foot-bar-r"><button type="button" class="cookie-open" id="cookie-open">'+CONSENT.es.open+'</button></span></div></div></footer>\n'+
+  consentBlock('es')+
+  '<script src="/polar-experience.js?v='+assetVersion+'" defer></'+'script>\n</body>\n</html>\n';
+}
+
 // ---------- Local landing pages: Mataró y el Maresme (es + ca) ----------
 const MARESME_TOWNS = ['Mataró','Arenys de Mar','Arenys de Munt','Argentona','Cabrera de Mar','Cabrils','Vilassar de Mar','Vilassar de Dalt','Premià de Mar','Premià de Dalt','El Masnou','Teià','Alella','Montgat','Tiana','Sant Andreu de Llavaneres','Sant Vicenç de Montalt','Caldes d’Estrac','Canet de Mar','Sant Pol de Mar','Calella','Pineda de Mar','Santa Susanna','Malgrat de Mar','Palafolls','Tordera','Dosrius','Òrrius','Sant Cebrià de Vallalta','Sant Iscle de Vallalta'];
 const LOCAL_ALTS = [['es','consultoria-ia-mataro.html'],['ca','consultoria-ia-mataro-ca.html'],['en','consultoria-ia-mataro-en.html']];
@@ -2603,6 +2675,7 @@ SERVICES.forEach(function(s){ ['es','ca','en'].forEach(function(l){ fs.writeFile
 fs.writeFileSync('legal.html', legalPage()); console.log('wrote legal.html');
 ['ca','en'].forEach(l=>{ fs.writeFileSync(LEGAL_FILE[l], legalPage(l)); console.log('wrote '+LEGAL_FILE[l]); });
 LOCAL.forEach(function(L){ fs.writeFileSync(L.file, localPage(L)); console.log('wrote', L.file); });
+LP.forEach(function(L){ fs.writeFileSync(L.file, lpPage(L)); console.log('wrote', L.file); });
 ARTICLES.forEach(function(A){ fs.writeFileSync(A.file, articlePage(A)); console.log('wrote', A.file); });
 ['es','ca','en'].forEach(function(l){ fs.writeFileSync(QUIZ[l].file, quizPage(l)); console.log('wrote', QUIZ[l].file); });
 
